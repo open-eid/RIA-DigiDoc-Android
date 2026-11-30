@@ -40,10 +40,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.tooling.preview.Preview
@@ -67,7 +67,6 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeM
 import ee.ria.DigiDoc.ui.theme.RIADigiDocTheme
 import ee.ria.DigiDoc.utils.Route
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.formatNumbers
-import ee.ria.DigiDoc.utils.extensions.notAccessible
 import ee.ria.DigiDoc.viewmodel.HomeViewModel
 import ee.ria.DigiDoc.viewmodel.shared.SharedMenuViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -230,25 +229,24 @@ fun HomeScreen(
                                 .align(Center),
                         horizontalAlignment = CenterHorizontally,
                     ) {
+                        val logoDescription =
+                            stringResource(id = R.string.app_logo_description, stringResource(id = R.string.digidoc))
                         Row(
                             modifier =
                                 modifier
-                                    .wrapContentSize(),
+                                    .wrapContentSize()
+                                    .clearAndSetSemantics { contentDescription = logoDescription },
                             verticalAlignment = CenterVertically,
                         ) {
                             Image(
                                 painterResource(id = R.drawable.image_id_ee),
-                                contentDescription = stringResource(id = R.string.digidoc),
+                                contentDescription = null,
                                 modifier =
                                     modifier
                                         .padding(end = XSPadding)
-                                        .width(iconSizeM)
-                                        .semantics {
-                                            stateDescription = "logo"
-                                        },
+                                        .width(iconSizeM),
                             )
                             Text(
-                                modifier = modifier.notAccessible(),
                                 style = MaterialTheme.typography.displayMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 text = stringResource(id = R.string.digidoc),

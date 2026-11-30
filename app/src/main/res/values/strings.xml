@@ -106,7 +106,6 @@
     <string name="main_home_navigation_crypto">Crypto</string>
     <string name="main_home_navigation_eid">My eID</string>
 
-    <string name="main_home_logo">DigiDoc</string>
     <string name="main_home_menu_button">Menu</string>
 
     <string name="signature_home_create_text">Choose a file to sign or validate</string>

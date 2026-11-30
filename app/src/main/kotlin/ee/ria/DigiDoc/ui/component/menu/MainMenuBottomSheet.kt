@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.navigation.NavHostController
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.ui.component.shared.CloseDragHandle
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.utils.Route
 
@@ -73,13 +74,17 @@ fun MainMenuBottomSheet(
                     Route.Diagnostics.route,
                 )
             }
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
         ModalBottomSheet(
             modifier = modifier,
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
             onDismissRequest = { isBottomSheetVisible.value = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            sheetState = sheetState,
+            dragHandle = null,
         ) {
+            CloseDragHandle(sheetState = sheetState, onDismiss = { isBottomSheetVisible.value = false })
             Column(
                 modifier =
                     Modifier

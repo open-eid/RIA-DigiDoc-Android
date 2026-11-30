@@ -29,9 +29,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -50,7 +50,6 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXL
 import ee.ria.DigiDoc.ui.theme.Dimensions.zeroPadding
 import ee.ria.DigiDoc.ui.theme.RIADigiDocTheme
 import ee.ria.DigiDoc.utils.Route
-import ee.ria.DigiDoc.utils.extensions.notAccessible
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -59,6 +58,7 @@ fun InitScreen(
     navController: NavHostController,
 ) {
     val appName = stringResource(id = R.string.app_name)
+    val logoDescription = stringResource(id = R.string.app_logo_description, appName)
     val riaName = stringResource(id = R.string.ria)
     val scrollState = rememberScrollState()
 
@@ -83,32 +83,34 @@ fun InitScreen(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Image(
-                    painterResource(id = R.drawable.image_eesti_shield),
-                    contentDescription = appName,
-                    modifier =
-                        Modifier
-                            .height(iconSizeXXL)
-                            .padding(
-                                start = XLPadding,
-                                top = LPadding,
-                                bottom = zeroPadding,
-                                end = XLPadding,
-                            ).semantics {
-                                stateDescription = "logo"
-                            },
-                )
-                Text(
-                    text = stringResource(id = R.string.digidoc_all_caps),
-                    style = MaterialTheme.typography.displayLarge,
-                    color = Color.White,
-                    modifier =
-                        Modifier
-                            .padding(bottom = LPadding)
-                            .fillMaxWidth()
-                            .wrapContentHeight()
-                            .notAccessible(),
-                )
+                Column(
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = logoDescription },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Image(
+                        painterResource(id = R.drawable.image_eesti_shield),
+                        contentDescription = null,
+                        modifier =
+                            Modifier
+                                .height(iconSizeXXL)
+                                .padding(
+                                    start = XLPadding,
+                                    top = LPadding,
+                                    bottom = zeroPadding,
+                                    end = XLPadding,
+                                ),
+                    )
+                    Text(
+                        text = stringResource(id = R.string.digidoc_all_caps),
+                        style = MaterialTheme.typography.displayLarge,
+                        color = Color.White,
+                        modifier =
+                            Modifier
+                                .padding(bottom = LPadding)
+                                .fillMaxWidth()
+                                .wrapContentHeight(),
+                    )
+                }
                 LanguageChoiceButtonGroup(
                     onClickAction = {
                         navController.navigate(
