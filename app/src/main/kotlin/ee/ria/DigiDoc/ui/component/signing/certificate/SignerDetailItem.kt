@@ -77,7 +77,7 @@ data class SignerDetailItem(
                         if (signerIssuerName != null) {
                             "${stringResource(
                                 id = R.string.signer_certificate_issuer_label,
-                            )} $signerIssuerName"
+                            )}, $signerIssuerName"
                         } else {
                             ""
                         },
@@ -102,7 +102,7 @@ data class SignerDetailItem(
                     contentDescription =
                         "${stringResource(
                             id = R.string.signature_method_label,
-                        )}, link $signatureMethod",
+                        )}, $signatureMethod",
                     testTag = "signatureDetailMethod",
                 ),
                 SignerDetailItem(

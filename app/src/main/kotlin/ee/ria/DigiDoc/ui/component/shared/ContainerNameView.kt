@@ -78,7 +78,7 @@ fun ContainerNameView(
         rightActionButtonContentDescriptionText = stringResource(rightActionButtonContentDescription)
     }
 
-    val containerTitleText = stringResource(R.string.container_title)
+    val containerNameLabel = stringResource(R.string.signature_update_name_update_name)
 
     val panelDescription = stringResource(R.string.panel)
 
@@ -88,7 +88,6 @@ fun ContainerNameView(
                 .fillMaxWidth()
                 .padding(vertical = SPadding)
                 .semantics {
-                    this.contentDescription = "$containerTitleText $name"
                     testTagsAsResourceId = true
                 }.testTag("containerNameContainer"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
@@ -137,13 +136,13 @@ fun ContainerNameView(
                         modifier
                             .weight(1f)
                             .semantics(mergeDescendants = true) {
-                                this.contentDescription = "$containerTitleText $name"
+                                this.contentDescription = "$containerNameLabel. $name"
                                 testTagsAsResourceId = true
                             }.testTag("signedContainerName"),
                 ) {
                     Text(
                         modifier = modifier.notAccessible(),
-                        text = stringResource(R.string.signature_update_name_update_name),
+                        text = containerNameLabel,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )

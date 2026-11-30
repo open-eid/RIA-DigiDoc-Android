@@ -142,9 +142,9 @@ fun RecipientComponent(
                             .clickable { onClick(recipient) }
                             .semantics {
                                 this.contentDescription =
-                                    "$recipientText ${index + 1} ${formatNumbers(
+                                    "$recipientText ${index + 1}, ${formatNumbers(
                                         nameText,
-                                    )} $certTypeText $spokenValidToText"
+                                    )}, $certTypeText, $spokenValidToText"
 
                                 testTagsAsResourceId = true
                             }.testTag("recipientComponentContainer"),
