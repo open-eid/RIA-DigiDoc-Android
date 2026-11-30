@@ -156,7 +156,6 @@ fun SmartIdView(
     }
 
     val clearButtonText = stringResource(R.string.clear_text)
-    val buttonName = stringResource(id = R.string.button_name)
 
     val smartIdChallengeNotificationId = Constant.SmartIdConstants.NOTIFICATION_PERMISSION_CODE
 

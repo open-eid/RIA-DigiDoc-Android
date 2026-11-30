@@ -203,7 +203,6 @@ fun NFCView(
     }
 
     val clearButtonText = stringResource(R.string.clear_text)
-    val buttonName = stringResource(id = R.string.button_name)
 
     val canNumberFocusRequester = remember { FocusRequester() }
     val pinNumberFocusRequester = remember { FocusRequester() }

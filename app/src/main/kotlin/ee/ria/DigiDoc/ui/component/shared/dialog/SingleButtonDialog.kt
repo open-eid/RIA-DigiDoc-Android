@@ -16,12 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import ee.ria.DigiDoc.R
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -32,8 +30,6 @@ fun SingleButtonDialog(
     onButtonClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     AlertDialog(
         onDismissRequest = onButtonClick,
         title = {
@@ -70,7 +66,7 @@ fun SingleButtonDialog(
                     modifier =
                         modifier
                             .semantics {
-                                this.contentDescription = "$buttonText $buttonName"
+                                this.contentDescription = buttonText
                                 testTagsAsResourceId = true
                             }.testTag("singleButtonDialogButtonText"),
                 )

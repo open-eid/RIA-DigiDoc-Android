@@ -25,8 +25,6 @@ fun EncryptContainerBottomSheet(
     cryptoContainer: CryptoContainer?,
     saveFile: (File, String?) -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     BottomSheet(
         modifier = modifier,
         showSheet = showSheet.value,
@@ -41,7 +39,7 @@ fun EncryptContainerBottomSheet(
                     text = stringResource(R.string.signing_container_name_update_button),
                     contentDescription = "${stringResource(
                         R.string.signing_container_name_update_button,
-                    )} ${cryptoContainer?.getName() ?: ""} $buttonName",
+                    )} ${cryptoContainer?.getName() ?: ""}",
                 ) {
                     openEditContainerNameDialog.value = true
                 },
@@ -51,7 +49,7 @@ fun EncryptContainerBottomSheet(
                     text = stringResource(R.string.container_save),
                     contentDescription = "${stringResource(
                         R.string.container_save,
-                    )} ${cryptoContainer?.getName() ?: ""} $buttonName",
+                    )} ${cryptoContainer?.getName() ?: ""}",
                 ) {
                     val file = cryptoContainer?.file
                     if (file != null) {

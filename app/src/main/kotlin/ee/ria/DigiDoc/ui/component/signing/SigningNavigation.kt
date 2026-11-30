@@ -244,9 +244,9 @@ fun SigningNavigation(
     val removeSignatureDialogMessage =
         stringResource(id = R.string.signature_update_signature_remove_confirmation_message)
     val removeSignatureCancelButtonContentDescription =
-        stringResource(id = R.string.signature_update_cancel_signature_removal_button)
+        stringResource(id = R.string.signature_cancel_removal_button)
     val removeSignatureOkButtonContentDescription =
-        stringResource(id = R.string.signature_update_confirm_signature_removal_button)
+        stringResource(id = R.string.signature_confirm_removal_button)
 
     val closeSignatureDialog = {
         openRemoveSignatureDialog.value = false

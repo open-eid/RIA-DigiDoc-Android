@@ -125,8 +125,6 @@ fun TimestampServicesComponent(
     val useDefaultAccessText = stringResource(R.string.main_settings_siva_default_access_title)
     val useManualAccessText = stringResource(R.string.main_settings_siva_default_manual_access_title)
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     // Reset TSA URL when the user navigates away from this screen and has set default choice
     DisposableEffect(Unit) {
         onDispose {
@@ -252,8 +250,7 @@ fun TimestampServicesComponent(
                                 modifier =
                                     modifier
                                         .semantics {
-                                            contentDescription =
-                                                "$showCertificateButtonText $buttonName"
+                                            contentDescription = showCertificateButtonText
                                             testTagsAsResourceId = true
                                         }.testTag("timestampServicesShowCertificateActionButton"),
                                 text = showCertificateButtonText,
@@ -269,8 +266,7 @@ fun TimestampServicesComponent(
                             modifier =
                                 modifier
                                     .semantics {
-                                        contentDescription =
-                                            "$addCertificateButtonText $buttonName"
+                                        contentDescription = addCertificateButtonText
                                         testTagsAsResourceId = true
                                     }.testTag("timestampServicesAddCertificateActionButton"),
                             text = addCertificateButtonText,

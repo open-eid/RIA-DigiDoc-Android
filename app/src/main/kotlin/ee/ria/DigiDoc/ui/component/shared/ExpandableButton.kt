@@ -22,7 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -31,8 +31,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
@@ -48,9 +50,10 @@ fun ExpandableButton(
     detailText: String,
     contentDescription: String,
 ) {
-    var isExpanded by remember { mutableStateOf(false) }
+    var isExpanded by rememberSaveable { mutableStateOf(false) }
 
-    val buttonName = stringResource(id = R.string.button_name)
+    val expandedText = stringResource(id = R.string.expanded)
+    val collapsedText = stringResource(id = R.string.collapsed)
 
     Box(
         modifier =
@@ -62,8 +65,9 @@ fun ExpandableButton(
         Column(
             modifier
                 .semantics {
-                    this.contentDescription = "$contentDescription, $buttonName"
-                }.clickable {
+                    this.contentDescription = contentDescription
+                    stateDescription = if (isExpanded) expandedText else collapsedText
+                }.clickable(role = Role.Button) {
                     isExpanded = !isExpanded
                 },
         ) {

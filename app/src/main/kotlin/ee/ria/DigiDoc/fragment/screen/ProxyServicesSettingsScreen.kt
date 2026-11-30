@@ -168,7 +168,6 @@ fun ProxyServicesSettingsScreen(
     val systemProxyText = stringResource(R.string.main_settings_proxy_use_system)
     val manualProxyText = stringResource(R.string.main_settings_proxy_manual)
     val proxyCheckConnectionText = stringResource(R.string.main_settings_proxy_check_connection)
-    val buttonName = stringResource(id = R.string.button_name)
 
     LaunchedEffect(sharedSettingsViewModel.errorState) {
         sharedSettingsViewModel.errorState.collect { errorState ->
@@ -523,7 +522,7 @@ fun ProxyServicesSettingsScreen(
                             modifier
                                 .semantics {
                                     contentDescription =
-                                        "${proxyCheckConnectionText.lowercase()} $buttonName"
+                                        proxyCheckConnectionText.lowercase()
                                     testTagsAsResourceId = true
                                 }.testTag("proxyServicesCheckInternetConnectionButton"),
                         text = proxyCheckConnectionText,

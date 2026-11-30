@@ -41,8 +41,6 @@ fun DataFileBottomSheet(
     openRemoveFileDialog: MutableState<Boolean>,
     onBackButtonClick: () -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     BottomSheet(
         modifier = modifier,
         showSheet = showSheet,
@@ -56,7 +54,7 @@ fun DataFileBottomSheet(
                     text = stringResource(R.string.main_menu_open_file),
                     contentDescription = "${stringResource(
                         R.string.main_menu_open_file_accessibility,
-                    )} ${clickedDataFile.value?.fileName ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.fileName ?: ""}",
                 ) {
                     showLoadingScreen.value = true
                     val result =
@@ -81,7 +79,7 @@ fun DataFileBottomSheet(
                     text = stringResource(R.string.document_save_button),
                     contentDescription = "${stringResource(
                         R.string.document_save_button,
-                    )} ${clickedDataFile.value?.fileName ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.fileName ?: ""}",
                 ) {
                     val dataFile = clickedDataFile.value
 
@@ -114,7 +112,7 @@ fun DataFileBottomSheet(
                     text = stringResource(R.string.document_remove_button),
                     contentDescription = "${stringResource(
                         R.string.document_remove_button,
-                    )} ${clickedDataFile.value?.fileName ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.fileName ?: ""}",
                 ) {
                     val dataFile = clickedDataFile.value
                     if (dataFile != null) {

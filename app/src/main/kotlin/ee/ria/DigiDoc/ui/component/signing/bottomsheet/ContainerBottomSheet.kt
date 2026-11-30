@@ -28,8 +28,6 @@ fun ContainerBottomSheet(
     onExtendSignaturesClick: () -> Unit,
     saveFile: (File, String?) -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     BottomSheet(
         modifier = modifier,
         showSheet = showSheet.value,
@@ -44,7 +42,7 @@ fun ContainerBottomSheet(
                     text = stringResource(R.string.signing_container_name_update_button),
                     contentDescription = "${stringResource(
                         R.string.signing_container_name_update_button,
-                    )} ${signedContainer?.getName() ?: ""} $buttonName",
+                    )} ${signedContainer?.getName() ?: ""}",
                 ) {
                     openEditContainerNameDialog.value = true
                 },
@@ -53,7 +51,7 @@ fun ContainerBottomSheet(
                     text = stringResource(R.string.container_save),
                     contentDescription = "${stringResource(
                         R.string.container_save,
-                    )} ${signedContainer?.getName() ?: ""} $buttonName",
+                    )} ${signedContainer?.getName() ?: ""}",
                 ) {
                     val file = signedContainer?.getContainerFile()
                     if (file != null) {
@@ -69,7 +67,7 @@ fun ContainerBottomSheet(
                     text = stringResource(R.string.encrypt_button),
                     contentDescription = "${stringResource(
                         R.string.encrypt_button,
-                    )} ${signedContainer?.getName() ?: ""} $buttonName",
+                    )} ${signedContainer?.getName() ?: ""}",
                     isExtraActionButtonShown = true,
                     onClick = onEncryptClick,
                 ),
@@ -79,7 +77,7 @@ fun ContainerBottomSheet(
                     text = stringResource(R.string.extend_signatures),
                     contentDescription = "${stringResource(
                         R.string.extend_signatures,
-                    )} ${signedContainer?.getName() ?: ""} $buttonName",
+                    )} ${signedContainer?.getName() ?: ""}",
                     isExtraActionButtonShown = false,
                     onClick = onExtendSignaturesClick,
                 ),

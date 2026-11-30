@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -60,7 +61,6 @@ fun DataFileItem(
 ) {
     val fileDescription = stringResource(R.string.file)
 
-    val buttonName = stringResource(id = R.string.button_name)
     val panelDescription = stringResource(R.string.panel)
 
     Column {
@@ -69,9 +69,9 @@ fun DataFileItem(
                 modifier =
                     modifier
                         .fillMaxWidth()
-                        .clickable { onClick(dataFile) }
+                        .clickable(role = Role.Button) { onClick(dataFile) }
                         .semantics {
-                            this.contentDescription = "$fileDescription ${index + 1} ${dataFile.fileName} $buttonName"
+                            this.contentDescription = "$fileDescription ${index + 1} ${dataFile.fileName}"
                             testTagsAsResourceId = true
                         }.testTag("dataFileItemContainer"),
                 colors = CardDefaults.cardColors(containerColor = Color.Transparent),

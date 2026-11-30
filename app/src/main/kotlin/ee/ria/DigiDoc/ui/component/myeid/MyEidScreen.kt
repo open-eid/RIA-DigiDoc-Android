@@ -102,7 +102,6 @@ fun MyEidScreen(
     val showForgotPin1Dialog = rememberSaveable { mutableStateOf(false) }
     val showForgotPin2Dialog = rememberSaveable { mutableStateOf(false) }
 
-    val buttonName = stringResource(id = R.string.button_name)
     val additionalInfo = stringResource(id = R.string.puk_additional_information)
     var changePukText =
         stringResource(
@@ -114,7 +113,7 @@ fun MyEidScreen(
     var changePukLinkText = ""
     var changePukLinkUrl = ""
     var changePukContentDescription =
-        "$changePukText. $changePukSubtitleText. $buttonName"
+        "$changePukText. $changePukSubtitleText"
             .lowercase()
     var pukBlockedText = stringResource(R.string.myeid_puk_blocked)
     var pukBlockedUrl = stringResource(R.string.myeid_puk_blocked_url)
@@ -137,7 +136,7 @@ fun MyEidScreen(
         changePukContentDescription =
             (
                 "$changePukText. $changePukSubtitleText" +
-                    ". $additionalInfo. $changePukLinkUrl. $buttonName"
+                    ". $additionalInfo. $changePukLinkUrl"
             ).lowercase()
         pukBlockedText = stringResource(R.string.myeid_thales_puk_blocked)
         pukBlockedUrl = stringResource(R.string.myeid_thales_puk_blocked_url)
