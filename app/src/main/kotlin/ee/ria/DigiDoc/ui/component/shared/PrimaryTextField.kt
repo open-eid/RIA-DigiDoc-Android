@@ -133,22 +133,6 @@ fun PrimaryTextField(
                                 editingStarted = false
                             }
                         }.semantics {
-                            contentDescription =
-                                if (readDigitByDigit) {
-                                    if (description.isNotEmpty()) {
-                                        "$label, $description"
-                                    } else {
-                                        label
-                                    }
-                                } else if (isPasswordText && !passwordVisible) {
-                                    ""
-                                } else {
-                                    if (description.isNotEmpty()) {
-                                        "$label, $description: ${value.text}"
-                                    } else {
-                                        "$label: ${value.text}"
-                                    }
-                                }
                             if (readDigitByDigit) {
                                 readCharacterByCharacter(value.text, value.selection)
                             }
@@ -279,14 +263,11 @@ fun PrimaryTextField(
                     Modifier
                         .padding(vertical = XSPadding)
                         .testTag(descriptionTestTag)
-                        .then(
-                            // Accessibility - read description before focusing on TextField
-                            if (enabled) {
-                                Modifier.semantics { traversalIndex = -1f }
-                            } else {
-                                Modifier.notAccessible()
-                            },
-                        ),
+                        // Accessibility - read description before focusing on TextField
+                        .semantics {
+                            contentDescription = "$label, $description"
+                            traversalIndex = -1f
+                        },
                 color = MaterialTheme.colorScheme.onSecondary,
                 textAlign = TextAlign.Start,
                 style = MaterialTheme.typography.labelMedium,
