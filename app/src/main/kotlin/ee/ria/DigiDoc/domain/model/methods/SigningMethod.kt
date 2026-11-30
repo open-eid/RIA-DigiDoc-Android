@@ -12,7 +12,7 @@ enum class SigningMethod(
     val methodName: String,
     @param:StringRes val label: Int,
 ) {
-    NFC("NFC", R.string.signature_update_signature_add_method_nfc),
+    NFC("NFC", R.string.id_card_nfc_method),
     MOBILE_ID("MobileId", R.string.signature_update_signature_add_method_mobile_id),
     SMART_ID("SmartId", R.string.signature_update_signature_add_method_smart_id),
 }

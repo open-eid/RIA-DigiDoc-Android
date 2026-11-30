@@ -165,7 +165,7 @@ fun EncryptRecipientScreen(
         stringResource(id = R.string.crypto_confirm_recipient_removal_button)
 
     val invalidPersonalCodeMessage =
-        stringResource(id = R.string.signature_update_mobile_id_invalid_personal_code)
+        stringResource(id = R.string.invalid_personal_code)
 
     val closeRecipientDialog = {
         openRemoveRecipientDialog.value = false

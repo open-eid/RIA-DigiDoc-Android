@@ -127,7 +127,7 @@ fun SmartIdView(
     val personalCodeErrorText =
         if (personalCode.text.isNotEmpty()) {
             if (!PersonalCodeValidator.isPersonalCodeValid(personalCode.text)) {
-                stringResource(id = R.string.signature_update_mobile_id_invalid_personal_code)
+                stringResource(id = R.string.invalid_personal_code)
             } else {
                 ""
             }
@@ -140,8 +140,8 @@ fun SmartIdView(
     val personalCodeFocusRequester = remember { FocusRequester() }
 
     val countryTitleText = stringResource(R.string.signature_update_smart_id_country)
-    val personalCodeTitleText = stringResource(R.string.signature_update_mobile_id_personal_code)
-    val displayMessage = stringResource(id = R.string.signature_update_mobile_id_display_message)
+    val personalCodeTitleText = stringResource(R.string.personal_code)
+    val displayMessage = stringResource(id = R.string.signature_update_display_message)
     var errorText by remember { mutableStateOf("") }
     val showErrorDialog = rememberSaveable { mutableStateOf(false) }
 

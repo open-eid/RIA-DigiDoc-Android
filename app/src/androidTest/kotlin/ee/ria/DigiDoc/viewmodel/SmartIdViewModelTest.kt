@@ -547,7 +547,7 @@ class SmartIdViewModelTest {
             verify(
                 errorStateObserver,
                 atLeastOnce(),
-            ).onChanged(context.getString(R.string.signature_update_mobile_id_status_user_cancel))
+            ).onChanged(context.getString(R.string.signature_update_status_user_cancel))
             verify(signedContainerObserver, atLeastOnce()).onChanged(null)
             verify(statusObserver, atLeastOnce()).onChanged(SessionStatusResponseProcessStatus.USER_REFUSED)
             verify(challengeObserver, atLeastOnce()).onChanged("0660")

@@ -84,7 +84,7 @@ class MobileIdViewModel
                 .builder<MobileCreateSignatureProcessStatus, Int>()
                 .put(
                     MobileCreateSignatureProcessStatus.OK,
-                    R.string.signature_update_mobile_id_status_request_ok,
+                    R.string.signature_update_status_request_ok,
                 ).put(
                     MobileCreateSignatureProcessStatus.TIMEOUT,
                     R.string.signature_update_mobile_id_status_expired_transaction,
@@ -93,7 +93,7 @@ class MobileIdViewModel
                     R.string.signature_update_mobile_id_status_expired_transaction,
                 ).put(
                     MobileCreateSignatureProcessStatus.USER_CANCELLED,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     MobileCreateSignatureProcessStatus.SIGNATURE_HASH_MISMATCH,
                     R.string.signature_update_mobile_id_status_signature_hash_mismatch,
@@ -120,13 +120,13 @@ class MobileIdViewModel
                     R.string.invalid_time_slot_message,
                 ).put(
                     MobileCreateSignatureProcessStatus.CERTIFICATE_REVOKED,
-                    R.string.signature_update_signature_error_message_certificate_revoked,
+                    R.string.certificate_revoked,
                 ).put(
                     MobileCreateSignatureProcessStatus.CERTIFICATE_EXPIRED,
-                    R.string.signature_update_signature_error_message_certificate_expired,
+                    R.string.certificate_expired,
                 ).put(
                     MobileCreateSignatureProcessStatus.CERTIFICATE_NOT_YET_VALID,
-                    R.string.signature_update_signature_error_message_certificate_not_yet_valid,
+                    R.string.certificate_not_yet_valid,
                 ).put(
                     MobileCreateSignatureProcessStatus.GENERAL_ERROR,
                     R.string.error_general_client,

@@ -143,7 +143,7 @@ fun ContainerNameView(
                 ) {
                     Text(
                         modifier = modifier.notAccessible(),
-                        text = stringResource(R.string.signature_update_name_update_name),
+                        text = stringResource(R.string.container_name),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )

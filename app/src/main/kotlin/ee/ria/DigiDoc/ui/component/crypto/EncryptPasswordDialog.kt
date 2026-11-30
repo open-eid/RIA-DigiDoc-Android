@@ -29,8 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -44,13 +46,16 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.common.Constant.Crypto.PASSWORD_MINIMUM_LENGTH
 import ee.ria.DigiDoc.ui.component.shared.PrimaryTextField
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXS
 import ee.ria.DigiDoc.ui.theme.RIADigiDocTheme
+import ee.ria.DigiDoc.utils.crypto.PasswordRequirement
 import ee.ria.DigiDoc.utils.crypto.PasswordUtil.isPasswordValid
+import ee.ria.DigiDoc.utils.crypto.PasswordUtil.unmetRequirements
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -102,10 +107,37 @@ fun EncryptPasswordDialog(
             }"
         }
 
+    val passwordLengthError = stringResource(R.string.crypto_password_error_length)
+    val passwordNumberError = stringResource(R.string.crypto_password_error_number)
+    val passwordUppercaseError = stringResource(R.string.crypto_password_error_uppercase)
+    val passwordLowercaseError = stringResource(R.string.crypto_password_error_lowercase)
+
+    var isPasswordFieldFocused by remember { mutableStateOf(false) }
     val passwordValid by remember { derivedStateOf { isPasswordValid(password.text) } }
-    val passwordIsError = password.text.isNotEmpty() && !passwordValid
+    val passwordIsError =
+        password.text.isNotEmpty() &&
+            !passwordValid &&
+            (!isPasswordFieldFocused || password.text.length >= PASSWORD_MINIMUM_LENGTH)
+    val passwordErrorText =
+        if (passwordIsError) {
+            unmetRequirements(password.text).joinToString(" ") { requirement ->
+                when (requirement) {
+                    PasswordRequirement.LENGTH -> passwordLengthError
+                    PasswordRequirement.NUMBER -> passwordNumberError
+                    PasswordRequirement.UPPERCASE -> passwordUppercaseError
+                    PasswordRequirement.LOWERCASE -> passwordLowercaseError
+                }
+            }
+        } else {
+            ""
+        }
     val passwordsMatch = password.text == repeatPassword.text
-    val repeatPasswordIsError = repeatPassword.text.isNotEmpty() && !passwordsMatch
+    val focusManager = LocalFocusManager.current
+    var isRepeatPasswordFieldFocused by remember { mutableStateOf(false) }
+    val repeatPasswordIsError =
+        repeatPassword.text.isNotEmpty() &&
+            !passwordsMatch &&
+            (!isRepeatPasswordFieldFocused || repeatPassword.text.length >= password.text.length)
 
     PasswordDialogScaffold(
         modifier = modifier,
@@ -165,6 +197,7 @@ fun EncryptPasswordDialog(
                 modifier =
                     modifier
                         .fillMaxWidth()
+                        .onFocusChanged { isPasswordFieldFocused = it.hasFocus }
                         .semantics {
                             isTraversalGroup = true
                             traversalIndex = 1f
@@ -175,6 +208,7 @@ fun EncryptPasswordDialog(
                 placeholder = passwordLabel,
                 isPasswordText = true,
                 isError = passwordIsError,
+                errorText = passwordErrorText,
                 keyboardOptions =
                     KeyboardOptions(
                         keyboardType = KeyboardType.Password,
@@ -215,28 +249,24 @@ fun EncryptPasswordDialog(
         Spacer(modifier = modifier.height(MPadding))
 
         PrimaryTextField(
-            modifier = modifier.fillMaxWidth(),
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .onFocusChanged { isRepeatPasswordFieldFocused = it.hasFocus },
             value = repeatPassword,
             onValueChange = { repeatPassword = it },
             label = repeatPasswordLabel,
             placeholder = repeatPasswordLabel,
             isPasswordText = true,
             isError = repeatPasswordIsError,
+            errorText = if (repeatPasswordIsError) stringResource(R.string.crypto_password_mismatch) else "",
+            onDone = { focusManager.clearFocus() },
             keyboardOptions =
                 KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                 ),
         )
-
-        if (repeatPasswordIsError) {
-            Text(
-                modifier = modifier.fillMaxWidth().padding(top = XSPadding),
-                text = stringResource(R.string.crypto_password_mismatch),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
     }
 }
 
