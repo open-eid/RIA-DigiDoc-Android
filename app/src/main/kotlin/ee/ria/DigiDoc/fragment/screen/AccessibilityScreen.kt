@@ -295,6 +295,36 @@ fun AccessibilityScreen(
                             }.testTag("mainAccessibilityIntroductionScreenMagnificationToolsAndroid"),
                     text = stringResource(R.string.main_accessibility_introduction_screen_magnification_tools_android),
                 )
+                Text(
+                    modifier =
+                        modifier
+                            .padding(
+                                start = SPadding,
+                                top = MPadding,
+                                end = SPadding,
+                            ).semantics { heading() }
+                            .testTag("mainAccessibilityAppSettingsTitle"),
+                    text = stringResource(id = R.string.main_accessibility_app_settings_title),
+                    textAlign = TextAlign.Start,
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                DynamicText(
+                    modifier =
+                        modifier
+                            .padding(
+                                horizontal = SPadding,
+                                vertical = SPadding,
+                            ).testTag("mainAccessibilityAppSettingsTheme"),
+                    text =
+                        stringResource(
+                            R.string.main_accessibility_app_settings_theme,
+                            stringResource(R.string.main_home_menu_settings_accessibility),
+                            stringResource(R.string.main_settings_menu_appearance),
+                            stringResource(R.string.main_settings_theme_system),
+                            stringResource(R.string.main_settings_theme_light),
+                            stringResource(R.string.main_settings_theme_dark),
+                        ),
+                )
                 InvisibleElement(modifier = modifier)
             }
         }
