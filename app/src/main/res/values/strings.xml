@@ -216,6 +216,8 @@
     <string name="crypto_recipients_recipient_add_success">Recipient added</string>
     <string name="crypto_encrypt_error">Container encryption was unsuccessful</string>
     <string name="crypto_decrypt_error">Container decryption was unsuccessful</string>
+    <string name="crypto_key_server_not_configured">Key transfer server is not configured</string>
+    <string name="crypto_key_server_network_error">Network error. Please check your network connection. It may also indicate that one or more CDoc servers are unreachable.</string>
     <string name="crypto_decrypt_wrong_password">Wrong password.</string>
     <string name="crypto_encrypt_data_files_empty_error">Cannot create an empty crypto container</string>
     <string name="crypto_encrypt_recipients_empty_error">Cannot create crypto container without recipients</string>

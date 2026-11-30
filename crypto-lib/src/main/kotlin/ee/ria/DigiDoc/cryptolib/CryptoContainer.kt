@@ -333,7 +333,7 @@ class CryptoContainer
                         }
 
                         if (fmk.isEmpty()) {
-                            throw CryptoException("Failed to get FMK")
+                            throw CryptoException("Failed to get FMK: ${cdocReader.lastErrorStr}")
                         }
 
                         if (cdocReader.beginDecryption(fmk) != 0L) {
