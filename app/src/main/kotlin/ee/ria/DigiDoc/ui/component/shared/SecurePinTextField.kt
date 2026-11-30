@@ -55,6 +55,7 @@ import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.ui.theme.Dimensions.MSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXS
+import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.formatNumbers
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.isTalkBackEnabled
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.delay
@@ -179,6 +180,10 @@ fun SecurePinTextField(
                                 keyboardController?.hide()
                                 onDone?.invoke()
                             },
+                            onNext = {
+                                keyboardController?.hide()
+                                onDone?.invoke()
+                            },
                         ),
                     isError = isError,
                 )
@@ -220,7 +225,7 @@ fun SecurePinTextField(
                             .padding(bottom = MSPadding)
                             .fillMaxWidth()
                             .semantics {
-                                contentDescription = errorText
+                                contentDescription = formatNumbers(errorText)
                                 liveRegion = LiveRegionMode.Polite
                             }.testTag(errorTestTag),
                     text = errorText,

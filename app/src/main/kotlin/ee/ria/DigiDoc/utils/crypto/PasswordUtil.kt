@@ -5,13 +5,9 @@
 
 package ee.ria.DigiDoc.utils.crypto
 
-import ee.ria.DigiDoc.common.Constant.Crypto.PASSWORD_MAXIMUM_LENGTH
-import ee.ria.DigiDoc.common.Constant.Crypto.PASSWORD_MINIMUM_LENGTH
-
 object PasswordUtil {
-    fun isPasswordValid(password: String): Boolean =
-        password.length in PASSWORD_MINIMUM_LENGTH..PASSWORD_MAXIMUM_LENGTH &&
-            password.any { it.isDigit() } &&
-            password.any { it.isUpperCase() } &&
-            password.any { it.isLowerCase() }
+    fun unmetRequirements(password: String): List<PasswordRequirement> =
+        PasswordRequirement.entries.filterNot { it.isMet(password) }
+
+    fun isPasswordValid(password: String): Boolean = unmetRequirements(password).isEmpty()
 }
