@@ -62,7 +62,7 @@
     <string name="document_remove_confirmation_message">Remove file from container?</string>
     <string name="document_remove_last_confirmation_message">You are about to remove the last file in the container, it is removed along with the container.</string>
     <string name="document_cancel_removal_button">Cancel file removal</string>
-    <string name="document_confirm_removal_button">Confirm file removal</string>
+    <string name="document_confirm_removal_button">Remove file from container</string>
     <string name="signature_remove_button">Remove signature</string>
     <string name="recipient_remove_button">Remove recipient</string>
     <string name="container_open_file_error">Could not load selected files</string>
@@ -158,7 +158,7 @@
     <string name="recent_documents_remove_button">Remove container</string>
     <string name="recent_documents_remove_confirmation_message">Remove container?</string>
     <string name="recent_documents_cancel_container_removal_button">Cancel container removal</string>
-    <string name="recent_documents_confirm_container_removal_button">Confirm container removal</string>
+    <string name="recent_documents_confirm_container_removal_button">Remove container from app</string>
 
     <!-- SiVa -->
     <string name="siva_send_message_dialog">This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation Service on the website</string>
@@ -174,7 +174,7 @@
     <string name="crypto_close_container_title">Close container</string>
     <string name="crypto_close_container_message">You are about to close the container. Please choose what to do with the container: </string>
     <string name="crypto_cancel_recipient_removal_button">Cancel recipient removal</string>
-    <string name="crypto_confirm_recipient_removal_button">Confirm recipient removal</string>
+    <string name="crypto_confirm_recipient_removal_button">Remove recipient from container</string>
     <string name="crypto_recipient_remove_button">Remove recipient</string>
     <string name="crypto_recipient_remove_confirmation_message">Remove recipient from container?</string>
     <string name="crypto_new_title">Container encryption</string>
@@ -252,8 +252,8 @@
     <string name="signature_update_signature_selected_container_tab">Selected %1$s, tab %2$d / %3$d</string>
     <string name="signature_update_signature_unselected_container_tab">%1$s, tab %2$d / %3$d</string>
 
-    <string name="signature_update_cancel_signature_removal_button">Cancel signature removal</string>
-    <string name="signature_update_confirm_signature_removal_button">Confirm signature removal</string>
+    <string name="signature_cancel_removal_button">Cancel signature removal</string>
+    <string name="signature_confirm_removal_button">Remove signature from container</string>
     <string name="signature_update_signature_remove_confirmation_message">Remove signature from container?</string>
 
     <string name="signature_details_role_and_address_title">Signer</string>
@@ -419,7 +419,6 @@
     <string name="recipient_removal_cancelled">Recipient removal cancelled</string>
     <string name="signing_cancelled">Signing cancelled</string>
     <string name="encryption_cancelled">Encryption cancelled</string>
-    <string name="button_name">Button</string>
     <string name="signature_method">Signing method</string>
     <string name="menu_language">Language</string>
     <string name="item_selected">selected</string>
@@ -457,6 +456,8 @@
     <string name="signature_error_details_reason_unknown">Signature status is displayed \"unknown\" if you don\'t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer.\nAdditional information: https://www.id.ee/en/article/digidoc4-client-error-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore</string>
     <string name="signature_error_details_button">TECHNICAL INFORMATION</string>
     <string name="signature_error_details_button_accessibility">technical information</string>
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
 
     <string name="signature_details_title">Signature details</string>
     <string name="signer_certificate_issuer_label">Signer\'s Certificate issuer:</string>

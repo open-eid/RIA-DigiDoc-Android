@@ -61,8 +61,8 @@
     <string name="document_save_button">Salvesta fail</string>
     <string name="document_remove_confirmation_message">Soovid eemaldada faili ümbrikust?</string>
     <string name="document_remove_last_confirmation_message">Oled kustutamas viimast faili ümbrikus, koos sellega eemaldatakse ka ümbrik.</string>
-    <string name="document_cancel_removal_button">Katkesta faili eemaldamine</string>
-    <string name="document_confirm_removal_button">Kinnita faili eemaldamine</string>
+    <string name="document_cancel_removal_button">Tühista faili eemaldamine</string>
+    <string name="document_confirm_removal_button">Eemalda fail ümbrikust</string>
     <string name="signature_remove_button">Eemalda allkiri</string>
     <string name="recipient_remove_button">Eemalda adressaat</string>
     <string name="container_open_file_error">Failide laadimine ebaõnnestus</string>
@@ -157,8 +157,8 @@
     <string name="recent_documents_empty_message">Ümbrikud puuduvad</string>
     <string name="recent_documents_remove_button">Eemalda ümbrik</string>
     <string name="recent_documents_remove_confirmation_message">Soovid eemaldada ümbriku?</string>
-    <string name="recent_documents_cancel_container_removal_button">Katkesta ümbriku eemaldamine</string>
-    <string name="recent_documents_confirm_container_removal_button">Kinnita ümbriku eemaldamine</string>
+    <string name="recent_documents_cancel_container_removal_button">Tühista ümbriku eemaldamine</string>
+    <string name="recent_documents_confirm_container_removal_button">Eemalda ümbrik rakendusest</string>
 
     <!-- SiVa -->
     <string name="siva_send_message_dialog">Seda tüüpi allkirjastatud dokument edastatakse digitaalallkirjade kehtivuse kontrollimiseks valideerimisteenusele SiVa. Digitaalallkirjade kehtivuse kontrollimisel edastatud andmete kohta loe lähemalt veebilehelt</string>
@@ -173,8 +173,8 @@
     <string name="crypto_empty_file_message">Ümbrikule on lisatud tühi fail. Krüpteerimiseks eemalda ümbrikust tühi fail.</string>
     <string name="crypto_close_container_title">Sulge ümbrik</string>
     <string name="crypto_close_container_message">Oled sulgemas ümbrikut. Palun vali, mida ümbrikuga edasi teha: </string>
-    <string name="crypto_cancel_recipient_removal_button">Katkesta adressaadi eemaldamine</string>
-    <string name="crypto_confirm_recipient_removal_button">Kinnita adressaadi eemaldamine</string>
+    <string name="crypto_cancel_recipient_removal_button">Tühista adressaadi eemaldamine</string>
+    <string name="crypto_confirm_recipient_removal_button">Eemalda adressaat ümbrikust</string>
     <string name="crypto_recipient_remove_button">Eemaldada adressaat</string>
     <string name="crypto_recipient_remove_confirmation_message">Soovid eemaldada adressaati?</string>
     <string name="crypto_new_title">Ümbriku krüpteerimine</string>
@@ -252,8 +252,8 @@
     <string name="signature_update_signature_selected_container_tab">Valitud %1$s, vahekaart %2$d / %3$d</string>
     <string name="signature_update_signature_unselected_container_tab">%1$s, vahekaart %2$d / %3$d</string>
 
-    <string name="signature_update_cancel_signature_removal_button">Katkesta allkirja eemaldamine</string>
-    <string name="signature_update_confirm_signature_removal_button">Kinnita allkirja eemaldamine</string>
+    <string name="signature_cancel_removal_button">Tühista allkirja eemaldamine</string>
+    <string name="signature_confirm_removal_button">Eemalda allkiri ümbrikust</string>
     <string name="signature_update_signature_remove_confirmation_message">Soovid eemaldada allkirja?</string>
 
     <string name="signature_details_role_and_address_title">Allkirjastaja</string>
@@ -419,7 +419,6 @@
     <string name="signing_cancel">Katkesta allkirjastamine</string>
     <string name="signing_cancelled">Allkirjastamine katkestatud</string>
     <string name="encryption_cancelled">Krüpteerimine katkestatud</string>
-    <string name="button_name">Nupp</string>
     <string name="signature_method">Allkirjastamise meetod</string>
     <string name="menu_language">Keel</string>
     <string name="item_selected">valitud</string>
@@ -457,6 +456,8 @@
     <string name="signature_error_details_reason_unknown">Allkirja staatust kuvatakse \"teadmata\", kui Sinu arvutisse pole lisatud kõiki kehtivuskinnituse teenuse sertifikaate ja/või nende kontrolliks vajalikke sertifikaate.\nLisainfo: https://www.id.ee/artikkel/digidoc4-klient-viga-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore</string>
     <string name="signature_error_details_button">TEHNILINE INFORMATSIOON</string>
     <string name="signature_error_details_button_accessibility">tehniline informatsioon</string>
+    <string name="expanded">Laiendatud</string>
+    <string name="collapsed">Ahendatud</string>
 
     <string name="signature_details_title">Allkirja detailid</string>
     <string name="signer_certificate_issuer_label">Allkirjastaja sertifikaadi väljaandja</string>

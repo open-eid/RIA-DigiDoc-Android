@@ -59,8 +59,6 @@ fun MessageDialog(
     val dismissIconResource = ImageVector.vectorResource(id = dismissIcon)
     val confirmIconResource = ImageVector.vectorResource(id = confirmIcon)
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
@@ -96,7 +94,7 @@ fun MessageDialog(
                                     testTagsAsResourceId = true
                                 }.testTag("messageDialogCancelIconButton"),
                         imageVector = ImageVector.vectorResource(id = R.drawable.ic_m3_close_48dp_wght400),
-                        contentDescription = "${stringResource(R.string.cancel_button)} $buttonName",
+                        contentDescription = stringResource(R.string.cancel_button),
                     )
                 }
             }
@@ -126,14 +124,14 @@ fun MessageDialog(
                                     testTagsAsResourceId = true
                                 }.testTag("messageDialogDismissButton"),
                         imageVector = dismissIconResource,
-                        contentDescription = "$dismissButtonContentDescription $buttonName",
+                        contentDescription = null,
                     )
                 }
                 Text(
                     modifier =
                         modifier
                             .semantics {
-                                this.contentDescription = dismissButtonText.lowercase()
+                                this.contentDescription = dismissButtonContentDescription.lowercase()
                                 testTagsAsResourceId = true
                             }.testTag("messageDialogDismissButtonText"),
                     text = dismissButtonText,
@@ -153,14 +151,14 @@ fun MessageDialog(
                                     testTagsAsResourceId = true
                                 }.testTag("messageDialogConfirmButton"),
                         imageVector = confirmIconResource,
-                        contentDescription = "$confirmButtonContentDescription $buttonName",
+                        contentDescription = null,
                     )
                 }
                 Text(
                     modifier =
                         modifier
                             .semantics {
-                                this.contentDescription = confirmButtonText.lowercase()
+                                this.contentDescription = confirmButtonContentDescription.lowercase()
                                 testTagsAsResourceId = true
                             }.testTag("messageDialogConfirmButtonText"),
                     text = confirmButtonText,

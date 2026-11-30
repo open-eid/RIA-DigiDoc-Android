@@ -50,7 +50,6 @@ fun EncryptButtonBottomBar(
     isEncryptButtonEnabled: Boolean = false,
     onEncryptButtonClick: () -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
     val encryptButtonText = stringResource(encryptButtonName)
     val encryptButtonContentDescriptionText = stringResource(encryptButtonContentDescription)
     Row(
@@ -86,7 +85,7 @@ fun EncryptButtonBottomBar(
                 modifier =
                     modifier
                         .semantics {
-                            contentDescription = "$encryptButtonContentDescriptionText $buttonName"
+                            contentDescription = encryptButtonContentDescriptionText
                         },
             )
         }

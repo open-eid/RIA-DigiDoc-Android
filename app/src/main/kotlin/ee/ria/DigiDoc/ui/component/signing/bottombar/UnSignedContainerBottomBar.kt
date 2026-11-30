@@ -56,8 +56,6 @@ fun UnSignedContainerBottomBar(
     @DrawableRes rightButtonIcon: Int,
     onRightButtonClick: () -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     Box(
         modifier =
             modifier
@@ -83,7 +81,7 @@ fun UnSignedContainerBottomBar(
             TextButton(onClick = onLeftButtonClick) {
                 Icon(
                     imageVector = ImageVector.vectorResource(leftButtonIcon),
-                    contentDescription = "$leftButtonContentDescription $buttonName",
+                    contentDescription = null,
                     modifier =
                         modifier
                             .size(iconSizeXXS)
@@ -117,7 +115,7 @@ fun UnSignedContainerBottomBar(
                     modifier =
                         modifier
                             .semantics {
-                                contentDescription = "$rightButtonContentDescription $buttonName"
+                                contentDescription = rightButtonContentDescription
                             },
                 )
             }

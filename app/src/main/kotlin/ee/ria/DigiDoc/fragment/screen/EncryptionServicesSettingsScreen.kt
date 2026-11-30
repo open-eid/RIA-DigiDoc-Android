@@ -266,8 +266,6 @@ fun EncryptionServicesSettingsScreen(
     val addCertificateButtonText = stringResource(R.string.main_settings_timestamp_cert_add_certificate_button)
     val noCertificateFoundText = stringResource(R.string.main_settings_timestamp_cert_no_certificate_found)
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     var openOptionChooserDialog by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -639,8 +637,7 @@ fun EncryptionServicesSettingsScreen(
                                                 modifier =
                                                     modifier
                                                         .semantics {
-                                                            contentDescription =
-                                                                "$showCertificateButtonText $buttonName"
+                                                            contentDescription = showCertificateButtonText
                                                             testTagsAsResourceId = true
                                                         }.testTag("encryptionServicesShowCertificateActionButton"),
                                                 text = showCertificateButtonText,
@@ -656,8 +653,7 @@ fun EncryptionServicesSettingsScreen(
                                             modifier =
                                                 modifier
                                                     .semantics {
-                                                        contentDescription =
-                                                            "$addCertificateButtonText $buttonName"
+                                                        contentDescription = addCertificateButtonText
                                                         testTagsAsResourceId = true
                                                     }.testTag("encryptionServicesAddCertificateActionButton"),
                                             text = addCertificateButtonText,

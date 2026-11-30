@@ -51,8 +51,6 @@ fun ToEncryptContainerBottomBar(
     @DrawableRes rightButtonIcon: Int,
     onRightButtonClick: () -> Unit,
 ) {
-    val buttonName = stringResource(id = R.string.button_name)
-
     Box(
         modifier =
             modifier
@@ -91,7 +89,7 @@ fun ToEncryptContainerBottomBar(
                     modifier =
                         modifier
                             .semantics {
-                                contentDescription = "$rightButtonContentDescription $buttonName"
+                                contentDescription = rightButtonContentDescription
                             },
                 )
             }

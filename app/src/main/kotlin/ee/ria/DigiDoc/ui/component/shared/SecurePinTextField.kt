@@ -89,7 +89,6 @@ fun SecurePinTextField(
         }
 
     val clearButtonText = stringResource(R.string.clear_text)
-    val buttonName = stringResource(R.string.button_name)
     val showPasswordText = stringResource(R.string.show_password)
     val hidePasswordText = stringResource(R.string.hide_password)
 
@@ -206,7 +205,7 @@ fun SecurePinTextField(
                                         },
                                     ),
                             imageVector = ImageVector.vectorResource(R.drawable.ic_icon_remove),
-                            contentDescription = "$clearButtonText $buttonName",
+                            contentDescription = clearButtonText,
                         )
                     }
                 }

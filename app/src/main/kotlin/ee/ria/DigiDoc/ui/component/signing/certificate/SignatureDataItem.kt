@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -85,8 +86,6 @@ fun SignatureDataItem(
             }
         }
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     Row(
         modifier =
             modifier
@@ -96,8 +95,6 @@ fun SignatureDataItem(
                 .semantics(mergeDescendants = true) {
                     if (isLink) {
                         this.contentDescription = "$contentDescriptionText $linkName"
-                    } else if (isWithCertificate) {
-                        this.contentDescription = "$contentDescriptionText $buttonName"
                     } else {
                         this.contentDescription = contentDescriptionText
                     }
@@ -105,7 +102,7 @@ fun SignatureDataItem(
                     if (isLink) {
                         it.clickable(enabled = true, onClick = { uriHandler.openUri(detailValue) })
                     } else if (isWithCertificate) {
-                        it.clickable(enabled = true, onClick = onCertificateButtonClick)
+                        it.clickable(enabled = true, role = Role.Button, onClick = onCertificateButtonClick)
                     } else {
                         it
                     }

@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -62,17 +63,20 @@ fun CryptoDataFileItem(
     val fileDescription = stringResource(R.string.file)
     val panelDescription = stringResource(R.string.panel)
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     Column {
         dataFiles.forEachIndexed { index, dataFile ->
             Card(
                 modifier =
                     modifier
                         .fillMaxWidth()
-                        .clickable(enabled = isMoreOptionsButtonShown) { onClick(dataFile) }
-                        .semantics {
-                            this.contentDescription = "$fileDescription ${index + 1} ${dataFile.name} $buttonName"
+                        .then(
+                            if (isMoreOptionsButtonShown) {
+                                Modifier.clickable(role = Role.Button) { onClick(dataFile) }
+                            } else {
+                                Modifier.semantics(mergeDescendants = true) {}
+                            },
+                        ).semantics {
+                            this.contentDescription = "$fileDescription ${index + 1} ${dataFile.name}"
                             testTagsAsResourceId = true
                         }.testTag("dataFileItemContainer"),
                 colors = CardDefaults.cardColors(containerColor = Color.Transparent),

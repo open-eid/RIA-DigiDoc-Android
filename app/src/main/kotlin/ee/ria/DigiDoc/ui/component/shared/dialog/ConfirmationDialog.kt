@@ -41,7 +41,6 @@ fun ConfirmationDialog(
 ) {
     val cancelButton = stringResource(R.string.cancel_button)
     val confirmButton = stringResource(R.string.ok_button)
-    val buttonName = stringResource(id = R.string.button_name)
 
     if (showDialog) {
         AlertDialog(
@@ -79,7 +78,7 @@ fun ConfirmationDialog(
                         modifier =
                             modifier
                                 .semantics {
-                                    this.contentDescription = "$cancelButton $buttonName"
+                                    this.contentDescription = cancelButton
                                     testTagsAsResourceId = true
                                 }.testTag("confirmationDialogCancelButton"),
                         text = cancelButton,
@@ -92,7 +91,7 @@ fun ConfirmationDialog(
                         modifier =
                             modifier
                                 .semantics {
-                                    this.contentDescription = "$confirmButton $buttonName"
+                                    this.contentDescription = confirmButton
                                     testTagsAsResourceId = true
                                 }.testTag("confirmationDialogConfirmButton"),
                         text = confirmButton,

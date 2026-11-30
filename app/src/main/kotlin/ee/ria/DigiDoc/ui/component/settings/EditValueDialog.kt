@@ -65,8 +65,6 @@ fun EditValueDialog(
 
     val focusRequester = remember { FocusRequester() }
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
     }

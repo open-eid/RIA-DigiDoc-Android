@@ -83,7 +83,6 @@ fun AdvancedSettingsScreen(
     val allowScreenshotsTitleText = stringResource(R.string.main_settings_allow_screenshots_title)
     val defaultSettingsButtonText = stringResource(R.string.main_settings_use_default_settings_button_title)
     val allowOpeningAllFileTypesButtonText = stringResource(R.string.main_settings_open_all_filetypes_title)
-    val buttonName = stringResource(id = R.string.button_name)
 
     Scaffold(
         modifier =
@@ -214,8 +213,7 @@ fun AdvancedSettingsScreen(
                             modifier
                                 .padding(vertical = SPadding)
                                 .semantics {
-                                    contentDescription =
-                                        "$defaultSettingsButtonText $buttonName"
+                                    contentDescription = defaultSettingsButtonText
                                     testTagsAsResourceId = true
                                 }.testTag("mainSettingsRestoreDefaultSettingsButton"),
                         text = defaultSettingsButtonText,
