@@ -251,18 +251,21 @@ fun TopBar(
                         imageVector = ImageVector.vectorResource(id = rightPrimaryIcon),
                         contentDescription =
                             if (rightPrimaryIconContentDescription == R.string.main_home_menu_help_accessibility) {
-                                if (isEstonianLanguageUsed.value) {
-                                    stringResource(id = R.string.main_home_menu_help) +
-                                        " link " +
+                                val helpAddress =
+                                    if (isEstonianLanguageUsed.value) {
                                         "w w w punkt i d punkt e e"
-                                } else {
-                                    stringResource(id = R.string.main_home_menu_help) + " " +
+                                    } else {
                                         TextUtil.splitTextAndJoin(
-                                            stringResource(id = R.string.main_home_menu_help_url_short),
+                                            stringResource(
+                                                id = R.string.main_home_menu_help_url,
+                                            ).toUri().host.orEmpty(),
                                             "",
                                             " ",
                                         )
-                                }
+                                    }
+                                "${stringResource(
+                                    id = R.string.main_home_menu_help_accessibility,
+                                )}. $helpAddress, ${stringResource(R.string.link)}"
                             } else {
                                 stringResource(id = rightPrimaryIconContentDescription)
                             },
