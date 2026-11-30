@@ -22,6 +22,7 @@ import ee.ria.DigiDoc.libdigidoclib.domain.model.ValidatorInterface
 import ee.ria.DigiDoc.ui.component.shared.TagBadge
 import ee.ria.DigiDoc.ui.theme.RIADigiDocTheme
 import ee.ria.DigiDoc.ui.theme.extendedColorScheme
+import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.spokenDates
 import ee.ria.DigiDoc.utilsLib.date.DateUtil
 import java.util.Date
 
@@ -119,6 +120,10 @@ fun ColoredSignedStatusText(
         }
     }
 }
+
+@Composable
+fun spokenValidUntil(validUntil: Date?): String? =
+    validUntil?.let { spokenDates(stringResource(R.string.signature_valid_until, DateUtil.dateFormat.format(it))) }
 
 @Preview(showBackground = true)
 @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

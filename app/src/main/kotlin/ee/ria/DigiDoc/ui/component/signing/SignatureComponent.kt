@@ -122,6 +122,7 @@ fun SignatureComponent(
                 val roles = signature.signerRoles.joinToString(" / ")
                 val roleAndAddress =
                     stringResource(R.string.signature_update_signature_role_and_address_title)
+                val validUntilText = spokenValidUntil(if (!isTimestamped) signature.validUntil else null)
 
                 Card(
                     modifier =
@@ -136,6 +137,7 @@ fun SignatureComponent(
                                                 nameText,
                                             )}, $statusText, $spokenSignedTime",
                                         )
+                                        validUntilText?.let { append(", $it") }
                                         if (roles.isNotEmpty()) {
                                             append(", $roleAndAddress: $roles")
                                         }

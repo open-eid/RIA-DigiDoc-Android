@@ -408,7 +408,8 @@ private fun WebEidErrorDialog(
                         modifier
                             .fillMaxWidth()
                             .padding(horizontal = SPadding)
-                            .padding(top = XSPadding),
+                            .padding(top = XSPadding)
+                            .semantics { heading() },
                     text = stringResource(id = R.string.web_eid_request_error),
                     textAlign = TextAlign.Start,
                     style = MaterialTheme.typography.titleLarge,

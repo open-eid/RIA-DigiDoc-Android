@@ -32,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -249,6 +250,23 @@ fun MyEidPinScreen(
         }
     }
 
+    val stepTitle =
+        when {
+            showNewRepeatPinField.value -> newPinRepeatedText
+            showNewPinField.value -> newPinText
+            else -> currentPinText
+        }.lowercase()
+    var announcedStepTitle by remember { mutableStateOf(stepTitle) }
+
+    LaunchedEffect(stepTitle) {
+        if (stepTitle != announcedStepTitle) {
+            announcedStepTitle = stepTitle
+            if (isTalkBackEnabled(context)) {
+                sendAccessibilityEvent(context, stepTitle)
+            }
+        }
+    }
+
     LaunchedEffect(pinErrorText.value) {
         if (isTalkBackEnabled(context) && pinErrorText.value.isNotEmpty()) {
             sendAccessibilityEvent(
@@ -281,6 +299,7 @@ fun MyEidPinScreen(
 
             showNFCScreen.value = false
             showMessage(message)
+            announcedStepTitle = currentPinText.lowercase()
             resetToBeginning()
             if (isPinBlocked) {
                 resetPins()
@@ -627,6 +646,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidCurrentPinTextField"),
                                 pin = currentPinState,
                                 label = pinCodeLabel,
+                                accessibilityLabel = currentPinText.lowercase(),
                                 focusRequester = currentPinFocusRequester,
                                 pinCodeTextEdited = null,
                                 isError = !isCurrentPinValid,
@@ -690,6 +710,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidNewPinTextField"),
                                 pin = newPinState,
                                 label = pinCodeLabel,
+                                accessibilityLabel = newPinText.lowercase(),
                                 focusRequester = newPinFocusRequester,
                                 pinCodeTextEdited = null,
                                 isError = !isNewPinValid,
@@ -782,6 +803,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidNewPinRepeatedTextField"),
                                 pin = newPinRepeatedState,
                                 label = pinCodeLabel,
+                                accessibilityLabel = newPinRepeatedText.lowercase(),
                                 focusRequester = newPinRepeatedFocusRequester,
                                 pinCodeTextEdited = null,
                                 isError = !isNewRepeatedPinValid,
