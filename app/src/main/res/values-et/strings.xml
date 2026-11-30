@@ -216,6 +216,8 @@
     <string name="crypto_recipients_recipient_add_success">Adressaat lisatud</string>
     <string name="crypto_encrypt_error">Ümbriku krüpteerimine ebaõnnestus.</string>
     <string name="crypto_decrypt_error">Ümbriku dekrüpteerimine ebaõnnestus.</string>
+    <string name="crypto_key_server_not_configured">Võtmeedastusserver ei ole seadistatud</string>
+    <string name="crypto_key_server_network_error">Võrguühenduse viga. Palun kontrolli oma võrgu sätteid. Põhjuseks võib olla ka, et mõni CDoc server ei ole kättesaadav.</string>
     <string name="crypto_decrypt_wrong_password">Vale parool.</string>
     <string name="crypto_encrypt_data_files_empty_error">Ei saa luua tühja krüptokonteinerit</string>
     <string name="crypto_encrypt_recipients_empty_error">Ei saa luua krüptokonteinerit ilma adressaatideta</string>

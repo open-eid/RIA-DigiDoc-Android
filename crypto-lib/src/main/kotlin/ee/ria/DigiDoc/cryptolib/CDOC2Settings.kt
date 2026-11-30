@@ -54,37 +54,31 @@ class CDOC2Settings
             ) ?: defaultValue
         }
 
-        fun getCDOC2PostURL(domain: String): String {
-            val configurationProvider = configurationRepository.getConfiguration()
-            val configPostUrl =
-                configurationProvider
-                    ?.cdoc2Conf
-                    ?.values
-                    ?.firstOrNull { it.post == domain }
-                    ?.post
-                    ?: return preferences.getString(
+        fun getCDOC2PostURL(serverId: String): String =
+            configurationRepository
+                .getConfiguration()
+                ?.cdoc2Conf
+                ?.get(serverId)
+                ?.post
+                ?: preferences
+                    .getString(
                         resources.getString(R.string.crypto_settings_use_cdoc2_post_url),
                         "",
-                    ) ?: ""
+                    )?.takeIf { serverId == getCDOC2UUID() }
+                ?: ""
 
-            return configPostUrl
-        }
-
-        fun getCDOC2FetchURL(domain: String): String {
-            val configurationProvider = configurationRepository.getConfiguration()
-            val configFetchUrl =
-                configurationProvider
-                    ?.cdoc2Conf
-                    ?.values
-                    ?.firstOrNull { it.fetch == domain }
-                    ?.fetch
-                    ?: return preferences.getString(
+        fun getCDOC2FetchURL(serverId: String): String =
+            configurationRepository
+                .getConfiguration()
+                ?.cdoc2Conf
+                ?.get(serverId)
+                ?.fetch
+                ?: preferences
+                    .getString(
                         resources.getString(R.string.crypto_settings_use_cdoc2_fetch_url),
                         "",
-                    ) ?: ""
-
-            return configFetchUrl
-        }
+                    )?.takeIf { serverId == getCDOC2UUID() }
+                ?: ""
 
         fun getCDOC2Cert(): String? {
             val cryptoCertName =

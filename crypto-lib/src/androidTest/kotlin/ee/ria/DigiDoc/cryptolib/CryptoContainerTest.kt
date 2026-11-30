@@ -49,6 +49,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -662,6 +663,30 @@ class CryptoContainerTest {
 
             assertTrue(result.decrypted)
             assertEquals("ko.png", result.getDataFiles().first().name)
+        }
+
+    @Test
+    fun cryptoContainer_decrypt_keyServerFetchUrlMissingReportsLibcdocError() =
+        runTest {
+            val settingsWithoutKeyServers = CDOC2Settings(context, mockConfigurationRepository)
+            val cryptoContainer =
+                openOrCreate(context, containerCDOC2Network, listOf(containerCDOC2Network), settingsWithoutKeyServers)
+
+            val exception =
+                assertThrows(CryptoException::class.java) {
+                    decrypt(
+                        context,
+                        containerCDOC2Network,
+                        cryptoContainer.getRecipients(),
+                        Base64.getDecoder().decode(authCert),
+                        "1234".toByteArray(),
+                        mock(Token::class.java),
+                        settingsWithoutKeyServers,
+                        mockConfigurationRepository,
+                    )
+                }
+
+            assertTrue(exception.message.orEmpty().contains("No FETCH_URL found for server"))
         }
 
     @Test(expected = CryptoException::class)

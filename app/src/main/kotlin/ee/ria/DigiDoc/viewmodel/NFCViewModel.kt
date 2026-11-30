@@ -430,6 +430,12 @@ class NFCViewModel
                                     message.contains("Certificate status: unknown") ->
                                         showUnknownCertificateError(ex)
 
+                                    message.contains("No FETCH_URL found") ->
+                                        showKeyServerNotConfiguredError(ex)
+
+                                    message.contains("Cannot connect to") ->
+                                        showKeyServerConnectionError(ex)
+
                                     handleGeneralException(ex) ->
                                         Unit
 
@@ -801,6 +807,16 @@ class NFCViewModel
         private fun showNoLockFoundError(e: Exception) {
             _errorState.update { NFCError.NoLockFound(R.string.no_lock_found) }
             errorLog(logTag, "Unable to decrypt with NFC - No lock found with certificate key", e)
+        }
+
+        private fun showKeyServerConnectionError(e: Exception) {
+            _errorState.update { NFCError.NoInternetConnection(R.string.crypto_key_server_network_error) }
+            errorLog(logTag, "Unable to decrypt with NFC - Cannot connect to key transfer server", e)
+        }
+
+        private fun showKeyServerNotConfiguredError(e: Exception) {
+            _errorState.update { NFCError.GeneralError(R.string.crypto_key_server_not_configured) }
+            errorLog(logTag, "Unable to decrypt with NFC - Key transfer server is not configured", e)
         }
 
         private fun showRevokedCertificateError(e: Exception) {
