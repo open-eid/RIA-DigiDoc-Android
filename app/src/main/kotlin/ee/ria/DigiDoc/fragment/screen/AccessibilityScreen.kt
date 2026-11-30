@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -189,9 +188,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenReaderIntroductionIos"),
+                            ).testTag("mainAccessibilityIntroductionScreenReaderIntroductionIos"),
                     text = stringResource(R.string.main_accessibility_introduction_screen_reader_introduction_ios),
                 )
                 DynamicText(
@@ -200,9 +197,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenReaderIntroductionAndroid"),
+                            ).testTag("mainAccessibilityIntroductionScreenReaderIntroductionAndroid"),
                     text = stringResource(R.string.main_accessibility_introduction_screen_reader_introduction_android),
                 )
                 Text(
@@ -242,9 +237,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenMagnificationScreenToolsIos"),
+                            ).testTag("mainAccessibilityIntroductionScreenMagnificationScreenToolsIos"),
                     text =
                         stringResource(
                             R.string.main_accessibility_introduction_screen_magnification_screen_tools_ios,
@@ -256,9 +249,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenMagnificationScreenToolsAndroid"),
+                            ).testTag("mainAccessibilityIntroductionScreenMagnificationScreenToolsAndroid"),
                     text =
                         stringResource(
                             R.string.main_accessibility_introduction_screen_magnification_screen_tools_android,
@@ -279,9 +270,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenMagnificationToolsIos"),
+                            ).testTag("mainAccessibilityIntroductionScreenMagnificationToolsIos"),
                     text = stringResource(R.string.main_accessibility_introduction_screen_magnification_tools_ios),
                 )
                 DynamicText(
@@ -290,9 +279,7 @@ fun AccessibilityScreen(
                             .padding(
                                 horizontal = SPadding,
                                 vertical = SPadding,
-                            ).semantics {
-                                stateDescription = "link"
-                            }.testTag("mainAccessibilityIntroductionScreenMagnificationToolsAndroid"),
+                            ).testTag("mainAccessibilityIntroductionScreenMagnificationToolsAndroid"),
                     text = stringResource(R.string.main_accessibility_introduction_screen_magnification_tools_android),
                 )
                 InvisibleElement(modifier = modifier)

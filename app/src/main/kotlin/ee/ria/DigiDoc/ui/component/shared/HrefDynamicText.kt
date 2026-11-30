@@ -5,8 +5,6 @@
 
 package ee.ria.DigiDoc.ui.component.shared
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -15,25 +13,23 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration.Companion.Underline
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import ee.ria.DigiDoc.R
 
 @Composable
 fun HrefDynamicText(
@@ -49,37 +45,18 @@ fun HrefDynamicText(
             textAlign = TextAlign.Start,
         ),
 ) {
-    val uriHandler = LocalUriHandler.current
-    val linkColor = MaterialTheme.colorScheme.onSecondaryContainer
+    val linkStyles = linkStyles(MaterialTheme.colorScheme.onSecondaryContainer)
+    val linkDescription = stringResource(R.string.link)
     val annotatedStringWithLinks =
         createAnnotatedStringWithLinks(
             text1,
             text2,
             linkText,
             linkUrl,
-            linkColor,
+            linkStyles,
             newLineBeforeLink,
             newLineBeforeText2,
         )
-
-    val onClick: (Int) -> Unit = { offset ->
-        annotatedStringWithLinks
-            .getStringAnnotations(tag = "URL", start = offset, end = offset)
-            .firstOrNull()
-            ?.let { annotation ->
-                uriHandler.openUri(annotation.item)
-            }
-    }
-
-    val layoutResult = remember { mutableStateOf<TextLayoutResult?>(null) }
-    val pressIndicator =
-        Modifier.pointerInput(onClick) {
-            detectTapGestures { pos ->
-                layoutResult.value?.let { layoutResult ->
-                    onClick(layoutResult.getOffsetForPosition(pos))
-                }
-            }
-        }
 
     val windowInfo = LocalWindowInfo.current
     val containerHeight = with(LocalDensity.current) { windowInfo.containerSize.height.toDp() }
@@ -91,24 +68,18 @@ fun HrefDynamicText(
                 .wrapContentHeight()
                 .heightIn(max = containerHeight / 2)
                 .verticalScroll(rememberScrollState())
-                .testTag("hrefDynamicText")
-                .then(pressIndicator)
-                .semantics(mergeDescendants = true) {
-                    if (!linkUrl.isEmpty()) {
-                        contentDescription = "$text1 $text2 $linkText link $linkUrl"
+                .semantics {
+                    if (linkUrl.isNotEmpty()) {
+                        val text = annotatedStringWithLinks.text
+                        val spokenUrl = linkUrl.substringAfter("://").removeSuffix("/")
+                        contentDescription =
+                            if (text.contains(spokenUrl)) {
+                                "$text, $linkDescription"
+                            } else {
+                                "$text, $spokenUrl, $linkDescription"
+                            }
                     }
-                }.let {
-                    val urlInText =
-                        annotatedStringWithLinks
-                            .getStringAnnotations(tag = "URL", start = 0, end = annotatedStringWithLinks.length)
-                            .firstOrNull()
-                            ?.item
-                    if (!urlInText.isNullOrEmpty()) {
-                        it.clickable(enabled = true, onClick = { uriHandler.openUri(urlInText) })
-                    } else {
-                        it
-                    }
-                },
+                }.testTag("hrefDynamicText"),
         text = annotatedStringWithLinks,
         style = textStyle,
     )
@@ -119,7 +90,7 @@ fun createAnnotatedStringWithLinks(
     text2: String?,
     linkText: String,
     linkUrl: String,
-    linkColor: Color,
+    linkStyles: TextLinkStyles,
     newLineBeforeLink: Boolean = false,
     newLineBeforeText2: Boolean = false,
 ): AnnotatedString =
@@ -132,21 +103,20 @@ fun createAnnotatedStringWithLinks(
             append(" ")
         }
 
-        pushStringAnnotation(tag = "URL", annotation = linkUrl)
-        withStyle(
-            SpanStyle(
-                color = linkColor,
-                textDecoration = Underline,
-            ),
-        ) {
-            append(linkText)
+        if (linkUrl.isNotEmpty()) {
+            withLink(LinkAnnotation.Url(url = linkUrl, styles = linkStyles)) {
+                append(linkText)
+            }
+        } else {
+            withStyle(linkStyles.style ?: SpanStyle()) {
+                append(linkText)
+            }
         }
-        pop()
 
         text2?.let {
             if (newLineBeforeText2) {
                 appendLine()
-            } else {
+            } else if (it.firstOrNull()?.isLetterOrDigit() == true) {
                 append(" ")
             }
             append(it)

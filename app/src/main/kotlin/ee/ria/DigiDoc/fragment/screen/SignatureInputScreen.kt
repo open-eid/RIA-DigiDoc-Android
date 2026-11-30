@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -202,7 +203,7 @@ fun SignatureInputScreen(
                             modifier
                                 .fillMaxWidth()
                                 .background(Color.Transparent)
-                                .clickable {
+                                .clickable(role = Role.Button) {
                                     navController.navigate(
                                         Route.SignatureMethodScreen.route,
                                     )
