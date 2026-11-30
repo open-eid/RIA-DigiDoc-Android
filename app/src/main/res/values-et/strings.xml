@@ -545,6 +545,8 @@
     <string name="main_accessibility_introduction_screen_magnification_tools">Ekraani suurendamise abivahendid:</string>
     <string name="main_accessibility_introduction_screen_magnification_tools_ios">Zoom (iOS, sisseehitatud) https://support.apple.com/et-ee/guide/iphone/iph3e2e367e/ios</string>
     <string name="main_accessibility_introduction_screen_magnification_tools_android">Magnification (Android, sisseehitatud) https://support.google.com/accessibility/android/answer/6006949?hl=en</string>
+    <string name="main_accessibility_app_settings_title">RIA DigiDoc ligipääsetavuse seaded</string>
+    <string name="main_accessibility_app_settings_theme">RIA DigiDoc võimaldab muuta rakenduse värviteemat. Selleks vajuta ekraani paremas ülanurgas nuppu %1$s (hammasratta ikoon), vali %2$s ning seejärel %3$s, %4$s või %5$s. %3$s järgib sinu nutiseadme tumeda režiimi seadet.</string>
 
     <!-- Main About -->
     <string name="main_about_digidoc_and_el_logos">Projekti on kaasrahastanud Euroopa Liit</string>

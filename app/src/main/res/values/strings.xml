@@ -545,6 +545,8 @@
     <string name="main_accessibility_introduction_screen_magnification_tools">Screen magnification tools:</string>
     <string name="main_accessibility_introduction_screen_magnification_tools_ios">Zoom (iOS, built in) https://support.apple.com/en-gb/guide/iphone/iph3e2e367e/ios</string>
     <string name="main_accessibility_introduction_screen_magnification_tools_android">Magnification (Android, built in) https://support.google.com/accessibility/android/answer/6006949?hl=en</string>
+    <string name="main_accessibility_app_settings_title">Accessibility settings in RIA DigiDoc</string>
+    <string name="main_accessibility_app_settings_theme">RIA DigiDoc lets you change the colour theme of the application. To change it, tap the %1$s button (gear icon) in the top right corner of the screen, select %2$s and choose %3$s, %4$s or %5$s. %3$s follows the dark mode setting of your smart device.</string>
 
     <!-- Main About -->
     <string name="main_about_digidoc_and_el_logos">The project is co-funded by the European Union</string>
