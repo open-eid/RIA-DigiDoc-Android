@@ -7,7 +7,6 @@ package ee.ria.DigiDoc.ui.component.myeid.pinandcertificate
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.ui.component.shared.HrefDynamicText
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.LINE_HEIGHT
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
@@ -119,7 +119,7 @@ fun MyEidPinAndCertificateView(
                         modifier
                             .weight(1f)
                             .padding(vertical = XSPadding)
-                            .focusable()
+                            .focusableWithIndication()
                             .semantics(mergeDescendants = true) {
                                 this.contentDescription = spokenTitleAndSubtitle
                                 testTagsAsResourceId = true

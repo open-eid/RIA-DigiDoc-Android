@@ -6,7 +6,6 @@
 package ee.ria.DigiDoc.ui.component.signing
 
 import android.content.res.Configuration
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.asFlow
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.LPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXL
@@ -116,7 +116,7 @@ fun SmartIdSignatureUpdateContainer(
             modifier =
                 modifier
                     .fillMaxWidth()
-                    .focusable()
+                    .focusableWithIndication()
                     .semantics {
                         liveRegion = LiveRegionMode.Assertive
                         if (challengeText.isEmpty()) {

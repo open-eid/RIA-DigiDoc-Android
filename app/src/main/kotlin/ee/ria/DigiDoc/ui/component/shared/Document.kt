@@ -54,8 +54,7 @@ fun Document(
                 .fillMaxWidth()
                 .semantics {
                     this.contentDescription = "$documentTitle ${formatNumbers(name).lowercase()}"
-                }.focusable(true)
-                .clickable(onClick = onItemClick)
+                }.clickable(onClick = onItemClick)
                 .testTag("recentDocumentsItem"),
     ) {
         val (

@@ -7,7 +7,6 @@ package ee.ria.DigiDoc.ui.component.shared.dialog
 
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -45,6 +44,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
@@ -99,7 +99,7 @@ fun WrongCanDialog(onDismiss: (doNotShowAgain: Boolean) -> Unit) {
                         Modifier
                             .padding(top = SPadding)
                             .focusRequester(focusRequester)
-                            .focusable(),
+                            .focusableWithIndication(),
                     text = annotatedString,
                 )
 

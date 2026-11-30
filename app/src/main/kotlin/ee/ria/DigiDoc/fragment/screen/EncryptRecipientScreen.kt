@@ -6,7 +6,6 @@
 package ee.ria.DigiDoc.fragment.screen
 
 import android.content.res.Configuration
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -43,8 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -81,6 +78,7 @@ import ee.ria.DigiDoc.ui.component.shared.StatusSnackbarHost
 import ee.ria.DigiDoc.ui.component.shared.TabItem
 import ee.ria.DigiDoc.ui.component.shared.TabView
 import ee.ria.DigiDoc.ui.component.shared.TopBar
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.component.shared.recipientCertText
 import ee.ria.DigiDoc.ui.component.shared.recipientContentDescription
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
@@ -520,9 +518,7 @@ private fun RecipientTabContent(
                         .fillMaxWidth()
                         .padding(SPadding)
                         .semantics { heading() }
-                        .focusable(enabled = true)
-                        .focusTarget()
-                        .focusProperties { canFocus = true },
+                        .focusableWithIndication(),
                 textAlign = TextAlign.Start,
                 style = MaterialTheme.typography.headlineSmall,
             )

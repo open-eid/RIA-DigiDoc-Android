@@ -6,7 +6,6 @@
 package ee.ria.DigiDoc.ui.component.signing
 
 import android.content.res.Configuration
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.libdigidoclib.domain.model.ValidatorInterface
 import ee.ria.DigiDoc.ui.component.shared.TagBadge
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.RIADigiDocTheme
 import ee.ria.DigiDoc.ui.theme.extendedColorScheme
 import ee.ria.DigiDoc.utilsLib.date.DateUtil
@@ -87,7 +87,7 @@ fun ColoredSignedStatusText(
                 modifier =
                     modifier
                         .alignByBaseline()
-                        .focusable()
+                        .focusableWithIndication()
                         .testTag("signatureUpdateListValidUntil"),
             )
         }
@@ -100,7 +100,7 @@ fun ColoredSignedStatusText(
                 modifier =
                     modifier
                         .alignByBaseline()
-                        .focusable()
+                        .focusableWithIndication()
                         .testTag("signatureUpdateListSignatureStatus"),
             )
 
@@ -111,7 +111,7 @@ fun ColoredSignedStatusText(
                     modifier =
                         modifier
                             .alignByBaseline()
-                            .focusable()
+                            .focusableWithIndication()
                             .testTag("signatureUpdateListSignatureStatusCaution"),
                     style = TextStyle(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                 )

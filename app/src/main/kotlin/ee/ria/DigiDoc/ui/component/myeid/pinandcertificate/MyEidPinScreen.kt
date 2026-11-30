@@ -36,9 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -68,6 +66,7 @@ import ee.ria.DigiDoc.ui.component.shared.PrimaryOutlinedButton
 import ee.ria.DigiDoc.ui.component.shared.SecurePinTextField
 import ee.ria.DigiDoc.ui.component.shared.StatusSnackbarHost
 import ee.ria.DigiDoc.ui.component.shared.TopBar
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.component.signing.NFCSignatureUpdateContainer
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
@@ -571,9 +570,7 @@ fun MyEidPinScreen(
                                     this.contentDescription = title.lowercase()
                                     traversalIndex = 1f
                                     testTagsAsResourceId = true
-                                }.focusable(enabled = true)
-                                .focusTarget()
-                                .focusProperties { canFocus = true }
+                                }.focusableWithIndication()
                                 .testTag("myEidPinChangeTitle"),
                         textAlign = TextAlign.Start,
                         style = MaterialTheme.typography.headlineSmall,
@@ -648,7 +645,7 @@ fun MyEidPinScreen(
                                     modifier
                                         .fillMaxWidth()
                                         .zIndex(2f)
-                                        .focusable(true)
+                                        .focusableWithIndication()
                                         .semantics {
                                             this.contentDescription = pinLengthRequirementText.lowercase()
                                             traversalIndex = 2f
@@ -712,9 +709,7 @@ fun MyEidPinScreen(
                                         .focusRequester(newPinDescriptionFocusRequester)
                                         .fillMaxWidth()
                                         .zIndex(5f)
-                                        .focusable(enabled = true)
-                                        .focusTarget()
-                                        .focusProperties { canFocus = true }
+                                        .focusableWithIndication()
                                         .semantics {
                                             this.contentDescription =
                                                 "$pinDifferentRequirementText $pinLengthRequirementText"
@@ -738,7 +733,7 @@ fun MyEidPinScreen(
                                             .zIndex(6f)
                                             .padding(vertical = XSPadding)
                                             .fillMaxWidth()
-                                            .focusable(true)
+                                            .focusableWithIndication()
                                             .semantics {
                                                 traversalIndex = 6f
                                                 testTagsAsResourceId = true
@@ -794,9 +789,7 @@ fun MyEidPinScreen(
                                         .focusRequester(newPinRepeatedDescriptionFocusRequester)
                                         .fillMaxWidth()
                                         .zIndex(9f)
-                                        .focusable(enabled = true)
-                                        .focusTarget()
-                                        .focusProperties { canFocus = true }
+                                        .focusableWithIndication()
                                         .semantics {
                                             this.contentDescription =
                                                 "$pinDifferentRequirementText $pinLengthRequirementText".lowercase()
@@ -820,7 +813,7 @@ fun MyEidPinScreen(
                                             .zIndex(10f)
                                             .padding(vertical = XSPadding)
                                             .fillMaxWidth()
-                                            .focusable(true)
+                                            .focusableWithIndication()
                                             .semantics {
                                                 traversalIndex = 10f
                                                 testTagsAsResourceId = true

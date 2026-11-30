@@ -8,7 +8,6 @@ package ee.ria.DigiDoc.ui.component.shared
 import android.content.res.Configuration
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -64,7 +64,7 @@ fun PrimaryButton(
                 .semantics(mergeDescendants = true) {
                     testTagsAsResourceId = true
                 }.fillMaxWidth()
-                .focusable(enabled = isFocusable),
+                .focusProperties { canFocus = isFocusable },
         shape = RoundedCornerShape(buttonCornerShapeSize),
         contentPadding = PaddingValues(zeroPadding),
         enabled = enabled,

@@ -6,7 +6,6 @@
 package ee.ria.DigiDoc.ui.component.shared.dialog
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.ui.component.shared.CancelAndOkButtonRow
 import ee.ria.DigiDoc.ui.component.shared.InvisibleElement
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.buttonRoundCornerShape
 import kotlinx.coroutines.delay
@@ -81,7 +81,7 @@ fun CourierCardActivationDialog(
                                 .padding(SPadding)
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester)
-                                .focusable(),
+                                .focusableWithIndication(),
                         text = stringResource(message),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onBackground,

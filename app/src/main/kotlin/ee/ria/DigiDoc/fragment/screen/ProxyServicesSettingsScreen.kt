@@ -6,7 +6,9 @@
 package ee.ria.DigiDoc.fragment.screen
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -24,6 +27,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -63,6 +69,7 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.LPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSBorder
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
+import ee.ria.DigiDoc.ui.theme.Dimensions.radioButtonRippleRadius
 import ee.ria.DigiDoc.ui.theme.buttonRoundedCornerShape
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.isDottedNumber
 import ee.ria.DigiDoc.utils.extensions.notAccessible
@@ -221,6 +228,7 @@ fun ProxyServicesSettingsScreen(
                     .padding(SPadding)
                     .verticalScroll(rememberScrollState()),
         ) {
+            val noProxyInteractionSource = remember { MutableInteractionSource() }
             Card(
                 modifier =
                     modifier
@@ -239,10 +247,17 @@ fun ProxyServicesSettingsScreen(
                         modifier
                             .fillMaxWidth()
                             .padding(SPadding)
-                            .clickable {
+                            .selectable(
+                                selected = settingsProxyChoice.value == ProxySetting.NO_PROXY.name,
+                                interactionSource = noProxyInteractionSource,
+                                indication = LocalIndication.current,
+                                role = Role.RadioButton,
+                            ) {
                                 settingsProxyChoice.value = ProxySetting.NO_PROXY.name
                                 setProxySetting(ProxySetting.NO_PROXY)
                                 sharedSettingsViewModel.saveProxySettings()
+                            }.semantics {
+                                contentDescription = noProxyText
                             },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -255,20 +270,24 @@ fun ProxyServicesSettingsScreen(
                     )
                     RadioButton(
                         modifier =
-                            modifier
-                                .semantics {
-                                    contentDescription = noProxyText
-                                },
+                            Modifier
+                                .minimumInteractiveComponentSize()
+                                .indication(
+                                    interactionSource = noProxyInteractionSource,
+                                    indication =
+                                        ripple(
+                                            bounded = false,
+                                            radius = radioButtonRippleRadius,
+                                            enableFocusIndication = false,
+                                        ),
+                                ),
                         selected = settingsProxyChoice.value == ProxySetting.NO_PROXY.name,
-                        onClick = {
-                            settingsProxyChoice.value = ProxySetting.NO_PROXY.name
-                            setProxySetting(ProxySetting.NO_PROXY)
-                            sharedSettingsViewModel.saveProxySettings()
-                        },
+                        onClick = null,
                     )
                 }
             }
 
+            val systemProxyInteractionSource = remember { MutableInteractionSource() }
             Card(
                 modifier =
                     modifier
@@ -287,10 +306,17 @@ fun ProxyServicesSettingsScreen(
                         modifier
                             .fillMaxWidth()
                             .padding(SPadding)
-                            .clickable {
+                            .selectable(
+                                selected = settingsProxyChoice.value == ProxySetting.SYSTEM_PROXY.name,
+                                interactionSource = systemProxyInteractionSource,
+                                indication = LocalIndication.current,
+                                role = Role.RadioButton,
+                            ) {
                                 settingsProxyChoice.value = ProxySetting.SYSTEM_PROXY.name
                                 setProxySetting(ProxySetting.SYSTEM_PROXY)
                                 sharedSettingsViewModel.saveProxySettings()
+                            }.semantics {
+                                contentDescription = systemProxyText
                             },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -303,20 +329,24 @@ fun ProxyServicesSettingsScreen(
                     )
                     RadioButton(
                         modifier =
-                            modifier
-                                .semantics {
-                                    contentDescription = systemProxyText
-                                },
+                            Modifier
+                                .minimumInteractiveComponentSize()
+                                .indication(
+                                    interactionSource = systemProxyInteractionSource,
+                                    indication =
+                                        ripple(
+                                            bounded = false,
+                                            radius = radioButtonRippleRadius,
+                                            enableFocusIndication = false,
+                                        ),
+                                ),
                         selected = settingsProxyChoice.value == ProxySetting.SYSTEM_PROXY.name,
-                        onClick = {
-                            settingsProxyChoice.value = ProxySetting.SYSTEM_PROXY.name
-                            setProxySetting(ProxySetting.SYSTEM_PROXY)
-                            sharedSettingsViewModel.saveProxySettings()
-                        },
+                        onClick = null,
                     )
                 }
             }
 
+            val manualProxyInteractionSource = remember { MutableInteractionSource() }
             Card(
                 modifier =
                     modifier
@@ -335,7 +365,12 @@ fun ProxyServicesSettingsScreen(
                         modifier
                             .fillMaxWidth()
                             .padding(SPadding)
-                            .clickable {
+                            .selectable(
+                                selected = settingsProxyChoice.value == ProxySetting.MANUAL_PROXY.name,
+                                interactionSource = manualProxyInteractionSource,
+                                indication = LocalIndication.current,
+                                role = Role.RadioButton,
+                            ) {
                                 val proxyPortValue = proxyPort.text.toIntOrNull() ?: 80
                                 settingsProxyChoice.value = ProxySetting.MANUAL_PROXY.name
                                 setProxySetting(ProxySetting.MANUAL_PROXY)
@@ -347,6 +382,8 @@ fun ProxyServicesSettingsScreen(
                                         password = proxyPassword.text,
                                     ),
                                 )
+                            }.semantics {
+                                contentDescription = manualProxyText
                             },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -360,24 +397,19 @@ fun ProxyServicesSettingsScreen(
                     )
                     RadioButton(
                         modifier =
-                            modifier
-                                .semantics {
-                                    contentDescription = manualProxyText
-                                },
-                        selected = settingsProxyChoice.value == ProxySetting.MANUAL_PROXY.name,
-                        onClick = {
-                            val proxyPortValue = proxyPort.text.toIntOrNull() ?: 80
-                            settingsProxyChoice.value = ProxySetting.MANUAL_PROXY.name
-                            setProxySetting(ProxySetting.MANUAL_PROXY)
-                            sharedSettingsViewModel.saveProxySettings(
-                                ManualProxy(
-                                    host = proxyHost.text,
-                                    port = proxyPortValue,
-                                    username = proxyUsername.text,
-                                    password = proxyPassword.text,
+                            Modifier
+                                .minimumInteractiveComponentSize()
+                                .indication(
+                                    interactionSource = manualProxyInteractionSource,
+                                    indication =
+                                        ripple(
+                                            bounded = false,
+                                            radius = radioButtonRippleRadius,
+                                            enableFocusIndication = false,
+                                        ),
                                 ),
-                            )
-                        },
+                        selected = settingsProxyChoice.value == ProxySetting.MANUAL_PROXY.name,
+                        onClick = null,
                     )
                 }
 
