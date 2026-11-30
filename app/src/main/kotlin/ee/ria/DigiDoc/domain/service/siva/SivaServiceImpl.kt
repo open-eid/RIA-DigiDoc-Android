@@ -10,6 +10,7 @@ import ee.ria.DigiDoc.common.Constant.ASICS_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.PDF_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.SEND_SIVA_CONTAINER_NOTIFICATION_MIMETYPES
 import ee.ria.DigiDoc.libdigidoclib.SignedContainer
+import ee.ria.DigiDoc.utilsLib.extensions.hasDuplicateZipEntries
 import ee.ria.DigiDoc.utilsLib.extensions.isCades
 import ee.ria.DigiDoc.utilsLib.extensions.isSignedPDF
 import ee.ria.DigiDoc.utilsLib.extensions.isXades
@@ -36,6 +37,10 @@ class SivaServiceImpl
             }
 
             val file = files.first()
+            if (file.hasDuplicateZipEntries()) {
+                return false
+            }
+
             val mimetype = mimeTypeResolver.mimeType(file)?.lowercase()
 
             return SEND_SIVA_CONTAINER_NOTIFICATION_MIMETYPES.contains(mimetype) &&

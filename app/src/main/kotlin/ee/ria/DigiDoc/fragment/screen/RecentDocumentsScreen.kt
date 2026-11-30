@@ -82,6 +82,7 @@ import ee.ria.DigiDoc.utils.Route
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.sendAccessibilityEvent
 import ee.ria.DigiDoc.utils.extensions.reachedBottom
 import ee.ria.DigiDoc.utils.snackbar.SnackBarManager.showMessage
+import ee.ria.DigiDoc.utilsLib.extensions.hasDuplicateZipEntries
 import ee.ria.DigiDoc.utilsLib.extensions.isCades
 import ee.ria.DigiDoc.utilsLib.extensions.isXades
 import ee.ria.DigiDoc.viewmodel.RecentDocumentsViewModel
@@ -332,7 +333,8 @@ fun RecentDocumentsScreen(
                                                 ) ||
                                                     document.isCades(context)
                                             ) &&
-                                            !document.isXades(context)
+                                            !document.isXades(context) &&
+                                            !document.hasDuplicateZipEntries()
                                         ) {
                                             showSivaDialog.value = true
                                         } else {
@@ -439,7 +441,8 @@ fun RecentDocumentsScreen(
                                                 ) ||
                                                     document.isCades(context)
                                             ) &&
-                                            !document.isXades(context)
+                                            !document.isXades(context) &&
+                                            !document.hasDuplicateZipEntries()
                                         ) {
                                             showSivaDialog.value = true
                                         } else {

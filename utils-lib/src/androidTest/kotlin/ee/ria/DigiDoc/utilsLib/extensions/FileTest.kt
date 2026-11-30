@@ -17,6 +17,8 @@ import ee.ria.DigiDoc.common.Constant.DEFAULT_MIME_TYPE
 import ee.ria.DigiDoc.common.Constant.PDF_EXTENSION
 import ee.ria.DigiDoc.common.testfiles.file.TestFileUtil.Companion.createZipWithTextFile
 import org.apache.commons.codec.digest.DigestUtils
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -171,6 +173,29 @@ class FileTest {
         val isCades = testFile.isCades(context)
 
         assertFalse(isCades)
+    }
+
+    @Test
+    fun file_hasDuplicateZipEntries_trueWithRepeatedEntryName() {
+        val testFile = File.createTempFile("duplicate", ".asice", context.cacheDir)
+        testFile.deleteOnExit()
+        ZipArchiveOutputStream(testFile).use { zipOut ->
+            listOf("META-INF/signature001.p7s", "META-INF/ASiCManifest001.xml", "META-INF/ASiCManifest001.xml")
+                .forEach { name ->
+                    zipOut.putArchiveEntry(ZipArchiveEntry(name))
+                    zipOut.write(name.toByteArray())
+                    zipOut.closeArchiveEntry()
+                }
+        }
+
+        assertTrue(testFile.hasDuplicateZipEntries())
+    }
+
+    @Test
+    fun file_hasDuplicateZipEntries_falseWithUniqueEntryNames() {
+        val testFile = createZipWithTextFile(ASICS_MIMETYPE, "signature001.p7s")
+
+        assertFalse(testFile.hasDuplicateZipEntries())
     }
 
     @Test
