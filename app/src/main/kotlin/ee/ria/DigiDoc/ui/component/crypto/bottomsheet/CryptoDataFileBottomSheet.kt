@@ -43,8 +43,6 @@ fun CryptoDataFileBottomSheet(
 ) {
     val currentNestedFile = rememberSaveable { mutableStateOf<File?>(null) }
 
-    val buttonName = stringResource(id = R.string.button_name)
-
     BottomSheet(
         modifier = modifier,
         showSheet = showSheet,
@@ -59,7 +57,7 @@ fun CryptoDataFileBottomSheet(
                     text = stringResource(R.string.main_menu_open_file),
                     contentDescription = "${stringResource(
                         R.string.main_menu_open_file_accessibility,
-                    )} ${clickedDataFile.value?.name ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.name ?: ""}",
                 ) {
                     showLoadingScreen.value = true
                     val result =
@@ -83,7 +81,7 @@ fun CryptoDataFileBottomSheet(
                     text = stringResource(R.string.document_save_button),
                     contentDescription = "${stringResource(
                         R.string.document_save_button,
-                    )} ${clickedDataFile.value?.name ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.name ?: ""}",
                 ) {
                     val dataFile = clickedDataFile.value
                     if (dataFile != null) {
@@ -104,7 +102,7 @@ fun CryptoDataFileBottomSheet(
                     text = stringResource(R.string.document_remove_button),
                     contentDescription = "${stringResource(
                         R.string.document_remove_button,
-                    )} ${clickedDataFile.value?.name ?: ""} $buttonName",
+                    )} ${clickedDataFile.value?.name ?: ""}",
                 ) {
                     val dataFile = clickedDataFile.value
                     if (dataFile != null) {
