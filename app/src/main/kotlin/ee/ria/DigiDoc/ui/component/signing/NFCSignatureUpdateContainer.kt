@@ -6,7 +6,6 @@
 package ee.ria.DigiDoc.ui.component.signing
 
 import android.content.res.Configuration
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,6 +45,7 @@ import androidx.lifecycle.asFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.ui.component.shared.StatusAnnouncer
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.LPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
@@ -147,7 +147,7 @@ private fun NfcStatusMessage(message: String) {
                 Modifier
                     .wrapContentSize()
                     .focusRequester(focusRequester)
-                    .focusable()
+                    .focusableWithIndication()
                     .padding(SPadding)
                     .testTag("nfcDialogText"),
         )

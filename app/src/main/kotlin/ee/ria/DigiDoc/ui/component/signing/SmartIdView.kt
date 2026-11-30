@@ -7,6 +7,7 @@ package ee.ria.DigiDoc.ui.component.signing
 
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -429,7 +430,7 @@ fun SmartIdView(
                                             openOptionChooserDialog = true
                                         },
                                         interactionSource = countryInteractionSource,
-                                        indication = null,
+                                        indication = LocalIndication.current,
                                     ).semantics {
                                         contentDescription = "$countryTitleText $countryString"
                                     },

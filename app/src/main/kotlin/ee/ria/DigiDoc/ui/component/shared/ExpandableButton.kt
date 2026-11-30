@@ -8,7 +8,6 @@ package ee.ria.DigiDoc.ui.component.shared
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXS
@@ -112,7 +112,7 @@ fun ExpandableButton(
                             .padding(
                                 horizontal = XSPadding,
                                 vertical = MPadding,
-                            ).focusable()
+                            ).focusableWithIndication()
                             .semantics {
                                 testTagsAsResourceId = true
                             }.testTag("signersCertificateTechnicalInformationText"),

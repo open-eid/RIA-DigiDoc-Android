@@ -47,6 +47,7 @@ import ee.ria.DigiDoc.domain.model.notifications.ContainerNotificationType
 import ee.ria.DigiDoc.ui.component.menu.SettingsMenuBottomSheet
 import ee.ria.DigiDoc.ui.component.shared.StatusSnackbarHost
 import ee.ria.DigiDoc.ui.component.shared.TopBar
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXS
 import ee.ria.DigiDoc.utils.extensions.notAccessible
@@ -122,7 +123,7 @@ fun ContainerNotificationsScreen(
                             modifier
                                 .fillMaxWidth()
                                 .padding(vertical = SPadding)
-                                .focusable(true)
+                                .focusableWithIndication()
                                 .semantics(mergeDescendants = true) {
                                     testTagsAsResourceId = true
                                 }.focusGroup()

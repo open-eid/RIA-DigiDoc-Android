@@ -21,6 +21,7 @@ object Dimensions {
 
     val loadingBarSize = 64.dp
     val buttonCornerShapeSize = 4.dp
+    val radioButtonRippleRadius = 20.dp
 
     // Paddings
     val zeroPadding = 0.dp

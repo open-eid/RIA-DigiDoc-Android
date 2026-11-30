@@ -236,8 +236,7 @@ fun MyEidIdentificationScreen(
                     enabled = isValidToAuthenticate,
                     modifier =
                         modifier
-                            .fillMaxWidth()
-                            .focusable(),
+                            .fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Text(

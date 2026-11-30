@@ -8,7 +8,6 @@ package ee.ria.DigiDoc.ui.component.signing.certificate
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,6 +42,7 @@ import ee.ria.DigiDoc.ui.component.menu.SettingsMenuBottomSheet
 import ee.ria.DigiDoc.ui.component.shared.InvisibleElement
 import ee.ria.DigiDoc.ui.component.shared.StatusSnackbarHost
 import ee.ria.DigiDoc.ui.component.shared.TopBar
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.formatNumbers
@@ -285,7 +285,7 @@ fun CertificateDetailsView(
                                                         this.contentDescription =
                                                             formatNumbers(certificateDetail.text).lowercase()
                                                         heading()
-                                                    }.focusable()
+                                                    }.focusableWithIndication()
                                                     .focusGroup()
                                                     .testTag(certificateDetail.testTag),
                                             horizontalArrangement = Arrangement.SpaceBetween,

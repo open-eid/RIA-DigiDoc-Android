@@ -6,26 +6,34 @@
 package ee.ria.DigiDoc.ui.component.settings.shared
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSBorder
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
+import ee.ria.DigiDoc.ui.theme.Dimensions.radioButtonRippleRadius
 import ee.ria.DigiDoc.ui.theme.buttonRoundedCornerShape
 import ee.ria.DigiDoc.utils.extensions.notAccessible
 
@@ -82,12 +90,22 @@ private fun RadioButtonRow(
     onClick: () -> Unit,
     withPadding: Boolean,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .then(if (withPadding) Modifier.padding(SPadding) else Modifier)
-                .clickable(onClick = onClick),
+                .selectable(
+                    selected = selected,
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    role = Role.RadioButton,
+                    onClick = onClick,
+                ).semantics {
+                    contentDescription = label
+                },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -101,11 +119,18 @@ private fun RadioButtonRow(
         RadioButton(
             modifier =
                 Modifier
-                    .semantics {
-                        contentDescription = label
-                    },
+                    .minimumInteractiveComponentSize()
+                    .indication(
+                        interactionSource = interactionSource,
+                        indication =
+                            ripple(
+                                bounded = false,
+                                radius = radioButtonRippleRadius,
+                                enableFocusIndication = false,
+                            ),
+                    ),
             selected = selected,
-            onClick = onClick,
+            onClick = null,
         )
     }
 }

@@ -53,6 +53,7 @@ import ee.ria.DigiDoc.ui.component.shared.StatusSnackbarHost
 import ee.ria.DigiDoc.ui.component.shared.TabItem
 import ee.ria.DigiDoc.ui.component.shared.TabView
 import ee.ria.DigiDoc.ui.component.shared.TopBar
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.component.signing.ColoredSignedStatusText
 import ee.ria.DigiDoc.ui.component.signing.StyledNameText
 import ee.ria.DigiDoc.ui.theme.Dimensions.SBorder
@@ -194,7 +195,7 @@ fun SignerDetailsView(
                         modifier =
                             modifier
                                 .fillMaxWidth()
-                                .focusable(true)
+                                .focusableWithIndication()
                                 .semantics(mergeDescendants = true) {
                                     testTagsAsResourceId = true
                                 }.focusGroup()

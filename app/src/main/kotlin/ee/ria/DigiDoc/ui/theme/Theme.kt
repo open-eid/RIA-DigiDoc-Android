@@ -10,11 +10,12 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -142,14 +143,6 @@ fun RIADigiDocTheme(
             DarkColorScheme.primary
         }
 
-    val accessibilityFocusAlpha =
-        RippleAlpha(
-            pressedAlpha = 0.1f,
-            focusedAlpha = 0.4f,
-            draggedAlpha = 0.16f,
-            hoveredAlpha = 0.08f,
-        )
-
     val useDarkTheme = darkTheme ?: isSystemInDarkTheme()
     val colorScheme =
         when {
@@ -182,7 +175,6 @@ fun RIADigiDocTheme(
             content = {
                 AccessibilityFocusProvider(
                     focusColor = accessibilityFocusColor,
-                    alpha = accessibilityFocusAlpha,
                     content = content,
                 )
             },
@@ -194,22 +186,28 @@ fun RIADigiDocTheme(
 @Composable
 private fun AccessibilityFocusProvider(
     focusColor: Color,
-    alpha: RippleAlpha,
     content: @Composable () -> Unit,
 ) {
+    val outerRingColor = MaterialTheme.colorScheme.onSurface
+    val innerRingColor = MaterialTheme.colorScheme.surface
     CompositionLocalProvider(
         LocalIndication provides
-            remember(focusColor) {
-                FocusIndication(
-                    color = focusColor,
-                    alpha = alpha.focusedAlpha,
+            remember(innerRingColor, outerRingColor) {
+                FocusRingIndication(
+                    innerColor = innerRingColor,
+                    outerColor = outerRingColor,
                 )
             },
         LocalRippleConfiguration provides
             RippleConfiguration(
+                focus =
+                    RippleConfiguration.Focus.InsetRing(
+                        outerStrokeColor = outerRingColor,
+                        innerStrokeColor = innerRingColor,
+                    ),
                 color = focusColor,
-                rippleAlpha = alpha,
             ),
+        LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
         content = content,
     )
 }

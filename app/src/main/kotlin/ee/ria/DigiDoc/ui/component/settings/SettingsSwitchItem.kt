@@ -6,20 +6,26 @@
 package ee.ria.DigiDoc.ui.component.settings
 
 import android.content.res.Configuration
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -41,18 +47,30 @@ fun SettingsSwitchItem(
     contentDescription: String,
     testTag: String = "",
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+
     Row(
         modifier =
             modifier
                 .wrapContentHeight()
                 .fillMaxWidth()
-                .padding(vertical = MSPadding),
+                .padding(vertical = MSPadding)
+                .toggleable(
+                    value = checked,
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                ).semantics(mergeDescendants = true) {
+                    testTagsAsResourceId = true
+                    this.contentDescription = contentDescription
+                }.testTag(testTag),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = title,
             modifier =
-                modifier
+                Modifier
                     .weight(1f)
                     .notAccessible(),
             textAlign = TextAlign.Start,
@@ -60,14 +78,12 @@ fun SettingsSwitchItem(
         )
         Switch(
             modifier =
-                modifier
+                Modifier
                     .padding(horizontal = XSPadding)
-                    .semantics {
-                        testTagsAsResourceId = true
-                        this.contentDescription = contentDescription
-                    }.testTag(testTag),
+                    .minimumInteractiveComponentSize(),
             checked = checked,
-            onCheckedChange = onCheckedChange,
+            onCheckedChange = null,
+            interactionSource = interactionSource,
         )
     }
 }

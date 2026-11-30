@@ -9,7 +9,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,6 +59,7 @@ import ee.ria.DigiDoc.ui.component.shared.TabItem
 import ee.ria.DigiDoc.ui.component.shared.TabView
 import ee.ria.DigiDoc.ui.component.shared.TopBar
 import ee.ria.DigiDoc.ui.component.shared.dialog.PinGuideDialog
+import ee.ria.DigiDoc.ui.component.shared.keyboard.focusableWithIndication
 import ee.ria.DigiDoc.ui.theme.Dimensions.LINE_HEIGHT
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.utils.Route
@@ -349,7 +349,7 @@ fun MyEidScreen(
                                                 modifier =
                                                     modifier
                                                         .fillMaxWidth()
-                                                        .focusable(true)
+                                                        .focusableWithIndication()
                                                         .testTag("myEidBlockedPin1DescriptionText"),
                                                 text =
                                                     stringResource(
@@ -364,7 +364,7 @@ fun MyEidScreen(
                                                 modifier =
                                                     modifier
                                                         .fillMaxWidth()
-                                                        .focusable(true)
+                                                        .focusableWithIndication()
                                                         .testTag("myEidBlockedPin1DescriptionText"),
                                                 text =
                                                     stringResource(
@@ -442,7 +442,7 @@ fun MyEidScreen(
                                                 modifier =
                                                     modifier
                                                         .fillMaxWidth()
-                                                        .focusable(true)
+                                                        .focusableWithIndication()
                                                         .testTag("myEidNotActivatedPin2DescriptionText"),
                                                 text =
                                                     stringResource(
@@ -459,7 +459,7 @@ fun MyEidScreen(
                                                 modifier =
                                                     modifier
                                                         .fillMaxWidth()
-                                                        .focusable(true)
+                                                        .focusableWithIndication()
                                                         .testTag("myEidBlockedPin2DescriptionText"),
                                                 text =
                                                     stringResource(
@@ -474,7 +474,7 @@ fun MyEidScreen(
                                                 modifier =
                                                     modifier
                                                         .fillMaxWidth()
-                                                        .focusable(true)
+                                                        .focusableWithIndication()
                                                         .testTag("myEidBlockedPin2DescriptionText"),
                                                 text =
                                                     stringResource(
@@ -540,7 +540,7 @@ fun MyEidScreen(
                                                     modifier =
                                                         modifier
                                                             .fillMaxWidth()
-                                                            .focusable(true)
+                                                            .focusableWithIndication()
                                                             .testTag("myEidBlockedPukDescriptionText"),
                                                     text1 = pukBlockedText,
                                                     text2 = "",
@@ -636,7 +636,7 @@ private fun CourierCardWarningText(
         modifier =
             modifier
                 .fillMaxWidth()
-                .focusable(true)
+                .focusableWithIndication()
                 .testTag(testTag)
                 .semantics {
                     contentDescription = "$message $linkText, $linkWord, $linkUrl"

@@ -8,7 +8,9 @@ package ee.ria.DigiDoc.fragment.screen
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BasicAlertDialog
@@ -37,6 +40,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -54,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +88,7 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.MSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSBorder
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
+import ee.ria.DigiDoc.ui.theme.Dimensions.radioButtonRippleRadius
 import ee.ria.DigiDoc.ui.theme.buttonRoundedCornerShape
 import ee.ria.DigiDoc.utils.Route
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.spokenDates
@@ -307,6 +314,7 @@ fun EncryptionServicesSettingsScreen(
                     .padding(top = SPadding)
                     .verticalScroll(rememberScrollState()),
         ) {
+            val cdoc1InteractionSource = remember { MutableInteractionSource() }
             Card(
                 modifier =
                     modifier
@@ -325,8 +333,15 @@ fun EncryptionServicesSettingsScreen(
                         modifier
                             .fillMaxWidth()
                             .padding(SPadding)
-                            .clickable {
+                            .selectable(
+                                selected = cdocSetting == CDOCSetting.CDOC1,
+                                interactionSource = cdoc1InteractionSource,
+                                indication = LocalIndication.current,
+                                role = Role.RadioButton,
+                            ) {
                                 encryptionServicesViewModel.setCdocSetting(CDOCSetting.CDOC1)
+                            }.semantics {
+                                contentDescription = useCDOC1Label
                             },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -339,18 +354,24 @@ fun EncryptionServicesSettingsScreen(
                     )
                     RadioButton(
                         modifier =
-                            modifier
-                                .semantics {
-                                    contentDescription = useCDOC1Label
-                                },
+                            Modifier
+                                .minimumInteractiveComponentSize()
+                                .indication(
+                                    interactionSource = cdoc1InteractionSource,
+                                    indication =
+                                        ripple(
+                                            bounded = false,
+                                            radius = radioButtonRippleRadius,
+                                            enableFocusIndication = false,
+                                        ),
+                                ),
                         selected = cdocSetting == CDOCSetting.CDOC1,
-                        onClick = {
-                            encryptionServicesViewModel.setCdocSetting(CDOCSetting.CDOC1)
-                        },
+                        onClick = null,
                     )
                 }
             }
 
+            val cdoc2InteractionSource = remember { MutableInteractionSource() }
             Card(
                 modifier =
                     modifier
@@ -374,8 +395,15 @@ fun EncryptionServicesSettingsScreen(
                     Row(
                         modifier =
                             modifier
-                                .clickable {
+                                .selectable(
+                                    selected = cdocSetting == CDOCSetting.CDOC2,
+                                    interactionSource = cdoc2InteractionSource,
+                                    indication = LocalIndication.current,
+                                    role = Role.RadioButton,
+                                ) {
                                     encryptionServicesViewModel.setCdocSetting(CDOCSetting.CDOC2)
+                                }.semantics {
+                                    contentDescription = useCDOC2Label
                                 },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -389,14 +417,19 @@ fun EncryptionServicesSettingsScreen(
                         )
                         RadioButton(
                             modifier =
-                                modifier
-                                    .semantics {
-                                        contentDescription = useCDOC2Label
-                                    },
+                                Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .indication(
+                                        interactionSource = cdoc2InteractionSource,
+                                        indication =
+                                            ripple(
+                                                bounded = false,
+                                                radius = radioButtonRippleRadius,
+                                                enableFocusIndication = false,
+                                            ),
+                                    ),
                             selected = cdocSetting == CDOCSetting.CDOC2,
-                            onClick = {
-                                encryptionServicesViewModel.setCdocSetting(CDOCSetting.CDOC2)
-                            },
+                            onClick = null,
                         )
                     }
 
@@ -461,7 +494,7 @@ fun EncryptionServicesSettingsScreen(
                                                         openOptionChooserDialog = true
                                                     },
                                                     interactionSource = interactionSource,
-                                                    indication = null,
+                                                    indication = LocalIndication.current,
                                                 ).semantics {
                                                     contentDescription =
                                                         "$serverLabel: ${selectedCdoc2Conf.name}"
