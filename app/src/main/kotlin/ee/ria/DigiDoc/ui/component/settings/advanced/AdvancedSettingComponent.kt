@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
@@ -43,7 +44,7 @@ fun AdvancedSettingComponent(
         modifier =
             modifier
                 .fillMaxWidth()
-                .clickable { onClick() }
+                .clickable(role = Role.Button) { onClick() }
                 .padding(vertical = SPadding)
                 .semantics {
                     testTagsAsResourceId = true
