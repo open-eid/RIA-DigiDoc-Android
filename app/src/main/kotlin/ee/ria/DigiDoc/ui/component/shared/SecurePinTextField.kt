@@ -45,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
@@ -56,6 +57,7 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.MSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeXXS
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.isTalkBackEnabled
+import ee.ria.DigiDoc.utils.extensions.notAccessible
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -66,6 +68,7 @@ fun SecurePinTextField(
     focusRequester: FocusRequester = remember { FocusRequester() },
     pin: MutableState<ByteArray>,
     label: String,
+    accessibilityLabel: String? = null,
     pinCodeTextEdited: MutableState<Boolean>? = null,
     isError: Boolean = false,
     errorText: String = "",
@@ -94,7 +97,7 @@ fun SecurePinTextField(
     val hidePasswordText = stringResource(R.string.hide_password)
 
     CompositionLocalProvider(LocalTextToolbar provides NoFloatingToolbar) {
-        Column(modifier = modifier) {
+        Column(modifier = modifier.semantics { isTraversalGroup = true }) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Start,
@@ -110,10 +113,14 @@ fun SecurePinTextField(
                                 if (!shown) {
                                     password()
                                 }
+                                accessibilityLabel?.let { contentDescription = it }
                                 testTagsAsResourceId = true
                             }.testTag("pinTextField"),
                     label = {
-                        Text(text = label)
+                        Text(
+                            modifier = if (accessibilityLabel != null) Modifier.notAccessible() else Modifier,
+                            text = label,
+                        )
                     },
                     value = displayText,
                     singleLine = true,

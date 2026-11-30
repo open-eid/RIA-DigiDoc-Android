@@ -55,6 +55,7 @@ import ee.ria.DigiDoc.ui.component.shared.TabView
 import ee.ria.DigiDoc.ui.component.shared.TopBar
 import ee.ria.DigiDoc.ui.component.signing.ColoredSignedStatusText
 import ee.ria.DigiDoc.ui.component.signing.StyledNameText
+import ee.ria.DigiDoc.ui.component.signing.spokenValidUntil
 import ee.ria.DigiDoc.ui.theme.Dimensions.SBorder
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
@@ -236,13 +237,15 @@ fun SignerDetailsView(
                                     signature.validator.status
                                 },
                             )
+                        val validUntilText = spokenValidUntil(if (!isTimestamp) signature.validUntil else null)
                         Column(
                             modifier =
                                 modifier
                                     .semantics(mergeDescendants = true) {
                                         testTagsAsResourceId = true
                                         this.contentDescription =
-                                            "${formatNumbers(nameText)}, $statusText"
+                                            listOfNotNull(formatNumbers(nameText), statusText, validUntilText)
+                                                .joinToString(", ")
                                     }.weight(1f)
                                     .focusGroup(),
                         ) {

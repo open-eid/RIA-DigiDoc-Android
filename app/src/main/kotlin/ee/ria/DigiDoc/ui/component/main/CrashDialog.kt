@@ -25,6 +25,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
@@ -74,6 +75,7 @@ fun CrashDialog(
                                 .padding(vertical = SPadding)
                                 .padding(top = XSPadding)
                                 .align(Alignment.Center)
+                                .semantics { heading() }
                                 .testTag("crashReportDialogHeader"),
                         text = stringResource(R.string.crash_report_dialog_header),
                         textAlign = TextAlign.Center,
