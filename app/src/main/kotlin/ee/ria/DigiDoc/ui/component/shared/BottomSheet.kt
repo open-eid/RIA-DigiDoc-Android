@@ -48,11 +48,15 @@ fun BottomSheet(
     buttons: List<BottomSheetButton>,
 ) {
     if (showSheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
         ModalBottomSheet(
             onDismissRequest = onDismiss,
-            sheetState = rememberModalBottomSheetState(),
+            sheetState = sheetState,
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            dragHandle = null,
         ) {
+            CloseDragHandle(sheetState = sheetState, onDismiss = onDismiss)
             Column(
                 modifier =
                     modifier

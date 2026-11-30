@@ -6,6 +6,7 @@
     <string name="digidoc_all_caps">RIA DIGIDOC</string>
     <string name="digidoc">RIA DigiDoc</string>
     <string name="ria">Riigi Infosüsteemi Amet</string>
+    <string name="app_logo_description">%1$s, logo</string>
 
     <string name="mobile_id_country_code_and_phone_number_placeholder">372XXXXXXXX</string>
     <string name="signature_id_card_pin1">PIN1</string>

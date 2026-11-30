@@ -106,7 +106,6 @@
     <string name="main_home_navigation_crypto">Krüpto</string>
     <string name="main_home_navigation_eid">Minu eID</string>
 
-    <string name="main_home_logo">DigiDoc</string>
     <string name="main_home_menu_button">Menüü</string>
 
     <string name="signature_home_create_text">Vali fail allkirjastamiseks või kontrollimiseks</string>

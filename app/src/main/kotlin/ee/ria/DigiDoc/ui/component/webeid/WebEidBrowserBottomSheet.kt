@@ -66,6 +66,7 @@ fun WebEidBrowserBottomSheet(
                 shouldDismissOnClickOutside = false,
             ),
         containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        dragHandle = null,
     ) {
         Column(
             modifier =

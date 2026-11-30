@@ -189,7 +189,6 @@ fun InfoScreen(
                                 .aspectRatio(cofundedLogoWidthPx.toFloat() / cofundedLogo.height)
                                 .semantics {
                                     contentDescription = logoDescription
-                                    stateDescription = "logo"
                                     role = Role.Image
                                 }.drawBehind {
                                     drawRect(logoSurfaceColor)
