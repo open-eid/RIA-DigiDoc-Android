@@ -11,6 +11,7 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import ee.ria.DigiDoc.common.Constant.CDOC1_EXTENSION
 import ee.ria.DigiDoc.common.Constant.CDOC2_EXTENSION
+import ee.ria.DigiDoc.common.Constant.CONTAINER_EXTENSIONS
 import ee.ria.DigiDoc.common.Constant.DDOC_EXTENSION
 import ee.ria.DigiDoc.common.Constant.DDOC_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.DEFAULT_MIME_TYPE
@@ -108,7 +109,7 @@ fun File.mimeType(context: Context): String {
             return readFileAsString(it).also { _ -> deleteFilesInFolder(tempContainerFiles) }.trim()
         }
     } catch (_: ZipException) {
-        if (extension == DDOC_EXTENSION && parseXMLFile(this)?.let { isDdoc(it) } == true) {
+        if (extension == DDOC_EXTENSION) {
             return DDOC_MIMETYPE
         }
     }
@@ -129,6 +130,7 @@ fun File.isContainer(context: Context): Boolean {
 
     return when {
         SIGNATURE_CONTAINER_MIMETYPES.contains(mimetype) -> true
+        CONTAINER_EXTENSIONS.contains(extension.lowercase()) -> true
         else -> parseXMLFile(this)?.let { isDdoc(it) } ?: false
     }
 }

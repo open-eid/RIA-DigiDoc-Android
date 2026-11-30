@@ -13,6 +13,8 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.interactive.digitalsignature.PDSignature
 import ee.ria.DigiDoc.common.Constant.ASICE_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.ASICS_MIMETYPE
+import ee.ria.DigiDoc.common.Constant.DDOC_EXTENSION
+import ee.ria.DigiDoc.common.Constant.DDOC_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.DEFAULT_MIME_TYPE
 import ee.ria.DigiDoc.common.Constant.PDF_EXTENSION
 import ee.ria.DigiDoc.common.testfiles.file.TestFileUtil.Companion.createZipWithTextFile
@@ -77,6 +79,14 @@ class FileTest {
     }
 
     @Test
+    fun file_isContainer_returnTrueForMalformedEdoc() {
+        val file = mockFile("test", "edoc", "")
+        file.writeText("not a container")
+
+        assertTrue(file.isContainer(context))
+    }
+
+    @Test
     fun file_isContainer_returnFalseWhenFileNotContainer() {
         val file = mockFile("test", "jpg", "image/jpg")
 
@@ -89,6 +99,14 @@ class FileTest {
 
         assertEquals("application/pdf", file.mimeType(context))
         assertTrue(file.isPDF(context))
+    }
+
+    @Test
+    fun file_mimeType_returnDdocMimeTypeForMalformedDdoc() {
+        val file = mockFile("test", DDOC_EXTENSION, "")
+        file.writeText("<SignedDoc format=\"UNKNOWN\"><DataFile>")
+
+        assertEquals(DDOC_MIMETYPE, file.mimeType(context))
     }
 
     @Test
