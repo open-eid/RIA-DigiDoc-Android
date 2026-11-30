@@ -112,8 +112,6 @@
     <string name="signature_home_create_text">Choose a file to sign or validate</string>
     <string name="signature_home_create_button">Choose file</string>
 
-    <string name="main_home_menu_help">HELP</string>
-    <string name="main_home_menu_help_url_short">link www.id.ee</string>
     <string name="main_home_menu_help_url">https://www.id.ee/en/id-help/</string>
     <string name="main_home_menu_accessibility">Accessibility</string>
     <string name="main_home_recent">Recent documents</string>
@@ -536,7 +534,7 @@
     <string name="main_accessibility_introduction_screen_reader_introduction_2">RIA DigiDoc has been built based on the principle that all types of visual content can be converted into user-friendly output. For example, the images are accompanied by textual descriptions. Furthermore, the arrangement and order of the structural elements consider the screen reader’s movement on the screen and allow the information to be consumed in a logical sequence.</string>
     <string name="main_accessibility_introduction_screen_reader_introduction_apps">The most common smart device screen readers:</string>
     <string name="main_accessibility_introduction_screen_reader_introduction_ios">VoiceOver (iOS, built in) https://support.apple.com/en-gb/guide/iphone/iph3e2e415f/ios</string>
-    <string name="main_accessibility_introduction_screen_reader_introduction_android">Talkback (Android, built in) https://support.google.com/accessibility/android/answer/6007100?hl=en</string>
+    <string name="main_accessibility_introduction_screen_reader_introduction_android">TalkBack (Android, built in) https://support.google.com/accessibility/android/answer/6007100?hl=en</string>
     <string name="main_accessibility_introduction_screen_magnification_title">Screen magnification and colour change</string>
     <string name="main_accessibility_introduction_screen_magnification_introduction">If you have enough vision to read the text, you can use the built-in assistive tools to view the screen more comfortably. Assistive tools make it possible to change the size of text, the main font, and the colours of the user interface and enlarge the screen by using the screen magnifier.</string>
     <string name="main_accessibility_introduction_screen_magnification_screen_tools">Tools to adjust screen colour and text size:</string>

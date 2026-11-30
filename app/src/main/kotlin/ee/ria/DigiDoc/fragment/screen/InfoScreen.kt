@@ -234,19 +234,20 @@ fun InfoScreen(
                             style = MaterialTheme.typography.labelMedium,
                         )
 
-                        val helpButtonContentDescriptionText =
+                        val helpAddress =
                             if (isEstonianLanguageUsed.value) {
-                                stringResource(id = R.string.main_home_menu_help) +
-                                    " link " +
-                                    "w w w punkt i d punkt e e"
+                                "w w w punkt i d punkt e e"
                             } else {
-                                stringResource(id = R.string.main_home_menu_help) + " " +
-                                    TextUtil.splitTextAndJoin(
-                                        stringResource(id = R.string.main_home_menu_help_url_short),
-                                        "",
-                                        " ",
-                                    )
+                                TextUtil.splitTextAndJoin(
+                                    stringResource(id = R.string.main_home_menu_help_url).toUri().host.orEmpty(),
+                                    "",
+                                    " ",
+                                )
                             }
+                        val helpButtonContentDescriptionText =
+                            "${stringResource(
+                                id = R.string.main_about_help_center,
+                            )}. $helpAddress, ${stringResource(R.string.link)}"
                         ElevatedButton(
                             modifier =
                                 Modifier
@@ -258,7 +259,6 @@ fun InfoScreen(
                                     ).clip(buttonRoundCornerShape)
                                     .semantics {
                                         contentDescription = helpButtonContentDescriptionText
-                                        stateDescription = "link"
                                         testTagsAsResourceId = true
                                     }.testTag("mainInfoHelpButton"),
                             colors =

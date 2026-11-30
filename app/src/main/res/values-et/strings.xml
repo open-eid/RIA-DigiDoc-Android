@@ -112,8 +112,6 @@
     <string name="signature_home_create_text">Vali fail allkirjastamiseks või kontrollimiseks</string>
     <string name="signature_home_create_button">Vali fail</string>
 
-    <string name="main_home_menu_help">ABI</string>
-    <string name="main_home_menu_help_url_short">link www.id.ee</string>
     <string name="main_home_menu_help_url">https://www.id.ee/id-abikeskus/</string>
     <string name="main_home_menu_accessibility">Ligipääsetavuse info</string>
     <string name="main_home_menu_settings">SEADED</string>
@@ -536,7 +534,7 @@
     <string name="main_accessibility_introduction_screen_reader_introduction_2">RIA DigiDoc ehitamisel on arvestatud, et igat tüüpi visuaalset sisu oleks võimalik muuta kasutajale sobivaks väljundiks. Näiteks on piltidel küljes tekstilised kirjeldused, struktuursete elementide paigutus ja järjekord arvestab ekraanilugeja liikumist ekraanil ja võimaldab infot tarbida loogilises järjekorras.</string>
     <string name="main_accessibility_introduction_screen_reader_introduction_apps">Levinumad nutiseadme ekraanilugejad:</string>
     <string name="main_accessibility_introduction_screen_reader_introduction_ios">VoiceOver (iOS, sisseehitatud) https://support.apple.com/et-ee/guide/iphone/iph3e2e415f/ios</string>
-    <string name="main_accessibility_introduction_screen_reader_introduction_android">Talkback (Android, sisseehitatud) https://support.google.com/accessibility/android/answer/6007100?hl=en</string>
+    <string name="main_accessibility_introduction_screen_reader_introduction_android">TalkBack (Android, sisseehitatud) https://support.google.com/accessibility/android/answer/6007100?hl=en</string>
     <string name="main_accessibility_introduction_screen_magnification_title">Ekraani suurendus ja värvide muutmine</string>
     <string name="main_accessibility_introduction_screen_magnification_introduction">Kui nägemisjääk teksti lugemiseks on piisav, on võimalik mugavamaks ekraani vaatamiseks kasutada nutiseadmesse sisseehitatud abivahendeid. Abivahendeid kasutades on võimalik muuta tekstide suurusi, peamist kirjatüüpi, kasutajaliidese värvilahendusi ning ekraani suurendada, kasutades ekraaniluupi.</string>
     <string name="main_accessibility_introduction_screen_magnification_screen_tools">Ekraani värvi ja teksti suuruse reguleerimise abivahendid:</string>
