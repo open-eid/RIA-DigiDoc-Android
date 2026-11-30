@@ -56,8 +56,8 @@ import ee.ria.DigiDoc.utils.extensions.notAccessible
 fun WrongCanDialog(onDismiss: (doNotShowAgain: Boolean) -> Unit) {
     var doNotShowAgain by remember { mutableStateOf(false) }
 
-    val message = stringResource(R.string.signature_update_nfc_wrong_can_message)
-    val url = stringResource(R.string.signature_update_nfc_wrong_can_url)
+    val message = stringResource(R.string.nfc_wrong_can_message)
+    val url = stringResource(R.string.nfc_wrong_can_url)
     val doNotShowAgainMessage = stringResource(R.string.do_not_show_again)
     val dialog = stringResource(R.string.dialog)
 

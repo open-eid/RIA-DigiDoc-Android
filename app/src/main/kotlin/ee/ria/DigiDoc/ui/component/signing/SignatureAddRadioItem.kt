@@ -21,7 +21,7 @@ data class SignatureAddRadioItem(
     fun radioItems(): List<SignatureAddRadioItem> =
         listOf(
             SignatureAddRadioItem(
-                label = R.string.signature_update_signature_add_method_nfc,
+                label = R.string.id_card_nfc_method,
                 method = SigningMethod.NFC,
                 contentDescription =
                     stringResource(

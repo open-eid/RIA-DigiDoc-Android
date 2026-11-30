@@ -372,7 +372,7 @@ class NFCViewModelTest {
 
             val messageObserver: Observer<Int?> = mock()
             viewModel.message.observeForever(messageObserver)
-            verify(messageObserver, atLeastOnce()).onChanged(R.string.signature_update_nfc_hold)
+            verify(messageObserver, atLeastOnce()).onChanged(R.string.nfc_hold)
             viewModel.message.removeObserver(messageObserver)
         }
 
@@ -391,7 +391,7 @@ class NFCViewModelTest {
 
             val messageObserver: Observer<Int?> = mock()
             viewModel.message.observeForever(messageObserver)
-            verify(messageObserver, atLeastOnce()).onChanged(R.string.signature_update_nfc_adapter_missing)
+            verify(messageObserver, atLeastOnce()).onChanged(R.string.nfc_adapter_missing)
             viewModel.message.removeObserver(messageObserver)
         }
 
@@ -410,7 +410,7 @@ class NFCViewModelTest {
 
             val messageObserver: Observer<Int?> = mock()
             viewModel.message.observeForever(messageObserver)
-            verify(messageObserver, atLeastOnce()).onChanged(R.string.signature_update_nfc_turned_off)
+            verify(messageObserver, atLeastOnce()).onChanged(R.string.nfc_turned_off)
             viewModel.message.removeObserver(messageObserver)
         }
 
@@ -445,7 +445,7 @@ class NFCViewModelTest {
 
             val messageObserver: Observer<Int?> = mock()
             viewModel.message.observeForever(messageObserver)
-            verify(messageObserver, atLeastOnce()).onChanged(R.string.signature_update_nfc_adapter_missing)
+            verify(messageObserver, atLeastOnce()).onChanged(R.string.nfc_adapter_missing)
             viewModel.message.removeObserver(messageObserver)
         }
 
@@ -529,7 +529,7 @@ class NFCViewModelTest {
 
             val messageObserver: Observer<Int?> = mock()
             viewModel.message.observeForever(messageObserver)
-            verify(messageObserver, atLeastOnce()).onChanged(R.string.signature_update_nfc_adapter_missing)
+            verify(messageObserver, atLeastOnce()).onChanged(R.string.nfc_adapter_missing)
             viewModel.message.removeObserver(messageObserver)
         }
 
@@ -555,7 +555,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CardConnectionLostException(IOException("tag left the field")))
             assertEquals(
-                NFCError.TagLost(R.string.signature_update_nfc_tag_lost),
+                NFCError.TagLost(R.string.nfc_tag_lost),
                 viewModel.errorState.value,
             )
         }
@@ -573,7 +573,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeNotActivatedException(CodeType.PIN2), CodeType.PIN1)
             assertEquals(
-                NFCError.TechnicalError(R.string.signature_update_nfc_technical_error),
+                NFCError.TechnicalError(R.string.nfc_technical_error),
                 viewModel.errorState.value,
             )
         }
@@ -583,7 +583,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeVerificationException(CodeType.PIN2, 2))
             assertEquals(
-                NFCError.WrongPin("PIN2", 2, R.string.id_card_sign_pin_invalid),
+                NFCError.WrongPin("PIN2", 2, R.string.id_card_pin_invalid),
                 viewModel.errorState.value,
             )
             assertTrue(viewModel.shouldResetPIN.value == true)
@@ -594,7 +594,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeVerificationException(CodeType.PIN2, 1))
             assertEquals(
-                NFCError.WrongPin("PIN2", 1, R.string.id_card_sign_pin_invalid_final),
+                NFCError.WrongPin("PIN2", 1, R.string.id_card_pin_invalid_final),
                 viewModel.errorState.value,
             )
         }
@@ -604,7 +604,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeVerificationException(CodeType.PIN2, 0))
             assertEquals(
-                NFCError.PinBlocked("PIN2", R.string.id_card_sign_pin_locked),
+                NFCError.PinBlocked("PIN2", R.string.id_card_pin_locked),
                 viewModel.errorState.value,
             )
         }
@@ -614,7 +614,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeVerificationException(CodeType.PIN1, 1), CodeType.PIN1)
             assertEquals(
-                NFCError.WrongPin("PIN1", 1, R.string.id_card_sign_pin_invalid_final),
+                NFCError.WrongPin("PIN1", 1, R.string.id_card_pin_invalid_final),
                 viewModel.errorState.value,
             )
         }
@@ -624,7 +624,7 @@ class NFCViewModelTest {
         runTest {
             handleException(CodeVerificationException(CodeType.PUK, 2))
             assertEquals(
-                NFCError.TechnicalError(R.string.signature_update_nfc_technical_error),
+                NFCError.TechnicalError(R.string.nfc_technical_error),
                 viewModel.errorState.value,
             )
             assertFalse(viewModel.shouldResetPIN.value == true)
@@ -635,7 +635,7 @@ class NFCViewModelTest {
         runTest {
             handleException(ApduResponseException(0x6A.toByte(), 0x88.toByte()))
             assertEquals(
-                NFCError.ApduResponse(R.string.signature_update_nfc_technical_error),
+                NFCError.ApduResponse(R.string.nfc_technical_error),
                 viewModel.errorState.value,
             )
         }
@@ -645,7 +645,7 @@ class NFCViewModelTest {
         runTest {
             handleException(PaceTunnelException(IOException("wrong CAN")))
             assertEquals(
-                NFCError.WrongCan(R.string.signature_update_nfc_wrong_can),
+                NFCError.WrongCan(R.string.nfc_wrong_can),
                 viewModel.errorState.value,
             )
         }
@@ -655,7 +655,7 @@ class NFCViewModelTest {
         runTest {
             handleException(mock(NotSupportedException::class.java))
             assertEquals(
-                NFCError.CardNotSupported(R.string.signature_update_nfc_card_not_supported),
+                NFCError.CardNotSupported(R.string.nfc_card_not_supported),
                 viewModel.errorState.value,
             )
         }

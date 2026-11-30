@@ -207,16 +207,20 @@
     <string name="crypto_password_requirement_number_tts">Sisaldab vähemalt ühte numbrit (0 kuni 9)</string>
     <string name="crypto_password_requirement_uppercase">Sisaldab vähemalt ühte suurtähte</string>
     <string name="crypto_password_requirement_lowercase">Sisaldab vähemalt ühte väiketähte</string>
+    <string name="crypto_password_error_length">Parool peab olema 20 kuni 64 tähemärki pikk.</string>
+    <string name="crypto_password_error_number">Lisa vähemalt üks number.</string>
+    <string name="crypto_password_error_uppercase">Lisa vähemalt üks suurtäht.</string>
+    <string name="crypto_password_error_lowercase">Lisa vähemalt üks väiketäht.</string>
     <string name="crypto_password_repeat">Korrake parooli</string>
-    <string name="crypto_password_mismatch">Paroolid ei kattu</string>
+    <string name="crypto_password_mismatch">Paroolid ei kattu. Sisesta mõlemale väljale sama parool.</string>
     <string name="crypto_recipients_search">Leia adressaat…</string>
     <string name="crypto_recipients_search_cancel">Katkesta adressaadi otsing</string>
-    <string name="crypto_recipients_search_empty">Adressaati ei leitud</string>
+    <string name="crypto_recipients_search_empty">Adressaati ei leitud. Kontrolli isikukoodi, registrikoodi või nime ja proovi uuesti.</string>
     <string name="crypto_recipients_already_added">Adressaadid on ümbrikus juba olemas</string>
     <string name="crypto_recipients_recipient_add_success">Adressaat lisatud</string>
     <string name="crypto_encrypt_error">Ümbriku krüpteerimine ebaõnnestus.</string>
     <string name="crypto_decrypt_error">Ümbriku dekrüpteerimine ebaõnnestus.</string>
-    <string name="crypto_decrypt_wrong_password">Vale parool.</string>
+    <string name="crypto_decrypt_wrong_password">Vale parool. Kontrolli suur- ja väiketähti.</string>
     <string name="crypto_encrypt_data_files_empty_error">Ei saa luua tühja krüptokonteinerit</string>
     <string name="crypto_encrypt_recipients_empty_error">Ei saa luua krüptokonteinerit ilma adressaatideta</string>
     <string name="crypto_recipients_error_exists">Adressaat on ümbrikus juba olemas</string>
@@ -230,13 +234,13 @@
 
     <!-- Signature Add -->
     <string name="signature_update_title">Ümbriku allkirjastamine</string>
-    <string name="signature_update_name_update_name">Ümbriku nimi</string>
+    <string name="container_name">Ümbriku nimi</string>
     <string name="signature_update_method_title">Vali allkirjastamise meetod</string>
     <string name="signature_update_method_save_button">Salvesta valik</string>
 
     <string name="signature_update_signature_add_method_mobile_id">mobiil-ID</string>
     <string name="signature_update_signature_add_method_smart_id">Smart-ID</string>
-    <string name="signature_update_signature_add_method_nfc">ID-kaart NFC abil</string>
+    <string name="id_card_nfc_method">ID-kaart NFC abil</string>
     <string name="signature_update_signature_add_method_nfc_accessibility">ID-kaart N F C abil</string>
     <string name="signature_update_signature_add_success">Allkiri lisatud</string>
     <string name="signature_update_signature_add">Lisa allkiri</string>
@@ -264,14 +268,14 @@
     <string name="signature_update_signature_role_and_address_title">Roll ja aadress</string>
     <string name="signature_update_signature_role_and_address_info_title">Sisesta oma roll ja aadress</string>
 
-    <string name="signature_update_remember_me">Pea mind meeles</string>
-    <string name="signature_update_remember_me_message">Järgmisel kasutamisel on valitud meetod ja andmeväljad täidetud</string>
+    <string name="remember_me">Pea mind meeles</string>
+    <string name="remember_me_message">Järgmisel kasutamisel on valitud meetod ja andmeväljad täidetud</string>
 
     <string name="signature_update_mobile_id_message">Sisesta oma telefoninumber ja isikukood mobiil-IDga allkirjastamiseks</string>
     <string name="signature_update_mobile_id_phone_no">Riigikood ja telefoninumber</string>
-    <string name="signature_update_mobile_id_personal_code">Isikukood</string>
+    <string name="personal_code">Isikukood</string>
     <string name="signature_update_mobile_id_info">Veendu kontrollkoodi õigsuses ja sisesta telefonil mobiil-ID PIN2-kood.</string>
-    <string name="signature_update_mobile_id_display_message">Allkirjasta dokument</string>
+    <string name="signature_update_display_message">Allkirjasta dokument</string>
 
     <string name="signature_update_smart_id_message">Sisesta oma isikukood Smart-IDga allkirjastamiseks</string>
     <string name="signature_update_smart_id_select_device">Allkirjastamiseks kinnita seade Smart-ID rakenduses.</string>
@@ -279,7 +283,7 @@
     <string name="choose_country_option">Vali riik</string>
     <string name="signature_update_smart_id_country">Riik</string>
     <string name="signature_update_smart_id_status_document_unusable">Sinu Smart-ID toiming ebaõnnestus. Palun kontrolli Smart-ID rakendust või võta ühendust Smart-ID klienditoega.</string>
-    <string name="signature_update_smart_id_status_wrong_vc">Viga: valiti vale kontrollkood</string>
+    <string name="signature_update_smart_id_status_wrong_vc">Vale kontrollkood. Proovi uuesti ja vali RIA DigiDocis kuvatud kood.</string>
     <string name="signature_update_smart_id_error_message_not_qualified">RIA DigiDoc mobiilirakenduses allkirjastamiseks peab sinu Smart-ID vastama tasemele kõrge.</string>
     <string name="signature_update_smart_id_error_message_old_api">RIA DigiDoc mobiilirakendus vajab uuendamist. Paigalda uus versioon mobiilirakenduse poest. Lisainfo ID-abiliini telefonil (+372) 666 8888.</string>
     <string name="signature_update_smart_id_error_message_under_maintenance">Smart-ID teenuses esinevad tehnilised tõrked. Palun proovi mõne aja pärast uuesti.</string>
@@ -298,20 +302,19 @@
     <string name="id_card_identity_pin">Sisesta %1$s</string>
     <string name="id_card_progress_message_signing">Toimub allkirjastamine. Palun oota.</string>
     <string name="id_card_progress_message_decrypt">Toimub dekrüpteerimine. Palun oota.</string>
-    <string name="id_card_sign_pin_wrong">Vale %1$s</string>
-    <string name="id_card_sign_pin_invalid">Vale %1$s. Saad %1$s-koodi sisestada veel %2$d korda.</string>
-    <string name="id_card_sign_pin_invalid_final">Vale %1$s. Järgmise vale sisestusega lukustub PIN.</string>
-    <string name="id_card_sign_pin_locked">%1$s on lukus. Mine Minu eID, et avada.</string>
+    <string name="id_card_pin_invalid">Vale %1$s. Saad %1$s-koodi sisestada veel %2$d korda.</string>
+    <string name="id_card_pin_invalid_final">Vale %1$s. Järgmise vale sisestusega lukustub PIN.</string>
+    <string name="id_card_pin_locked">%1$s on lukus. Mine Minu eID, et avada.</string>
 
-    <string name="signature_update_mobile_id_invalid_country_code">Vigane riigikood.</string>
-    <string name="signature_update_mobile_id_invalid_phone_number">Telefoninumber pole korrektne.</string>
-    <string name="signature_update_mobile_id_invalid_personal_code">Isikukood pole korrektne.</string>
+    <string name="signature_update_mobile_id_invalid_country_code">Vigane riigikood. Kasuta riigikoodi 372 (Eesti) või 370 (Leedu).</string>
+    <string name="signature_update_mobile_id_invalid_phone_number">Telefoninumber on liiga lühike. Sisesta kogu number koos riigikoodiga.</string>
+    <string name="invalid_personal_code">Isikukood pole korrektne. Kontrolli kõiki 11 numbrit.</string>
 
     <string name="signature_update_mobile_id_status_request_sent">Allkirjastamispäring saadetud</string>
-    <string name="signature_update_mobile_id_status_request_ok">Päring vastuvõetud</string>
-    <string name="signature_update_mobile_id_status_no_country_code">Telefoninumber peab sisaldama riigikoodi</string>
+    <string name="signature_update_status_request_ok">Päring vastuvõetud</string>
+    <string name="signature_update_mobile_id_status_no_country_code">Sisesta kogu telefoninumber koos riigikoodiga (372 või 370).</string>
     <string name="signature_update_mobile_id_status_expired_transaction">Sinu mobiil-ID toiming aegus. Palun proovi uuesti.</string>
-    <string name="signature_update_mobile_id_status_user_cancel">Kasutaja keeldus või katkestas</string>
+    <string name="signature_update_status_user_cancel">Kasutaja keeldus või katkestas</string>
     <string name="signature_update_mobile_id_status_signature">Allkiri saadud</string>
     <string name="signature_update_mobile_id_status_outstanding_transaction">Päring käimas</string>
     <string name="signature_update_mobile_id_status_mid_not_ready">Mobiil-ID pole saadaval, proovi hiljem uuesti</string>
@@ -328,10 +331,10 @@
     <string name="invalid_time_slot_url">https://www.id.ee/artikkel/ria-digidoc-viga-palun-kontrollige-oma-nutiseadme-kellaaega/</string>
     <string name="sign_blocked_pin2_unchanged_message">Selle ID-kaardiga allkirjastamine ei ole veel võimalik. Allkirjastamiseks tuleb PIN2-koodi muuta.</string>
     <string name="sign_blocked_pin2_unchanged_url">https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/</string>
-    <string name="signature_update_signature_error_message_certificate_revoked">Sertifikaat on kehtetu</string>
-    <string name="signature_update_signature_error_message_certificate_unknown">Sertifikaadi staatus on teadmata</string>
-    <string name="signature_update_signature_error_message_certificate_expired">Sertifikaat on aegunud</string>
-    <string name="signature_update_signature_error_message_certificate_not_yet_valid">Sertifikaat pole veel kehtiv</string>
+    <string name="certificate_revoked">Sertifikaat on kehtetu</string>
+    <string name="certificate_unknown">Sertifikaadi staatus on teadmata</string>
+    <string name="certificate_expired">Sertifikaat on aegunud</string>
+    <string name="certificate_not_yet_valid">Sertifikaat pole veel kehtiv</string>
     <string name="id_card_conditional_speech">ID-kaardi</string>
     <string name="mobile_id_conditional_speech">Mobiil-ID</string>
     <string name="smart_id_conditional_speech">Smart-ID</string>
@@ -355,7 +358,7 @@
     <string name="signature_update_mobile_id_error_certificate_validity_unknown">Sertifikaadi kehtivust ei õnnestu kontrollida</string>
     <string name="signature_update_mobile_id_error_session_locked">Mobiilse allkirjastamise sessioon on lukustunud, proovi hiljem uuesti</string>
     <string name="signature_update_mobile_id_error_general_user">Viga mobiil-ID kasutamisel kasutaja telefonis</string>
-    <string name="signature_update_mobile_id_error_not_mobile_id_user">Kasutaja ei ole mobiil-ID klient</string>
+    <string name="signature_update_mobile_id_error_not_mobile_id_user">Kasutaja ei ole mobiil-ID klient. Kontrolli telefoninumbrit ja isikukoodi.</string>
     <string name="signature_update_mobile_id_error_user_certificate_status_unknown">Sinu mobiil-ID allkirjastamise sertifikaadi olek on teadmata</string>
     <string name="signature_update_mobile_id_error_user_certificate_suspended">Sinu mobiil-ID allkirjastamise sertifikaadi kehtivus on peatatud</string>
     <string name="signature_update_mobile_id_error_message_exceeds_volume_limit">Liiga palju faile ühes konteineris</string>
@@ -363,23 +366,22 @@
     <string name="signature_update_mobile_id_error_simultaneous_requests_limit_exceeded">Samaaegsete pöördumiste limiit ületatud</string>
     <string name="signature_update_mobile_id_error_technical_error">Päringu saatmine ebaõnnestus. Mobiil-ID teenuses esinevad tehnilised tõrked. Palun proovige mõne aja pärast uuesti.</string>
 
-    <string name="nfc_sign_can_invalid_length">Ligipääsu number (CAN) peab olema %1$s-kohaline</string>
-    <string name="nfc_sign_can_location">6-kohaline number asub dokumendil foto all</string>
-    <string name="id_card_sign_pin_invalid_length">%1$s-kood peab olema vähemalt %2$s-kohaline ja maksimaalselt %3$s-kohaline</string>
+    <string name="nfc_can_invalid_length">Ligipääsu number (CAN) peab olema %1$s-kohaline</string>
+    <string name="nfc_can_location">6-kohaline number asub dokumendil foto all</string>
+    <string name="id_card_pin_invalid_length">%1$s-kood peab olema vähemalt %2$s-kohaline ja maksimaalselt %3$s-kohaline</string>
 
-    <string name="signature_update_nfc_message">ID-kaardiga allkirjastamiseks sisesta oma ID-kaardi ligipääsu number (CAN) ja PIN2-kood</string>
-    <string name="signature_update_nfc_can">ID-kaardi ligipääsu number (CAN)</string>
-    <string name="signature_update_nfc_pin">%1$s-kood</string>
-    <string name="signature_update_nfc_adapter_missing">See seade ei toeta kontaktivaba ühendust</string>
-    <string name="signature_update_nfc_turned_off">NFC on välja lülitatud</string>
-    <string name="signature_update_nfc_tag_lost">Kontaktivaba ühendust ei saa luua</string>
-    <string name="signature_update_nfc_technical_error">Midagi läks valesti. Palun proovi uuesti</string>
-    <string name="signature_update_nfc_hold">Hoia ID-kaarti telefoni lähedal</string>
-    <string name="signature_update_nfc_wrong_can">Vale CAN number</string>
-    <string name="signature_update_nfc_card_not_supported">Kaarti ei toetata</string>
-    <string name="signature_update_nfc_detected">ID-kaardiga ühenduse loomine</string>
-    <string name="signature_update_nfc_wrong_can_message">NFC abil tehtud toimingutes kasutatakse CAN numbrit. Mitmekordsel CANi valesti sisestamisel võib NFC lukustuda.</string>
-    <string name="signature_update_nfc_wrong_can_url">https://www.id.ee/artikkel/digiallkirjastamine-ria-digidoc-mobiilirakenduses/</string>
+    <string name="nfc_can">ID-kaardi ligipääsu number (CAN)</string>
+    <string name="nfc_pin">%1$s-kood</string>
+    <string name="nfc_adapter_missing">See seade ei toeta kontaktivaba ühendust</string>
+    <string name="nfc_turned_off">NFC on välja lülitatud</string>
+    <string name="nfc_tag_lost">Kontaktivaba ühendust ei saa luua</string>
+    <string name="nfc_technical_error">Midagi läks valesti. Palun proovi uuesti</string>
+    <string name="nfc_hold">Hoia ID-kaarti telefoni lähedal</string>
+    <string name="nfc_wrong_can">Vale CAN number. Kontrolli dokumendi foto all olevat 6-kohalist numbrit.</string>
+    <string name="nfc_card_not_supported">Kaarti ei toetata</string>
+    <string name="nfc_detected">ID-kaardiga ühenduse loomine</string>
+    <string name="nfc_wrong_can_message">NFC abil tehtud toimingutes kasutatakse CAN numbrit. Mitmekordsel CANi valesti sisestamisel võib NFC lukustuda.</string>
+    <string name="nfc_wrong_can_url">https://www.id.ee/artikkel/digiallkirjastamine-ria-digidoc-mobiilirakenduses/</string>
 
     <string name="sign_button">Allkirjasta</string>
     <string name="next_button">Edasi</string>
@@ -589,7 +591,7 @@
     <string name="main_settings_proxy_manual">Kasuta käsitsi määratud proksiseadeid</string>
     <string name="main_settings_proxy_host">Host</string>
     <string name="main_settings_proxy_port">Port</string>
-    <string name="main_settings_proxy_port_error">Min 1, max 65535</string>
+    <string name="main_settings_proxy_port_error">Sisesta pordi number vahemikus 1 kuni 65535.</string>
     <string name="main_settings_proxy_username">Kasutajanimi</string>
     <string name="main_settings_proxy_password">Parool</string>
     <string name="main_settings_proxy_check_connection">Kontrolli internetiühendust</string>
@@ -708,10 +710,12 @@
     <string name="myeid_thales_puk_blocked_url">https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/</string>
     <string name="myeid_cert_expired">Sertifikaat on &lt;c>aegunud&lt;/c>! %1$s ei saa kasutada, kuna sertifikaat on aegunud.</string>
     <string name="myeid_pin_part_personal_code_error">Uus %1$s-kood ei saa olla osa sinu isikukoodist</string>
-    <string name="myeid_pin_part_dob_error">Uus %1$s-kood ei saa olla sinu sünnikuupäev</string>
-    <string name="myeid_pin_too_easy_error">Uus %1$s-kood ei saa olla nii lihtne</string>
+    <string name="myeid_pin_part_dob_error">Uus %1$s-kood ei saa olla osa sinu sünnikuupäevast, näiteks sünniaasta või sünnipäev.</string>
+    <string name="myeid_pin_too_easy_error">Uus %1$s-kood on liiga lihtne. Ära kasuta ühte korduvat numbrit ega järjestikuseid numbreid, näiteks 1111, 1234 või 4321.</string>
+    <string name="myeid_pin_too_short_error">%1$s-kood on liiga lühike.</string>
+    <string name="myeid_pin_too_long_error">%1$s-kood on liiga pikk.</string>
     <string name="myeid_new_and_current_pin_match_error">Kehtiv ja uus %1$s peavad olema erinevad</string>
-    <string name="myeid_pin_repeat_error">Uued %1$s-koodid peavad olema samad</string>
+    <string name="myeid_pin_repeat_error">Uued %1$s-koodid ei kattu. Sisesta uuesti eelmises sammus sisestatud kood.</string>
 
     <!-- Voice Control -->
     <string name="signing_container_name_update_button_voice">Muuda</string>
@@ -740,7 +744,7 @@
     <string name="web_eid_invalid_request_error">Vigane Web eID päring</string>
     <string name="web_eid_request_error">Päringu viga</string>
     <string name="web_eid_invalid_auth_request_error">Vigane autentimispäring</string>
-    <string name="signature_update_nfc_detection_timeout">Kaarti ei tuvastatud. Palun alusta uuesti.</string>
+    <string name="nfc_detection_timeout">Kaarti ei tuvastatud. Palun alusta uuesti.</string>
     <string name="web_eid_signing_card_mismatch">Valitud ID-kaart ei vasta nõutud isikule. Palun kasuta õiget ID-kaarti.</string>
     <string name="spoken_date_format">d. MMMM yyyy</string>
 </resources>

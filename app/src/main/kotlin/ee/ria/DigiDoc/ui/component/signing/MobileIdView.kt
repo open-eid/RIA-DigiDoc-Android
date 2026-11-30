@@ -118,10 +118,10 @@ fun MobileIdView(
     }
 
     val countryCodeAndPhoneNumberLabel = stringResource(id = R.string.signature_update_mobile_id_phone_no)
-    val personalCodeLabel = stringResource(id = R.string.signature_update_mobile_id_personal_code)
+    val personalCodeLabel = stringResource(id = R.string.personal_code)
     var errorText by remember { mutableStateOf("") }
     val showErrorDialog = rememberSaveable { mutableStateOf(false) }
-    val displayMessage = stringResource(id = R.string.signature_update_mobile_id_display_message)
+    val displayMessage = stringResource(id = R.string.signature_update_display_message)
 
     val saveFormParams = {
         if (shouldRememberMe) {
@@ -153,7 +153,7 @@ fun MobileIdView(
     val personalCodeErrorText =
         if (personalCodeEdited.value && personalCode.text.isNotEmpty()) {
             if (!PersonalCodeValidator.isPersonalCodeValid(personalCode.text)) {
-                stringResource(id = R.string.signature_update_mobile_id_invalid_personal_code)
+                stringResource(id = R.string.invalid_personal_code)
             } else {
                 ""
             }

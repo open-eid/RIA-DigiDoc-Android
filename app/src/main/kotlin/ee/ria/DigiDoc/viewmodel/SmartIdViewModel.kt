@@ -88,13 +88,13 @@ class SmartIdViewModel
                 .builder<SessionStatusResponseProcessStatus, Int>()
                 .put(
                     SessionStatusResponseProcessStatus.OK,
-                    R.string.signature_update_mobile_id_status_request_ok,
+                    R.string.signature_update_status_request_ok,
                 ).put(
                     SessionStatusResponseProcessStatus.TIMEOUT,
                     R.string.signature_update_smart_id_error_message_account_not_found_or_timeout,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.DOCUMENT_UNUSABLE,
                     R.string.signature_update_smart_id_status_document_unusable,
@@ -103,19 +103,19 @@ class SmartIdViewModel
                     R.string.signature_update_smart_id_status_wrong_vc,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED_DISPLAYTEXTANDPIN,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED_VC_CHOICE,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED_CONFIRMATIONMESSAGE,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED_CONFIRMATIONMESSAGE_WITH_VC_CHOICE,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.USER_REFUSED_CERT_CHOICE,
-                    R.string.signature_update_mobile_id_status_user_cancel,
+                    R.string.signature_update_status_user_cancel,
                 ).put(
                     SessionStatusResponseProcessStatus.ACCOUNT_NOT_FOUND,
                     R.string.signature_update_smart_id_error_message_account_not_found_or_timeout,
@@ -136,13 +136,13 @@ class SmartIdViewModel
                     R.string.invalid_time_slot_message,
                 ).put(
                     SessionStatusResponseProcessStatus.CERTIFICATE_REVOKED,
-                    R.string.signature_update_signature_error_message_certificate_revoked,
+                    R.string.certificate_revoked,
                 ).put(
                     SessionStatusResponseProcessStatus.CERTIFICATE_EXPIRED,
-                    R.string.signature_update_signature_error_message_certificate_expired,
+                    R.string.certificate_expired,
                 ).put(
                     SessionStatusResponseProcessStatus.CERTIFICATE_NOT_YET_VALID,
-                    R.string.signature_update_signature_error_message_certificate_not_yet_valid,
+                    R.string.certificate_not_yet_valid,
                 ).put(
                     SessionStatusResponseProcessStatus.NOT_QUALIFIED,
                     R.string.signature_update_smart_id_error_message_not_qualified,

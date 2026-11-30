@@ -668,7 +668,7 @@ private fun WebEidRememberMe(
     rememberMe: Boolean,
     onRememberMeChange: (Boolean) -> Unit,
 ) {
-    val rememberMeText = stringResource(R.string.signature_update_remember_me)
+    val rememberMeText = stringResource(R.string.remember_me)
 
     SettingsSwitchItem(
         checked = rememberMe,

@@ -154,8 +154,8 @@ fun NFCView(
 
     val dialogError by nfcViewModel.dialogError.asFlow().collectAsState(0)
 
-    val canNumberLabel = stringResource(id = R.string.signature_update_nfc_can)
-    val canNumberLocationText = stringResource(R.string.nfc_sign_can_location)
+    val canNumberLabel = stringResource(id = R.string.nfc_can)
+    val canNumberLocationText = stringResource(R.string.nfc_can_location)
 
     var shouldRememberMe by rememberSaveable { mutableStateOf(rememberMe) }
 
@@ -221,12 +221,12 @@ fun NFCView(
 
     val pinType =
         if (identityAction == IdentityAction.SIGN) {
-            stringResource(id = R.string.signature_id_card_pin2)
+            stringResource(id = R.string.id_card_pin2)
         } else {
-            stringResource(id = R.string.signature_id_card_pin1)
+            stringResource(id = R.string.id_card_pin1)
         }
 
-    val pinCodeLabel = stringResource(id = R.string.signature_update_nfc_pin, pinType)
+    val pinCodeLabel = stringResource(id = R.string.nfc_pin, pinType)
 
     val codeType =
         if (identityAction == IdentityAction.SIGN) {
@@ -654,9 +654,9 @@ fun NFCView(
                 )
                 val nfcStatusText =
                     if (nfcStatus === NfcStatus.NFC_NOT_SUPPORTED) {
-                        stringResource(id = R.string.signature_update_nfc_adapter_missing)
+                        stringResource(id = R.string.nfc_adapter_missing)
                     } else {
-                        stringResource(id = R.string.signature_update_nfc_turned_off)
+                        stringResource(id = R.string.nfc_turned_off)
                     }
                 Text(
                     text = nfcStatusText,
@@ -833,7 +833,7 @@ fun NFCView(
                     if (canNumberTextEdited.value && canNumber.text.isNotEmpty()) {
                         if (nfcViewModel.shouldShowCANNumberError(canNumber.text)) {
                             String.format(
-                                stringResource(id = R.string.nfc_sign_can_invalid_length),
+                                stringResource(id = R.string.nfc_can_invalid_length),
                                 CAN_LENGTH,
                             )
                         } else {
@@ -899,7 +899,7 @@ fun NFCView(
                                 )
                             ) {
                                 String.format(
-                                    stringResource(id = R.string.id_card_sign_pin_invalid_length),
+                                    stringResource(id = R.string.id_card_pin_invalid_length),
                                     pinType,
                                     pinMinLength,
                                     codeType.maxLength.toString(),
