@@ -37,7 +37,6 @@
     <string name="clear_text">Tühjenda tekst</string>
 
     <!-- Container -->
-    <string name="container_title">Ümbrik</string>
     <string name="signed_container_title">Allkirjastatud ümbrik</string>
     <string name="documents_add_button">Lisa veel faile</string>
     <string name="container_save">Salvesta ümbrik</string>

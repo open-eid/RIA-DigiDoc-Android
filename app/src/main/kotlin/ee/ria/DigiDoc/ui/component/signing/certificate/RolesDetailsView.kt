@@ -59,7 +59,7 @@ fun RolesDetailsView(
                 detailKey = R.string.main_settings_role_title,
                 detailValue = roleValue,
                 certificate = null,
-                contentDescription = "$roleTitle $roleValue",
+                contentDescription = "$roleTitle, $roleValue",
                 formatForAccessibility = false,
             )
 
@@ -76,7 +76,7 @@ fun RolesDetailsView(
                 detailKey = R.string.main_settings_city_title,
                 detailValue = cityValue,
                 certificate = null,
-                contentDescription = "$cityTitle $cityValue",
+                contentDescription = "$cityTitle, $cityValue",
                 formatForAccessibility = false,
             )
 
@@ -93,7 +93,7 @@ fun RolesDetailsView(
                 detailKey = R.string.main_settings_county_title,
                 detailValue = stateValue,
                 certificate = null,
-                contentDescription = "$stateTitle $stateValue",
+                contentDescription = "$stateTitle, $stateValue",
                 formatForAccessibility = false,
             )
 
@@ -110,7 +110,7 @@ fun RolesDetailsView(
                 detailKey = R.string.main_settings_country_title,
                 detailValue = countryValue,
                 certificate = null,
-                contentDescription = "$countryTitle $countryValue",
+                contentDescription = "$countryTitle, $countryValue",
                 formatForAccessibility = false,
             )
 
@@ -127,7 +127,7 @@ fun RolesDetailsView(
                 detailKey = R.string.main_settings_postal_code_title,
                 detailValue = zipValue,
                 certificate = null,
-                contentDescription = "$zipTitle $zipValue",
+                contentDescription = "$zipTitle, $zipValue",
                 formatForAccessibility = false,
             )
 

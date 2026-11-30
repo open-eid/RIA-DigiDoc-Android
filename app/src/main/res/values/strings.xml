@@ -37,7 +37,6 @@
     <string name="clear_text">Clear text</string>
 
     <!-- Container -->
-    <string name="container_title">Container</string>
     <string name="signed_container_title">Signed container</string>
     <string name="documents_add_button">Add more files</string>
     <string name="container_save">Save container</string>

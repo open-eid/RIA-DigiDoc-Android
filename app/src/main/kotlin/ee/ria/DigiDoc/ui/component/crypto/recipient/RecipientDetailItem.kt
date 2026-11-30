@@ -127,7 +127,7 @@ data class RecipientDetailItem(
             certificate = certificate,
             contentDescription =
                 if (!value.isNullOrEmpty()) {
-                    "${stringResource(label)} $value"
+                    "${stringResource(label)}, $value"
                 } else {
                     ""
                 },
