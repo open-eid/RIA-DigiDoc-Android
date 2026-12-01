@@ -215,6 +215,7 @@
     <string name="crypto_recipients_already_added">Recipients already exist in the container</string>
     <string name="crypto_recipients_recipient_add_success">Recipient added</string>
     <string name="crypto_encrypt_error">Container encryption was unsuccessful</string>
+    <string name="crypto_local_network_permission_denied">Allow RIA DigiDoc to access the local network in phone settings.</string>
     <string name="crypto_decrypt_error">Container decryption was unsuccessful</string>
     <string name="crypto_decrypt_wrong_password">Wrong password.</string>
     <string name="crypto_encrypt_data_files_empty_error">Cannot create an empty crypto container</string>

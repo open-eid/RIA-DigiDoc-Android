@@ -83,6 +83,7 @@ import ee.ria.DigiDoc.ui.component.shared.TabView
 import ee.ria.DigiDoc.ui.component.shared.TopBar
 import ee.ria.DigiDoc.ui.component.shared.recipientCertText
 import ee.ria.DigiDoc.ui.component.shared.recipientContentDescription
+import ee.ria.DigiDoc.ui.component.shared.rememberLocalNetworkPermissionRequester
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.dividerHeight
@@ -129,6 +130,7 @@ fun EncryptRecipientScreen(
     val context = LocalContext.current
 
     val scope = rememberCoroutineScope()
+    val requestLocalNetworkPermission = rememberLocalNetworkPermissionRequester()
 
     val cryptoContainer by sharedContainerViewModel.cryptoContainer.collectAsState()
     val cryptoContainerContentVersion by sharedContainerViewModel.cryptoContainerContentVersion.collectAsState()
@@ -329,7 +331,12 @@ fun EncryptRecipientScreen(
                             if (encryptionButtonEnabled.value) {
                                 encryptionButtonEnabled.value = false
                                 expanded = false
-                                encryptRecipientViewModel.encrypt(cryptoContainer)
+                                scope.launch {
+                                    if (encryptRecipientViewModel.encryptsWithManualKeyServer(cryptoContainer)) {
+                                        requestLocalNetworkPermission()
+                                    }
+                                    encryptRecipientViewModel.encrypt(cryptoContainer)
+                                }
                             }
                         },
                     )

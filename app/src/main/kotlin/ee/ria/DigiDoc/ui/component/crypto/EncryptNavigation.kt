@@ -86,6 +86,7 @@ import ee.ria.DigiDoc.ui.component.shared.dialog.OptionChooserDialog
 import ee.ria.DigiDoc.ui.component.shared.dialog.SivaConfirmationDialog
 import ee.ria.DigiDoc.ui.component.shared.handler.containerFileOpeningHandler
 import ee.ria.DigiDoc.ui.component.shared.handler.rememberSaveFileLauncher
+import ee.ria.DigiDoc.ui.component.shared.rememberLocalNetworkPermissionRequester
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XLPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
@@ -137,6 +138,7 @@ fun EncryptNavigation(
     val context = LocalContext.current
 
     val scope = rememberCoroutineScope()
+    val requestLocalNetworkPermission = rememberLocalNetworkPermissionRequester()
 
     val isSettingsMenuBottomSheetVisible = rememberSaveable { mutableStateOf(false) }
 
@@ -365,7 +367,12 @@ fun EncryptNavigation(
     val onEncryptClick = {
         if (encryptionButtonEnabled.value) {
             encryptionButtonEnabled.value = false
-            encryptRecipientViewModel.encrypt(cryptoContainer)
+            scope.launch {
+                if (encryptRecipientViewModel.encryptsWithManualKeyServer(cryptoContainer)) {
+                    requestLocalNetworkPermission()
+                }
+                encryptRecipientViewModel.encrypt(cryptoContainer)
+            }
         }
     }
 

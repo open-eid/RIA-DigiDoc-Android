@@ -105,6 +105,14 @@ class CDOC2Settings
             return null
         }
 
+        fun isManualKeyServerSelected(): Boolean {
+            val selectedService =
+                preferences.getString(resources.getString(R.string.crypto_settings_use_cdoc2_selected_service), null)
+                    ?: return false
+            val configServers = configurationRepository.getConfiguration()?.cdoc2Conf?.values ?: return false
+            return configServers.none { it.uuid.toString() == selectedService }
+        }
+
         fun isManualKeyServerUrl(url: String?): Boolean {
             val target = url?.let(::hostAndPort) ?: return false
             val manualUrls =
