@@ -25,6 +25,7 @@ import ee.ria.DigiDoc.libdigidoclib.domain.model.SignatureInterface
 import ee.ria.DigiDoc.network.mid.dto.response.MobileCreateSignatureProcessStatus
 import ee.ria.DigiDoc.network.sid.dto.response.SessionStatusResponseProcessStatus
 import ee.ria.DigiDoc.utilsLib.container.ContainerUtil
+import ee.ria.DigiDoc.utilsLib.extensions.hasDuplicateZipEntries
 import ee.ria.DigiDoc.utilsLib.extensions.isCades
 import ee.ria.DigiDoc.utilsLib.extensions.isContainer
 import ee.ria.DigiDoc.utilsLib.extensions.isCryptoContainer
@@ -280,6 +281,10 @@ class SharedContainerViewModel
             context: Context,
             isSignedPDF: Boolean,
         ): Boolean {
+            if (file.hasDuplicateZipEntries()) {
+                return false
+            }
+
             val mimetype = file.mimeType(context)
             val isXades = file.isXades(context)
             val isCades = file.isCades(context)

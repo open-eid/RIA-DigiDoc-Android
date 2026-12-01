@@ -164,6 +164,25 @@ fun File.saveAs(destinationPath: String) {
     this.copyTo(File(destinationPath), overwrite = true)
 }
 
+fun File.hasDuplicateZipEntries(): Boolean =
+    try {
+        ZipFile
+            .Builder()
+            .setFile(this)
+            .get()
+            .use { zip ->
+                val names =
+                    zip.entries
+                        .asSequence()
+                        .map { it.name }
+                        .toList()
+                names.size != names.toSet().size
+            }
+    } catch (e: IOException) {
+        debugLog(FILE_EXTENSIONS_LOG_TAG, "File is not a zip file", e)
+        false
+    }
+
 // Check if file is a zip file. If not, throw ZipException
 @Throws(ZipException::class)
 private fun checkIsZipFile(file: File) {
