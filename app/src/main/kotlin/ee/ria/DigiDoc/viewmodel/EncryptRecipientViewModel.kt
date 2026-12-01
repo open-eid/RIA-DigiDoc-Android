@@ -5,7 +5,11 @@
 
 package ee.ria.DigiDoc.viewmodel
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -13,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ee.ria.DigiDoc.R
+import ee.ria.DigiDoc.common.Constant.CDOC2_EXTENSION
 import ee.ria.DigiDoc.common.exception.NoInternetConnectionException
 import ee.ria.DigiDoc.configuration.repository.ConfigurationRepository
 import ee.ria.DigiDoc.cryptolib.Addressee
@@ -95,6 +100,11 @@ class EncryptRecipientViewModel
             _isRecipientAdded.postValue(isRecipientAdded)
         }
 
+        fun encryptsWithManualKeyServer(cryptoContainer: CryptoContainer?): Boolean =
+            cryptoContainer?.file?.extension == CDOC2_EXTENSION &&
+                cdoc2Settings.getUseOnlineEncryption() &&
+                cdoc2Settings.isManualKeyServerSelected()
+
         fun handleIsContainerEncrypted(isContainerEncrypted: Boolean) {
             _isContainerEncrypted.postValue(isContainerEncrypted)
         }
@@ -141,7 +151,13 @@ class EncryptRecipientViewModel
                         throw e
                     } catch (ex: Exception) {
                         errorLog(LOG_TAG, "Unable to encrypt crypto container", ex)
-                        _errorState.postValue(R.string.crypto_encrypt_error)
+                        _errorState.postValue(
+                            if (isLocalNetworkAccessMissing(cryptoContainer)) {
+                                R.string.crypto_local_network_permission_denied
+                            } else {
+                                R.string.crypto_encrypt_error
+                            },
+                        )
                     } finally {
                         if (generation == encryptionGeneration) {
                             _isEncrypting.value = false
@@ -338,4 +354,10 @@ class EncryptRecipientViewModel
         fun resetErrorState() {
             _errorState.postValue(null)
         }
+
+        private fun isLocalNetworkAccessMissing(cryptoContainer: CryptoContainer): Boolean =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN &&
+                encryptsWithManualKeyServer(cryptoContainer) &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_LOCAL_NETWORK) !=
+                PackageManager.PERMISSION_GRANTED
     }

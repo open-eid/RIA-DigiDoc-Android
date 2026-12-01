@@ -1354,6 +1354,49 @@ class CryptoContainerTest {
         assertFalse(cdoc2Settings.isManualKeyServerUrl(null))
     }
 
+    @Test
+    fun cdoc2Settings_isManualKeyServerSelected_falseWhenNoServiceSelected() {
+        `when`(mockConfigurationRepository.getConfiguration()).thenReturn(configurationProvider)
+
+        assertFalse(CDOC2Settings(context, mockConfigurationRepository).isManualKeyServerSelected())
+    }
+
+    @Test
+    fun cdoc2Settings_isManualKeyServerSelected_falseWhenConfiguredServerSelected() {
+        `when`(mockConfigurationRepository.getConfiguration()).thenReturn(configurationProvider)
+        selectService(
+            configurationProvider.cdoc2Conf.values
+                .first()
+                .uuid
+                .toString(),
+        )
+
+        assertFalse(CDOC2Settings(context, mockConfigurationRepository).isManualKeyServerSelected())
+    }
+
+    @Test
+    fun cdoc2Settings_isManualKeyServerSelected_trueWhenServerMissingFromConfigurationSelected() {
+        `when`(mockConfigurationRepository.getConfiguration()).thenReturn(configurationProvider)
+        selectService("00000000-0000-0000-0000-0000000000ff")
+
+        assertTrue(CDOC2Settings(context, mockConfigurationRepository).isManualKeyServerSelected())
+    }
+
+    @Test
+    fun cdoc2Settings_isManualKeyServerSelected_falseWhenConfigurationIsMissing() {
+        `when`(mockConfigurationRepository.getConfiguration()).thenReturn(null)
+        selectService("00000000-0000-0000-0000-0000000000ff")
+
+        assertFalse(CDOC2Settings(context, mockConfigurationRepository).isManualKeyServerSelected())
+    }
+
+    private fun selectService(serviceId: String) {
+        preferences
+            .edit()
+            .putString(resources.getString(R.string.crypto_settings_use_cdoc2_selected_service), serviceId)
+            .commit()
+    }
+
     @Suppress("SameParameterValue")
     private fun setManualKeyServerUrls(url: String) {
         preferences

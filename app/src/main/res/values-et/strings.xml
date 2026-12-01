@@ -215,6 +215,7 @@
     <string name="crypto_recipients_already_added">Adressaadid on ümbrikus juba olemas</string>
     <string name="crypto_recipients_recipient_add_success">Adressaat lisatud</string>
     <string name="crypto_encrypt_error">Ümbriku krüpteerimine ebaõnnestus.</string>
+    <string name="crypto_local_network_permission_denied">Luba telefoni seadetes rakendusel RIA DigiDoc kohalikku võrku kasutada.</string>
     <string name="crypto_decrypt_error">Ümbriku dekrüpteerimine ebaõnnestus.</string>
     <string name="crypto_decrypt_wrong_password">Vale parool.</string>
     <string name="crypto_encrypt_data_files_empty_error">Ei saa luua tühja krüptokonteinerit</string>
