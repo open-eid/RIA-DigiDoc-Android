@@ -5,6 +5,8 @@
 
 package ee.ria.DigiDoc.utils
 
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import ee.ria.DigiDoc.BuildConfig
 
@@ -23,16 +25,19 @@ enum class WebEidOperation(
 
 object WebEidUriUtil {
     private const val CUSTOM_SCHEME = "web-eid-mobile"
-    private const val ANDROID_APP_SCHEME = "android-app"
+    private const val BROWSER_PROBE_URI = "https://example.com"
 
     fun isWebEidUri(uri: Uri): Boolean = getOperation(uri) != null
 
-    fun browserPackageCandidate(
-        applicationId: String?,
-        referrer: Uri?,
-    ): String? =
-        applicationId?.takeIf { it.isNotEmpty() }
-            ?: referrer?.takeIf { it.scheme == ANDROID_APP_SCHEME }?.authority?.takeIf { it.isNotEmpty() }
+    fun defaultBrowserPackage(packageManager: PackageManager): String? {
+        val browseIntent =
+            Intent(Intent.ACTION_VIEW, Uri.parse(BROWSER_PROBE_URI)).addCategory(Intent.CATEGORY_BROWSABLE)
+        val flags = PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong())
+        val packageName = packageManager.resolveActivity(browseIntent, flags)?.activityInfo?.packageName ?: return null
+        val handlesWebLinks =
+            packageManager.resolveActivity(Intent(browseIntent).setPackage(packageName), flags) != null
+        return packageName.takeIf { handlesWebLinks }
+    }
 
     fun getOperation(uri: Uri): WebEidOperation? {
         val operation =
