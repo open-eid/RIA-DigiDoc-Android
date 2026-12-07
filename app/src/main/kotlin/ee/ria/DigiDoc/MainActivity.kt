@@ -6,12 +6,8 @@
 package ee.ria.DigiDoc
 
 import android.content.Context
-import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.res.Resources
-import android.os.Build
 import android.os.Bundle
-import android.provider.Browser
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,8 +17,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.core.app.ActivityCompat
-import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
@@ -47,7 +41,6 @@ import ee.ria.DigiDoc.utilsLib.file.FileUtil.getExternalFileUris
 import ee.ria.DigiDoc.utilsLib.file.FileUtil.getLogsDirectory
 import ee.ria.DigiDoc.utilsLib.locale.LocaleUtil.getLocale
 import ee.ria.DigiDoc.utilsLib.logging.LoggingUtil
-import ee.ria.DigiDoc.utilsLib.logging.LoggingUtil.Companion.debugLog
 import ee.ria.DigiDoc.viewmodel.UnsupportedVersionViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -125,7 +118,6 @@ class MainActivity : ComponentActivity() {
         val externalFileUris = if (savedInstanceState == null) getExternalFileUris(intent) else emptyList()
         val locale = dataStore.getLocale() ?: getLocale("en")
         val webEidUri = intent.data?.takeIf { WebEidUriUtil.isWebEidUri(it) }
-        val browserPackage = if (webEidUri != null) resolveBrowserPackage(intent) else null
 
         localeUtil.updateLocale(applicationContext, locale)
 
@@ -172,16 +164,6 @@ class MainActivity : ComponentActivity() {
                 isAppReady = true
             }
 
-            if (webEidUri != null) {
-                try {
-                    logWebEidLaunchSource(intent, browserPackage)
-                } catch (ce: CancellationException) {
-                    throw ce
-                } catch (t: Throwable) {
-                    LoggingUtil.errorLog(logTag, "Unable to log Web eID launch source", t)
-                }
-            }
-
             val isAppVersionUnsupported =
                 unsupportedVersionViewModel.isAppVersionUnsupported(
                     "${BuildConfig.VERSION_NAME}.${BuildConfig.VERSION_CODE}",
@@ -196,7 +178,6 @@ class MainActivity : ComponentActivity() {
                         RIADigiDocAppScreen(
                             externalFileUris = externalFileUris,
                             webEidUri = webEidUri,
-                            browserPackage = browserPackage,
                         )
                     }
                 }
@@ -232,41 +213,4 @@ class MainActivity : ComponentActivity() {
     private fun isSystemModeEnabled(dataStore: DataStore): Boolean = dataStore.getThemeSetting() == ThemeSetting.SYSTEM
 
     private fun isDarkModeEnabled(dataStore: DataStore): Boolean = dataStore.getThemeSetting() == ThemeSetting.DARK
-
-    private fun resolveBrowserPackage(intent: Intent): String? =
-        WebEidUriUtil
-            .browserPackageCandidate(
-                intent.getStringExtra(Browser.EXTRA_APPLICATION_ID),
-                ActivityCompat.getReferrer(this),
-            )?.takeIf { pkg ->
-                val browseIntent =
-                    Intent(Intent.ACTION_VIEW, "https://".toUri()).apply {
-                        setPackage(pkg)
-                    }
-                @Suppress("QueryPermissionsNeeded")
-                packageManager.resolveActivity(
-                    browseIntent,
-                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
-                ) != null
-            }
-
-    private fun logWebEidLaunchSource(
-        intent: Intent,
-        browserPackage: String?,
-    ) {
-        val referrer = ActivityCompat.getReferrer(this)
-        val initialCallerPackage =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                initialCaller.getPackage()
-            } else {
-                null
-            }
-        debugLog(
-            logTag,
-            "Web eID launch source. Application id ${intent.getStringExtra(Browser.EXTRA_APPLICATION_ID)}, " +
-                "referrer scheme ${referrer?.scheme}, referrer authority ${referrer?.authority}, " +
-                "initial caller $initialCallerPackage, extra keys ${intent.extras?.keySet()}, " +
-                "resolved browser $browserPackage, task $taskId, task root $isTaskRoot",
-        )
-    }
 }
