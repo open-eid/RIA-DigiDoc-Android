@@ -35,6 +35,9 @@ import java.security.GeneralSecurityException
 import java.util.Locale
 import javax.inject.Inject
 
+private const val WEB_EID_SIGNING_CAN_KEY = "web_eid_signing_can"
+private const val WEB_EID_SIGNING_CAN_CERT_KEY = "web_eid_signing_can_cert"
+
 class DataStore
     @Inject
     constructor(
@@ -122,6 +125,31 @@ class DataStore
                     "",
                 )
             }
+        }
+
+        fun getWebEidSigningCan(): String =
+            runEncrypted(context, "Unable to read Web eID signing CAN") {
+                EncryptedPreferences.getString(context, WEB_EID_SIGNING_CAN_KEY)
+            }
+
+        fun getWebEidSigningCanCertificate(): String =
+            runEncrypted(context, "Unable to read Web eID signing CAN certificate") {
+                EncryptedPreferences.getString(context, WEB_EID_SIGNING_CAN_CERT_KEY)
+            }
+
+        fun setWebEidSigningCan(
+            can: String,
+            signingCert: String,
+        ) {
+            runEncryptedWrite(context, "Unable to save Web eID signing CAN") {
+                EncryptedPreferences.putString(context, WEB_EID_SIGNING_CAN_KEY, can)
+                EncryptedPreferences.putString(context, WEB_EID_SIGNING_CAN_CERT_KEY, signingCert)
+            }
+        }
+
+        fun clearWebEidSigningCan() {
+            debugLog(logTag, "Clearing Web eID signing CAN")
+            setWebEidSigningCan("", "")
         }
 
         fun setWebEidRememberMe(value: Boolean) {

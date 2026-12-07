@@ -121,6 +121,7 @@ class NFCViewModelTest {
         configurationRepository = mock(ConfigurationRepository::class.java)
         cdoc2Settings = CDOC2Settings(context, configurationRepository)
         dataStore = DataStore(context)
+        dataStore.clearWebEidSigningCan()
 
         viewModel =
             NFCViewModel(
@@ -666,4 +667,42 @@ class NFCViewModelTest {
             handleException(CardConnectionLostException(IOException()))
             assertFalse(viewModel.signStatus.value == true)
         }
+
+    @Test
+    fun nfcViewModel_webEidSigningCan_returnsSavedCanWhenSigningCertMatches() {
+        dataStore.setWebEidSigningCan("123456", "MIIBcert")
+
+        assertEquals("123456", viewModel.webEidSigningCan("MIIBcert"))
+    }
+
+    @Test
+    fun nfcViewModel_webEidSigningCan_returnsEmptyWhenSigningCertDiffers() {
+        dataStore.setWebEidSigningCan("123456", "MIIBcert")
+
+        assertEquals("", viewModel.webEidSigningCan("MIIBother"))
+    }
+
+    @Test
+    fun nfcViewModel_webEidSigningCan_returnsEmptyWhenRequestHasNoSigningCert() {
+        dataStore.setWebEidSigningCan("123456", "")
+
+        assertEquals("", viewModel.webEidSigningCan(null))
+        assertEquals("", viewModel.webEidSigningCan(""))
+    }
+
+    @Test
+    fun nfcViewModel_webEidSigningCan_returnsEmptyWhenSavedCanHasInvalidLength() {
+        dataStore.setWebEidSigningCan("12345", "MIIBcert")
+
+        assertEquals("", viewModel.webEidSigningCan("MIIBcert"))
+    }
+
+    @Test
+    fun nfcViewModel_webEidSigningCan_returnsEmptyAfterClear() {
+        dataStore.setWebEidSigningCan("123456", "MIIBcert")
+
+        dataStore.clearWebEidSigningCan()
+
+        assertEquals("", viewModel.webEidSigningCan("MIIBcert"))
+    }
 }
