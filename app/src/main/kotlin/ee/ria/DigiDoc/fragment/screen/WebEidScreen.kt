@@ -119,6 +119,7 @@ fun WebEidScreen(
 
     val cancelWebEid: () -> Unit = {
         isWebEidAuthenticating = false
+        sharedSettingsViewModel.dataStore.clearWebEidSigningCan()
         scope.launch {
             viewModel.handleUserCancelled()
         }
@@ -128,10 +129,6 @@ fun WebEidScreen(
     var rememberMe by rememberSaveable {
         mutableStateOf(sharedSettingsViewModel.dataStore.getWebEidRememberMe())
     }
-    val hasStoredCanNumber =
-        sharedSettingsViewModel.dataStore.getCanNumber().isNotEmpty() ||
-            sharedSettingsViewModel.dataStore.getTemporaryCanNumber().isNotEmpty()
-
     val onRememberMeChange: (Boolean) -> Unit = { isRememberMeEnabled ->
         rememberMe = isRememberMeEnabled
         sharedSettingsViewModel.dataStore.setWebEidRememberMe(isRememberMeEnabled)
@@ -141,6 +138,9 @@ fun WebEidScreen(
     }
 
     LaunchedEffect(authRequest, certificateRequest) {
+        if (authRequest != null && !sharedSettingsViewModel.dataStore.isWebEidSessionActive()) {
+            sharedSettingsViewModel.dataStore.clearWebEidSigningCan()
+        }
         if (authRequest != null || certificateRequest != null) {
             if (!sharedSettingsViewModel.dataStore.isWebEidSessionActive()) {
                 sharedSettingsViewModel.dataStore.clearTemporaryCanNumber()
@@ -303,7 +303,6 @@ fun WebEidScreen(
                             identityAction = IdentityAction.SIGN,
                             rememberMe = rememberMe,
                             isWebEidAuthenticating = isWebEidAuthenticating,
-                            isCanNumberReadOnly = hasStoredCanNumber,
                             onError = {
                                 sharedSettingsViewModel.dataStore.setWebEidSessionActive(false)
                                 isWebEidAuthenticating = false
@@ -311,6 +310,7 @@ fun WebEidScreen(
                             },
                             onSuccess = {
                                 sharedSettingsViewModel.dataStore.clearTemporaryCanNumber()
+                                sharedSettingsViewModel.dataStore.clearWebEidSigningCan()
                                 sharedSettingsViewModel.dataStore.setWebEidSessionActive(false)
                                 if (!rememberMe) sharedSettingsViewModel.dataStore.setSigningCertificate("")
                                 isWebEidAuthenticating = false

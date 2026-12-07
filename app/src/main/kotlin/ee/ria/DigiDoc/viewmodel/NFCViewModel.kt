@@ -187,6 +187,13 @@ class NFCViewModel
 
         fun isCANLengthValid(canNumber: String): Boolean = canNumber.length == CAN_LENGTH
 
+        fun webEidSigningCan(requestSigningCert: String?): String {
+            if (requestSigningCert.isNullOrEmpty()) return ""
+            if (dataStore.getWebEidSigningCanCertificate() != requestSigningCert) return ""
+            val can = dataStore.getWebEidSigningCan()
+            return if (isCANLengthValid(can)) can else ""
+        }
+
         fun positiveButtonEnabled(
             canNumber: String?,
             pinCode: ByteArray?,

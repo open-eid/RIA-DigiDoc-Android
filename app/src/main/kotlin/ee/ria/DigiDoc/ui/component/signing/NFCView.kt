@@ -139,7 +139,6 @@ fun NFCView(
     cancelWebEidSignAction: (() -> Unit) -> Unit = {},
     isAuthenticated: (Boolean, IdCardData) -> Unit = { _, _ -> },
     webEidViewModel: WebEidViewModel? = null,
-    isCanNumberReadOnly: Boolean = false,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -159,12 +158,27 @@ fun NFCView(
 
     var shouldRememberMe by rememberSaveable { mutableStateOf(rememberMe) }
 
+    val webEidAuth = webEidViewModel?.authRequest?.collectAsState()?.value
+    val originString = webEidAuth?.origin ?: ""
+    val challengeString = webEidAuth?.challenge ?: ""
+
+    val webEidCertificate = webEidViewModel?.certificateRequest?.collectAsState()?.value
+    val webEidSign = webEidViewModel?.signRequest?.collectAsState()?.value
+    val responseUriString = webEidSign?.responseUri ?: webEidCertificate?.responseUri ?: ""
+    val hashString = webEidSign?.hash ?: ""
+    val requestSigningCertificateBase64 =
+        webEidSign?.signingCertificate?.encoded?.let(
+            Base64.getEncoder()::encodeToString,
+        )
+    val webEidSigningCan = remember { nfcViewModel.webEidSigningCan(requestSigningCertificateBase64) }
+
     var canNumber by rememberSaveable(stateSaver = textFieldValueSaver) {
         val storedCan = sharedSettingsViewModel.dataStore.getCanNumber()
         val tempCan = sharedSettingsViewModel.dataStore.getTemporaryCanNumber()
 
         val initialCan =
             when {
+                webEidSigningCan.isNotEmpty() -> webEidSigningCan
                 identityAction == IdentityAction.CERTIFICATE && storedCan.isNotEmpty() -> storedCan
                 identityAction == IdentityAction.CERTIFICATE -> ""
                 identityAction == IdentityAction.SIGN && tempCan.isNotEmpty() -> tempCan
@@ -237,27 +251,16 @@ fun NFCView(
 
     val pinMinLength = codeType.minLength
 
-    val webEidAuth = webEidViewModel?.authRequest?.collectAsState()?.value
-    val originString = webEidAuth?.origin ?: ""
-    val challengeString = webEidAuth?.challenge ?: ""
-
-    val webEidCertificate = webEidViewModel?.certificateRequest?.collectAsState()?.value
-    val webEidSign = webEidViewModel?.signRequest?.collectAsState()?.value
-    val responseUriString = webEidSign?.responseUri ?: webEidCertificate?.responseUri ?: ""
-    val hashString = webEidSign?.hash ?: ""
-    val requestSigningCertificateBase64 =
-        webEidSign?.signingCertificate?.encoded?.let(
-            Base64.getEncoder()::encodeToString,
-        )
     val isAuthPin2UnchangedDialog =
         dialogError == R.string.sign_blocked_pin2_unchanged_message &&
             identityAction == IdentityAction.AUTH
 
-    var isCanNumberReadOnly by remember { mutableStateOf(isCanNumberReadOnly) }
+    var isCanNumberReadOnly by remember { mutableStateOf(webEidSigningCan.isNotEmpty()) }
 
     BackHandler {
         nfcViewModel.handleBackButton(activity)
         sharedSettingsViewModel.dataStore.clearTemporaryCanNumber()
+        sharedSettingsViewModel.dataStore.clearWebEidSigningCan()
         sharedSettingsViewModel.dataStore.setWebEidSessionActive(false)
         if (isSigning || isDecrypting || isAuthenticating) {
             onError()
@@ -376,6 +379,7 @@ fun NFCView(
                 signingCert?.let {
                     val encodedCert = Base64.getEncoder().encodeToString(it)
                     sharedSettingsViewModel.dataStore.setSigningCertificate(encodedCert)
+                    sharedSettingsViewModel.dataStore.setWebEidSigningCan(canNumber.text, encodedCert)
                 }
                 webEidViewModel?.handleWebEidAuthResult(authCert, signingCert, signature)
                 nfcViewModel.resetWebEidAuthResult()
@@ -388,6 +392,7 @@ fun NFCView(
         nfcViewModel.webEidCertificateResult.asFlow().collect { result ->
             result?.let { signCert ->
                 sharedSettingsViewModel.dataStore.setSigningCertificate(signCert)
+                sharedSettingsViewModel.dataStore.setWebEidSigningCan(canNumber.text, signCert)
                 val certBytes = Base64.getDecoder().decode(signCert)
                 webEidViewModel?.handleWebEidCertificateResult(certBytes)
                 nfcViewModel.resetWebEidCertificateResult()
@@ -468,6 +473,7 @@ fun NFCView(
             if (mismatch) {
                 isCanNumberReadOnly = false
                 canNumber = TextFieldValue("")
+                sharedSettingsViewModel.dataStore.clearWebEidSigningCan()
                 nfcViewModel.resetCertificateMismatch()
             }
         }
@@ -781,6 +787,10 @@ fun NFCView(
                                             canNumber.text == currentStoredCan
                                     saveFormParams()
                                     if (canSkipCertificateRead) {
+                                        sharedSettingsViewModel.dataStore.setWebEidSigningCan(
+                                            canNumber.text,
+                                            cachedCert,
+                                        )
                                         val certBytes = Base64.getDecoder().decode(cachedCert)
                                         webEidViewModel.handleWebEidCertificateResult(certBytes)
                                         onSuccess()
