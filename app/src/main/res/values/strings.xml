@@ -207,16 +207,20 @@
     <string name="crypto_password_requirement_number_tts">Contains at least one number (0 to 9)</string>
     <string name="crypto_password_requirement_uppercase">Contains at least one uppercase letter</string>
     <string name="crypto_password_requirement_lowercase">Contains at least one lowercase letter</string>
+    <string name="crypto_password_error_length">Password must be 20 to 64 characters long.</string>
+    <string name="crypto_password_error_number">Add at least one number.</string>
+    <string name="crypto_password_error_uppercase">Add at least one uppercase letter.</string>
+    <string name="crypto_password_error_lowercase">Add at least one lowercase letter.</string>
     <string name="crypto_password_repeat">Repeat password</string>
-    <string name="crypto_password_mismatch">Passwords do not match</string>
+    <string name="crypto_password_mismatch">Passwords do not match. Enter the same password in both fields.</string>
     <string name="crypto_recipients_search">Search recipients…</string>
     <string name="crypto_recipients_search_cancel">Cancel search recipients</string>
-    <string name="crypto_recipients_search_empty">No recipients found</string>
+    <string name="crypto_recipients_search_empty">No recipients found. Check the personal code, registry code or name and try again.</string>
     <string name="crypto_recipients_already_added">Recipients already exist in the container</string>
     <string name="crypto_recipients_recipient_add_success">Recipient added</string>
     <string name="crypto_encrypt_error">Container encryption was unsuccessful</string>
     <string name="crypto_decrypt_error">Container decryption was unsuccessful</string>
-    <string name="crypto_decrypt_wrong_password">Wrong password.</string>
+    <string name="crypto_decrypt_wrong_password">Wrong password. Check upper- and lowercase letters.</string>
     <string name="crypto_encrypt_data_files_empty_error">Cannot create an empty crypto container</string>
     <string name="crypto_encrypt_recipients_empty_error">Cannot create crypto container without recipients</string>
     <string name="crypto_recipients_error_exists">Recipient already exists in the container</string>
@@ -230,13 +234,13 @@
 
     <!-- Signature Add -->
     <string name="signature_update_title">Container signing</string>
-    <string name="signature_update_name_update_name">Container name</string>
+    <string name="container_name">Container name</string>
     <string name="signature_update_method_title">Choose a signing method</string>
     <string name="signature_update_method_save_button">Save selection</string>
 
     <string name="signature_update_signature_add_method_mobile_id">mobile-ID</string>
     <string name="signature_update_signature_add_method_smart_id">Smart-ID</string>
-    <string name="signature_update_signature_add_method_nfc">ID-card via NFC</string>
+    <string name="id_card_nfc_method">ID-card via NFC</string>
     <string name="signature_update_signature_add_method_nfc_accessibility">ID-card via N F C</string>
     <string name="signature_update_signature_add_success">Signature added</string>
     <string name="signature_update_signature_add">Add signature</string>
@@ -264,14 +268,14 @@
     <string name="signature_update_signature_role_and_address_title">Role and address</string>
     <string name="signature_update_signature_role_and_address_info_title">Enter your role and address info</string>
 
-    <string name="signature_update_remember_me">Remember me</string>
-    <string name="signature_update_remember_me_message">The selected method and data fields will be filled in for the next usage</string>
+    <string name="remember_me">Remember me</string>
+    <string name="remember_me_message">The selected method and data fields will be filled in for the next usage</string>
 
     <string name="signature_update_mobile_id_message">Enter your mobile number and personal code to sign with mobile-ID</string>
     <string name="signature_update_mobile_id_phone_no">Country code and phone number</string>
-    <string name="signature_update_mobile_id_personal_code">Personal code</string>
+    <string name="personal_code">Personal code</string>
     <string name="signature_update_mobile_id_info">Make sure the control code matches the one on phone screen and enter mobile-ID PIN2 code</string>
-    <string name="signature_update_mobile_id_display_message">Sign document</string>
+    <string name="signature_update_display_message">Sign document</string>
 
     <string name="signature_update_smart_id_message">Enter your personal code to sign with Smart-ID</string>
     <string name="signature_update_smart_id_select_device">Confirm device for signing in Smart-ID application.</string>
@@ -279,11 +283,11 @@
     <string name="choose_country_option">Choose country</string>
     <string name="signature_update_smart_id_country">Country</string>
     <string name="signature_update_smart_id_status_document_unusable">Your Smart-ID transaction has failed. Please check your Smart-ID application or contact Smart-ID customer support.</string>
-    <string name="signature_update_smart_id_status_wrong_vc">Error: an incorrect control code was chosen</string>
+    <string name="signature_update_smart_id_status_wrong_vc">Wrong control code. Try again and choose the code shown in RIA DigiDoc.</string>
     <string name="signature_update_smart_id_error_message_not_qualified">Your Smart-ID certificate level must be qualified to sign documents in RIA DigiDoc mobile application.</string>
     <string name="signature_update_smart_id_error_message_old_api">RIA DigiDoc mobile application needs an upgrade. Please install new version from the mobile app store. Additional info is available ID-helpline (+372) 666 8888.</string>
     <string name="signature_update_smart_id_error_message_under_maintenance">Smart-ID service has encountered technical errors. Please try again later.</string>
-    <string name="signature_update_smart_id_error_message_account_not_found_or_timeout">Your Smart-ID transaction has expired or user account not found</string>
+    <string name="signature_update_smart_id_error_message_account_not_found_or_timeout">Your Smart-ID transaction has expired or user account not found. Check the personal code and that your Smart-ID account is active, then try again.</string>
     <string name="signature_update_smart_id_error_message_session_not_found">Session not found</string>
     <string name="signature_update_smart_id_error_message_access_rights">Failed to sign container. Check your Smart-ID service access settings.</string>
     <string name="signature_update_smart_id_error_message_access_rights_url">https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/</string>
@@ -298,26 +302,25 @@
     <string name="id_card_identity_pin">Enter %1$s</string>
     <string name="id_card_progress_message_signing">Signing in progress. Please wait.</string>
     <string name="id_card_progress_message_decrypt">Decryption in progress. Please wait.</string>
-    <string name="id_card_sign_pin_wrong">Wrong %1$s</string>
-    <string name="id_card_sign_pin_invalid">Wrong %1$s. You have %2$d attempts left.</string>
-    <string name="id_card_sign_pin_invalid_final">Wrong %1$s. You have 1 attempt left until your %1$s is blocked.</string>
-    <string name="id_card_sign_pin_locked">%1$s blocked. Go to My eID to unblock it.</string>
+    <string name="id_card_pin_invalid">Wrong %1$s. You have %2$d attempts left.</string>
+    <string name="id_card_pin_invalid_final">Wrong %1$s. You have 1 attempt left until your %1$s is blocked.</string>
+    <string name="id_card_pin_locked">%1$s blocked. Go to My eID to unblock it.</string>
 
-    <string name="signature_update_mobile_id_invalid_country_code">Invalid country code.</string>
-    <string name="signature_update_mobile_id_invalid_phone_number">Phone number is not valid.</string>
-    <string name="signature_update_mobile_id_invalid_personal_code">Personal code is not valid.</string>
+    <string name="signature_update_mobile_id_invalid_country_code">Invalid country code. Use 372 (Estonia) or 370 (Lithuania).</string>
+    <string name="signature_update_mobile_id_invalid_phone_number">Phone number is too short. Enter the full number with the country code.</string>
+    <string name="invalid_personal_code">Personal code is not valid. Check all 11 digits.</string>
 
     <string name="signature_update_mobile_id_status_request_sent">Signing request sent</string>
-    <string name="signature_update_mobile_id_status_request_ok">Request accepted</string>
-    <string name="signature_update_mobile_id_status_no_country_code">Please include correct country code</string>
+    <string name="signature_update_status_request_ok">Request accepted</string>
+    <string name="signature_update_mobile_id_status_no_country_code">Enter the full phone number with the country code (372 or 370).</string>
     <string name="signature_update_mobile_id_status_expired_transaction">Your mobile-ID transaction has expired. Please try again</string>
-    <string name="signature_update_mobile_id_status_user_cancel">User denied or cancelled</string>
+    <string name="signature_update_status_user_cancel">User denied or cancelled</string>
     <string name="signature_update_mobile_id_status_signature">Got signature</string>
     <string name="signature_update_mobile_id_status_outstanding_transaction">Request pending</string>
     <string name="signature_update_mobile_id_status_mid_not_ready">Mobile-ID not ready, try again later</string>
-    <string name="signature_update_mobile_id_status_phone_absent">Phone is not in coverage area</string>
+    <string name="signature_update_mobile_id_status_phone_absent">Phone is not in coverage area. Move to a place with better coverage and try again.</string>
     <string name="signature_update_mobile_id_status_delivery_error">Request sending error</string>
-    <string name="signature_update_mobile_id_status_sim_error">SIM error</string>
+    <string name="signature_update_mobile_id_status_sim_error">SIM error. Contact your mobile network operator.</string>
     <string name="signature_update_mobile_id_status_not_valid">Signature is not valid</string>
     <string name="signature_update_mobile_id_status_revoked_certificate">Certificate revoked</string>
     <string name="signature_update_mobile_id_status_signature_hash_mismatch">Your mobile-ID transaction has failed. Please contact your mobile network operator</string>
@@ -328,10 +331,10 @@
     <string name="invalid_time_slot_url">https://www.id.ee/en/article/ria-digidoc-error-please-check-your-smart-device-time/</string>
     <string name="sign_blocked_pin2_unchanged_message">Signing with the ID-card isn\'t possible yet. PIN2 code must be changed in order to sign.</string>
     <string name="sign_blocked_pin2_unchanged_url">https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</string>
-    <string name="signature_update_signature_error_message_certificate_revoked">Certificate status revoked</string>
-    <string name="signature_update_signature_error_message_certificate_unknown">Certificate status unknown</string>
-    <string name="signature_update_signature_error_message_certificate_expired">Certificate has expired</string>
-    <string name="signature_update_signature_error_message_certificate_not_yet_valid">Certificate not yet valid</string>
+    <string name="certificate_revoked">Certificate status revoked</string>
+    <string name="certificate_unknown">Certificate status unknown</string>
+    <string name="certificate_expired">Certificate has expired</string>
+    <string name="certificate_not_yet_valid">Certificate not yet valid</string>
     <string name="id_card_conditional_speech">ID-card\'s</string>
     <string name="mobile_id_conditional_speech">Mobile-ID</string>
     <string name="smart_id_conditional_speech">Smart-ID</string>
@@ -355,7 +358,7 @@
     <string name="signature_update_mobile_id_error_certificate_validity_unknown">Unable to verify certificate validity</string>
     <string name="signature_update_mobile_id_error_session_locked">Mobile signing session is locked, try again later</string>
     <string name="signature_update_mobile_id_error_general_user">An error occurred with the signers mobile phone</string>
-    <string name="signature_update_mobile_id_error_not_mobile_id_user">User is not a mobile-ID client</string>
+    <string name="signature_update_mobile_id_error_not_mobile_id_user">User is not a mobile-ID client. Check the phone number and personal code.</string>
     <string name="signature_update_mobile_id_error_user_certificate_status_unknown">Your mobile signing certificate status is unknown</string>
     <string name="signature_update_mobile_id_error_user_certificate_suspended">Your mobile signing certificate is suspended</string>
     <string name="signature_update_mobile_id_error_message_exceeds_volume_limit">Too many datafiles in container</string>
@@ -363,23 +366,22 @@
     <string name="signature_update_mobile_id_error_simultaneous_requests_limit_exceeded">Simultaneous requests limit exceeded</string>
     <string name="signature_update_mobile_id_error_technical_error">Failed to send request. Mobile-ID service has encountered technical errors. Please try again later.</string>
 
-    <string name="nfc_sign_can_invalid_length">CAN-code must be %1$s digits long</string>
-    <string name="nfc_sign_can_location">The 6-digit number is located under the document photo</string>
-    <string name="id_card_sign_pin_invalid_length">%1$s code must be at least %2$s and a maximum of %3$s digits long</string>
+    <string name="nfc_can_invalid_length">CAN-code must be %1$s digits long</string>
+    <string name="nfc_can_location">The 6-digit number is located under the document photo</string>
+    <string name="id_card_pin_invalid_length">%1$s code must be at least %2$s and a maximum of %3$s digits long</string>
 
-    <string name="signature_update_nfc_message">Enter your ID-card access number (CAN) and PIN2 code to sign with ID-card</string>
-    <string name="signature_update_nfc_can">ID-card access number (CAN)</string>
-    <string name="signature_update_nfc_pin">%1$s code</string>
-    <string name="signature_update_nfc_adapter_missing">This device does not support contactless connection</string>
-    <string name="signature_update_nfc_turned_off">NFC is turned off</string>
-    <string name="signature_update_nfc_tag_lost">NFC connection lost</string>
-    <string name="signature_update_nfc_technical_error">Technical error</string>
-    <string name="signature_update_nfc_wrong_can">Wrong CAN number</string>
-    <string name="signature_update_nfc_card_not_supported">Card not supported</string>
-    <string name="signature_update_nfc_hold">Hold your phone near the ID-card</string>
-    <string name="signature_update_nfc_detected">Establishing connection with ID-card</string>
-    <string name="signature_update_nfc_wrong_can_message">NFC actions use the CAN number. NFC may lock up if CAN is entered incorrectly multiple times.</string>
-    <string name="signature_update_nfc_wrong_can_url">https://www.id.ee/en/article/digital-signing-in-ria-digidoc-mobile-application/</string>
+    <string name="nfc_can">ID-card access number (CAN)</string>
+    <string name="nfc_pin">%1$s code</string>
+    <string name="nfc_adapter_missing">This device does not support contactless connection</string>
+    <string name="nfc_turned_off">NFC is turned off</string>
+    <string name="nfc_tag_lost">NFC connection lost. Hold the ID-card against the back of the phone and keep it still until reading is complete.</string>
+    <string name="nfc_technical_error">Technical error</string>
+    <string name="nfc_wrong_can">Wrong CAN number. Check the 6 digits under the document photo.</string>
+    <string name="nfc_card_not_supported">Card not supported. Use an Estonian ID-card, residence permit card or digital ID.</string>
+    <string name="nfc_hold">Hold your phone near the ID-card</string>
+    <string name="nfc_detected">Establishing connection with ID-card</string>
+    <string name="nfc_wrong_can_message">NFC actions use the CAN number. NFC may lock up if CAN is entered incorrectly multiple times.</string>
+    <string name="nfc_wrong_can_url">https://www.id.ee/en/article/digital-signing-in-ria-digidoc-mobile-application/</string>
 
     <string name="sign_button">Sign</string>
     <string name="next_button">Next</string>
@@ -589,7 +591,7 @@
     <string name="main_settings_proxy_manual">Manual proxy configuration</string>
     <string name="main_settings_proxy_host">Host</string>
     <string name="main_settings_proxy_port">Port</string>
-    <string name="main_settings_proxy_port_error">Min 1, max 65535</string>
+    <string name="main_settings_proxy_port_error">Enter a port number from 1 to 65535.</string>
     <string name="main_settings_proxy_username">Username</string>
     <string name="main_settings_proxy_password">Password</string>
     <string name="main_settings_proxy_check_connection">Check connection</string>
@@ -707,11 +709,13 @@
     <string name="myeid_thales_puk_blocked">PUK has been blocked because PUK code has been entered incorrectly 3 times. You can not unblock the PUK code yourself.\n\nAs long as the PUK code is blocked, all eID options can be used, except transactions that need PUK code.\n\nA new document must be requested to receive the new PUK code.</string>
     <string name="myeid_thales_puk_blocked_url">https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</string>
     <string name="myeid_cert_expired">Certificate has &lt;c>expired&lt;/c>! %1$s cannot be used because the certificate has expired.</string>
-    <string name="myeid_pin_part_personal_code_error">New %1$s code can\'t be part of your personal code</string>
-    <string name="myeid_pin_part_dob_error">New %1$s code can\'t be your date of birth</string>
-    <string name="myeid_pin_too_easy_error">New %1$s code can\'t be so easy</string>
+    <string name="myeid_pin_part_personal_code_error">New %1$s code can\'t be part of your personal code. Choose digits that don\'t appear in this order in your personal code.</string>
+    <string name="myeid_pin_part_dob_error">New %1$s code can\'t be part of your date of birth, such as your birth year or birthday.</string>
+    <string name="myeid_pin_too_easy_error">New %1$s code is too easy to guess. Don\'t use the same digit or digits in a row, like 1111, 1234 or 4321.</string>
+    <string name="myeid_pin_too_short_error">%1$s code is too short.</string>
+    <string name="myeid_pin_too_long_error">%1$s code is too long.</string>
     <string name="myeid_new_and_current_pin_match_error">Old and new %1$s have to be different</string>
-    <string name="myeid_pin_repeat_error">New %1$s codes must match</string>
+    <string name="myeid_pin_repeat_error">New %1$s codes do not match. Re-enter the code from the previous step.</string>
 
     <!-- Voice Control -->
     <string name="signing_container_name_update_button_voice">Edit</string>
@@ -737,10 +741,10 @@
     <string name="web_eid_select_browser_message_auth">Select the browser where you started the authentication.</string>
     <string name="web_eid_select_browser_message_signing">Select the browser where you started signing.</string>
     <string name="web_eid_cancel">Cancel</string>
-    <string name="web_eid_invalid_request_error">Invalid Web eID request</string>
+    <string name="web_eid_invalid_request_error">Invalid Web eID request. Start the authentication or signing again on the website.</string>
     <string name="web_eid_request_error">Request error</string>
     <string name="web_eid_invalid_auth_request_error">Invalid authentication request</string>
-    <string name="signature_update_nfc_detection_timeout">Card not detected. Please start again.</string>
+    <string name="nfc_detection_timeout">Card not detected. Please start again.</string>
     <string name="web_eid_signing_card_mismatch">The selected ID card does not match the required person. Please use the correct ID card.</string>
     <string name="spoken_date_format">d MMMM yyyy</string>
 </resources>

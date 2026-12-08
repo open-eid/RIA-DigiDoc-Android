@@ -1001,8 +1001,8 @@ fun SigningNavigation(
                     ) {
                         EditValueDialog(
                             modifier = modifier,
-                            title = stringResource(id = R.string.signature_update_name_update_name),
-                            subtitle = stringResource(id = R.string.signature_update_name_update_name),
+                            title = stringResource(id = R.string.container_name),
+                            subtitle = stringResource(id = R.string.container_name),
                             editValue = containerName,
                             onEditValueChange = {
                                 containerName = it

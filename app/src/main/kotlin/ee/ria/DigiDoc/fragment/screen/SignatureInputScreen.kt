@@ -116,7 +116,7 @@ fun SignatureInputScreen(
 
     val chosenMethodNameText = stringResource(chosenMethodName)
     val signatureMethodText = stringResource(R.string.signature_method)
-    val rememberMeText = stringResource(R.string.signature_update_remember_me)
+    val rememberMeText = stringResource(R.string.remember_me)
     var nfcSupported by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -355,7 +355,7 @@ fun SignatureInputScreen(
 
                     if (rememberMe) {
                         Text(
-                            text = stringResource(R.string.signature_update_remember_me_message),
+                            text = stringResource(R.string.remember_me_message),
                         )
                     }
 

@@ -32,6 +32,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -73,6 +75,7 @@ import ee.ria.DigiDoc.ui.theme.Dimensions.MPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.SPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.XSPadding
 import ee.ria.DigiDoc.ui.theme.Dimensions.iconSizeM
+import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.formatNumbers
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.isTalkBackEnabled
 import ee.ria.DigiDoc.utils.accessibility.AccessibilityUtil.Companion.sendAccessibilityEvent
 import ee.ria.DigiDoc.utils.extensions.notAccessible
@@ -84,6 +87,7 @@ import ee.ria.DigiDoc.viewmodel.shared.SharedMyEidViewModel
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -133,7 +137,7 @@ fun MyEidPinScreen(
 
     val pinCodeLabel =
         stringResource(
-            id = R.string.signature_update_nfc_pin,
+            id = R.string.nfc_pin,
             currentPinCodeType.name,
         )
 
@@ -148,7 +152,7 @@ fun MyEidPinScreen(
 
     val pinLengthRequirementText =
         "${stringResource(
-            R.string.id_card_sign_pin_invalid_length,
+            R.string.id_card_pin_invalid_length,
             currentPinCodeType.name,
             sharedMyEidViewModel.getPinCodeMinimumLength(
                 currentPinCodeType,
@@ -177,9 +181,36 @@ fun MyEidPinScreen(
             newPinState.value,
             idCardData?.personalData?.personalCode().orEmpty(),
         )
+    var isCurrentPinDoneWithInvalidLength by rememberSaveable { mutableStateOf(false) }
+    val isCurrentPinError = isCurrentPinDoneWithInvalidLength && !isCurrentPinValid
+    val currentPinLengthErrorText =
+        stringResource(
+            if (currentPinState.value.size < currentPinCodeType.minLength) {
+                R.string.myeid_pin_too_short_error
+            } else {
+                R.string.myeid_pin_too_long_error
+            },
+            currentPinCodeType.name,
+        )
+    var isNewPinDoneWithInvalidLength by rememberSaveable { mutableStateOf(false) }
+    val isNewPinLengthValid = sharedMyEidViewModel.isPinCodeLengthValid(codeType, newPinState.value)
+    val isNewPinLengthError = isNewPinDoneWithInvalidLength && !isNewPinLengthValid
+    val newPinLengthErrorText =
+        stringResource(
+            if (newPinState.value.size < codeType.minLength) {
+                R.string.myeid_pin_too_short_error
+            } else {
+                R.string.myeid_pin_too_long_error
+            },
+            codeType.name,
+        )
+    val isNewPinError = isNewPinLengthError || (isNewPinLengthValid && !isNewPinValid)
     val isNewRepeatedPinValid =
         sharedMyEidViewModel.isPinCodeLengthValid(codeType, newPinRepeatedState.value) &&
             sharedMyEidViewModel.pinCodesMatch(newPinState.value, newPinRepeatedState.value)
+    val isNewRepeatedPinMismatch =
+        newPinRepeatedState.value.size >= newPinState.value.size &&
+            !sharedMyEidViewModel.pinCodesMatch(newPinState.value, newPinRepeatedState.value)
 
     val pinChangedSuccess =
         stringResource(
@@ -236,10 +267,24 @@ fun MyEidPinScreen(
     }
 
     fun resetToBeginning() {
+        isCurrentPinDoneWithInvalidLength = false
+        isNewPinDoneWithInvalidLength = false
         resetPins()
         showNewPinField.value = false
         showNewRepeatPinField.value = false
         showCurrentPinField.value = true
+    }
+
+    LaunchedEffect(Unit) {
+        snapshotFlow { currentPinState.value }
+            .drop(1)
+            .collect { isCurrentPinDoneWithInvalidLength = false }
+    }
+
+    LaunchedEffect(Unit) {
+        snapshotFlow { newPinState.value }
+            .drop(1)
+            .collect { isNewPinDoneWithInvalidLength = false }
     }
 
     LaunchedEffect(Unit, showCurrentPinField) {
@@ -253,7 +298,7 @@ fun MyEidPinScreen(
         if (isTalkBackEnabled(context) && pinErrorText.value.isNotEmpty()) {
             sendAccessibilityEvent(
                 context,
-                pinErrorText.value.lowercase(),
+                formatNumbers(pinErrorText.value),
             )
         }
     }
@@ -317,10 +362,8 @@ fun MyEidPinScreen(
             }
         }
 
-        if (showNewRepeatPinField.value) {
-            if (!sharedMyEidViewModel.pinCodesMatch(newPinState.value, newPinRepeatedState.value)) {
-                pinErrorText.value = context.getString(R.string.myeid_pin_repeat_error, codeType.name)
-            }
+        if (showNewRepeatPinField.value && isNewRepeatedPinMismatch) {
+            pinErrorText.value = context.getString(R.string.myeid_pin_repeat_error, codeType.name)
         }
     }
 
@@ -441,15 +484,15 @@ fun MyEidPinScreen(
                                 } else {
                                     when (exc) {
                                         is CardConnectionLostException ->
-                                            showMessage(context, R.string.signature_update_nfc_tag_lost)
+                                            showMessage(context, R.string.nfc_tag_lost)
                                         is ApduResponseException ->
-                                            showMessage(context, R.string.signature_update_nfc_technical_error)
+                                            showMessage(context, R.string.nfc_technical_error)
                                         is PaceTunnelException ->
-                                            showMessage(context, R.string.signature_update_nfc_wrong_can)
+                                            showMessage(context, R.string.nfc_wrong_can)
                                         is NotSupportedException ->
-                                            showMessage(context, R.string.signature_update_nfc_card_not_supported)
+                                            showMessage(context, R.string.nfc_card_not_supported)
                                         else ->
-                                            showMessage(context, R.string.signature_update_nfc_technical_error)
+                                            showMessage(context, R.string.nfc_technical_error)
                                     }
                                     showNFCScreen.value = false
                                 }
@@ -475,15 +518,15 @@ fun MyEidPinScreen(
                                 } else {
                                     when (exc) {
                                         is CardConnectionLostException ->
-                                            showMessage(context, R.string.signature_update_nfc_tag_lost)
+                                            showMessage(context, R.string.nfc_tag_lost)
                                         is ApduResponseException ->
-                                            showMessage(context, R.string.signature_update_nfc_technical_error)
+                                            showMessage(context, R.string.nfc_technical_error)
                                         is PaceTunnelException ->
-                                            showMessage(context, R.string.signature_update_nfc_wrong_can)
+                                            showMessage(context, R.string.nfc_wrong_can)
                                         is NotSupportedException ->
-                                            showMessage(context, R.string.signature_update_nfc_card_not_supported)
+                                            showMessage(context, R.string.nfc_card_not_supported)
                                         else ->
-                                            showMessage(context, R.string.signature_update_nfc_technical_error)
+                                            showMessage(context, R.string.nfc_technical_error)
                                     }
                                     showNFCScreen.value = false
                                 }
@@ -629,16 +672,25 @@ fun MyEidPinScreen(
                                 label = pinCodeLabel,
                                 focusRequester = currentPinFocusRequester,
                                 pinCodeTextEdited = null,
-                                isError = !isCurrentPinValid,
+                                isError = isCurrentPinError,
+                                errorText = if (isCurrentPinError) currentPinLengthErrorText else "",
                                 keyboardImeAction = ImeAction.Next,
                                 removeIconTestTag = "myEidCurrentPinRemoveButton",
                                 showIconTestTag = "myEidCurrentPinShowButton",
                                 onDone = {
                                     if (isCurrentPinValid) {
+                                        isCurrentPinDoneWithInvalidLength = false
                                         showCurrentPinField.value = false
                                         showNewRepeatPinField.value = false
                                         showNewPinField.value = true
                                     } else {
+                                        isCurrentPinDoneWithInvalidLength = true
+                                        if (isTalkBackEnabled(context)) {
+                                            sendAccessibilityEvent(
+                                                context,
+                                                formatNumbers("$currentPinLengthErrorText $pinLengthRequirementText"),
+                                            )
+                                        }
                                         focusManager.clearFocus()
                                     }
                                 },
@@ -656,7 +708,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidCurrentPinDescriptionText"),
                                 text = pinLengthRequirementText,
                                 color =
-                                    if (!isCurrentPinValid) {
+                                    if (isCurrentPinError) {
                                         MaterialTheme.colorScheme.error
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -692,16 +744,27 @@ fun MyEidPinScreen(
                                 label = pinCodeLabel,
                                 focusRequester = newPinFocusRequester,
                                 pinCodeTextEdited = null,
-                                isError = !isNewPinValid,
+                                isError = isNewPinError,
+                                errorText = if (isNewPinLengthError) newPinLengthErrorText else "",
                                 keyboardImeAction = ImeAction.Next,
                                 removeIconTestTag = "myEidNewPinRemoveButton",
                                 showIconTestTag = "myEidNewPinShowButton",
                                 onDone = {
                                     if (isNewPinValid) {
+                                        isNewPinDoneWithInvalidLength = false
                                         showCurrentPinField.value = false
                                         showNewPinField.value = false
                                         showNewRepeatPinField.value = true
                                     } else {
+                                        if (!isNewPinLengthValid) {
+                                            isNewPinDoneWithInvalidLength = true
+                                            if (isTalkBackEnabled(context)) {
+                                                sendAccessibilityEvent(
+                                                    context,
+                                                    formatNumbers("$newPinLengthErrorText $pinLengthRequirementText"),
+                                                )
+                                            }
+                                        }
                                         focusManager.clearFocus()
                                     }
                                 },
@@ -723,7 +786,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidNewPinDescriptionText"),
                                 text = "$pinDifferentRequirementText $pinLengthRequirementText",
                                 color =
-                                    if (!isNewPinValid) {
+                                    if (isNewPinError) {
                                         MaterialTheme.colorScheme.error
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -740,6 +803,7 @@ fun MyEidPinScreen(
                                             .fillMaxWidth()
                                             .focusable(true)
                                             .semantics {
+                                                contentDescription = formatNumbers(pinErrorText.value)
                                                 traversalIndex = 6f
                                                 testTagsAsResourceId = true
                                             }.testTag("myEidNewPinErrorText"),
@@ -784,7 +848,7 @@ fun MyEidPinScreen(
                                 label = pinCodeLabel,
                                 focusRequester = newPinRepeatedFocusRequester,
                                 pinCodeTextEdited = null,
-                                isError = !isNewRepeatedPinValid,
+                                isError = isNewRepeatedPinMismatch,
                                 removeIconTestTag = "myEidNewPinRepeatedRemoveButton",
                                 showIconTestTag = "myEidNewPinRepeatedShowButton",
                             )
@@ -805,7 +869,7 @@ fun MyEidPinScreen(
                                         }.testTag("myEidNewPinRepeatDescriptionText"),
                                 text = "$pinDifferentRequirementText $pinLengthRequirementText",
                                 color =
-                                    if (!isNewRepeatedPinValid) {
+                                    if (isNewRepeatedPinMismatch) {
                                         MaterialTheme.colorScheme.error
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -822,6 +886,7 @@ fun MyEidPinScreen(
                                             .fillMaxWidth()
                                             .focusable(true)
                                             .semantics {
+                                                contentDescription = formatNumbers(pinErrorText.value)
                                                 traversalIndex = 10f
                                                 testTagsAsResourceId = true
                                             }.testTag("myEidNewPinErrorText"),

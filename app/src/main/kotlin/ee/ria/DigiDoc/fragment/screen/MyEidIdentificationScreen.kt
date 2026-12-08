@@ -82,8 +82,8 @@ fun MyEidIdentificationScreen(
     var nfcSupported by remember { mutableStateOf(false) }
 
     val identificationMethodText = stringResource(R.string.myeid_identification_method)
-    val chosenMethodNameText = stringResource(R.string.signature_update_signature_add_method_nfc)
-    val rememberMeText = stringResource(R.string.signature_update_remember_me)
+    val chosenMethodNameText = stringResource(R.string.id_card_nfc_method)
+    val rememberMeText = stringResource(R.string.remember_me)
 
     Scaffold(
         snackbarHost = { StatusSnackbarHost() },
@@ -223,7 +223,7 @@ fun MyEidIdentificationScreen(
 
                 if (rememberMe) {
                     Text(
-                        text = stringResource(R.string.signature_update_remember_me_message),
+                        text = stringResource(R.string.remember_me_message),
                     )
                 }
 

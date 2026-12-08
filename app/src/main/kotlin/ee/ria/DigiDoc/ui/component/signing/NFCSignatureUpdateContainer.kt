@@ -63,7 +63,7 @@ fun NFCSignatureUpdateContainer(
 ) {
     val context = LocalContext.current
 
-    val defaultMessage = stringResource(id = R.string.signature_update_nfc_hold)
+    val defaultMessage = stringResource(id = R.string.nfc_hold)
     var message by remember { mutableStateOf(defaultMessage) }
 
     val errorState by nfcViewModel.errorState.collectAsStateWithLifecycle()

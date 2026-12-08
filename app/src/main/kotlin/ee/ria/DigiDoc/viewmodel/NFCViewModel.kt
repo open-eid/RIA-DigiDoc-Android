@@ -243,9 +243,9 @@ class NFCViewModel
             withContext(Main) {
                 _nfcStatus.postValue(nfcStatus)
                 when (nfcStatus) {
-                    NfcStatus.NFC_NOT_SUPPORTED -> _message.postValue(R.string.signature_update_nfc_adapter_missing)
-                    NfcStatus.NFC_NOT_ACTIVE -> _message.postValue(R.string.signature_update_nfc_turned_off)
-                    NfcStatus.NFC_ACTIVE -> _message.postValue(R.string.signature_update_nfc_hold)
+                    NfcStatus.NFC_NOT_SUPPORTED -> _message.postValue(R.string.nfc_adapter_missing)
+                    NfcStatus.NFC_NOT_ACTIVE -> _message.postValue(R.string.nfc_turned_off)
+                    NfcStatus.NFC_ACTIVE -> _message.postValue(R.string.nfc_hold)
                 }
             }
         }
@@ -258,20 +258,20 @@ class NFCViewModel
             canNumber: String,
             roleData: RoleData?,
         ) {
-            val pinType = context.getString(R.string.signature_id_card_pin2)
+            val pinType = context.getString(R.string.id_card_pin2)
             activity.requestedOrientation = activity.resources.configuration.orientation
             resetValues()
 
             if (container != null) {
                 withContext(Main) {
-                    _message.postValue(R.string.signature_update_nfc_hold)
+                    _message.postValue(R.string.nfc_hold)
                 }
 
                 checkNFCStatus(
                     nfcSmartCardReaderManager.startDiscovery(activity) { nfcReader, exc ->
                         if ((nfcReader != null) && (exc == null)) {
                             try {
-                                _message.postValue(R.string.signature_update_nfc_detected)
+                                _message.postValue(R.string.nfc_detected)
 
                                 val card = TokenWithPace.create(nfcReader)
                                 card.tunnel(canNumber)
@@ -364,20 +364,20 @@ class NFCViewModel
             pin1Code: ByteArray,
             canNumber: String,
         ) {
-            val pinType = context.getString(R.string.signature_id_card_pin1)
+            val pinType = context.getString(R.string.id_card_pin1)
             activity.requestedOrientation = activity.resources.configuration.orientation
             resetValues()
 
             if (container != null) {
                 withContext(Main) {
-                    _message.postValue(R.string.signature_update_nfc_hold)
+                    _message.postValue(R.string.nfc_hold)
                 }
 
                 checkNFCStatus(
                     nfcSmartCardReaderManager.startDiscovery(activity) { nfcReader, exc ->
                         if ((nfcReader != null) && (exc == null)) {
                             try {
-                                _message.postValue(R.string.signature_update_nfc_detected)
+                                _message.postValue(R.string.nfc_detected)
 
                                 val card = TokenWithPace.create(nfcReader)
                                 card.tunnel(canNumber)
@@ -465,7 +465,7 @@ class NFCViewModel
             checkNFCStatus(
                 nfcSmartCardReaderManager.startDiscovery(activity) { nfcReader, exc ->
                     if ((nfcReader != null) && (exc == null)) {
-                        _message.postValue(R.string.signature_update_nfc_detected)
+                        _message.postValue(R.string.nfc_detected)
                         try {
                             val card = TokenWithPace.create(nfcReader)
                             card.tunnel(canNumber)
@@ -483,20 +483,20 @@ class NFCViewModel
 
                             when (e) {
                                 is CardConnectionLostException ->
-                                    _errorState.update { NFCError.TagLost(R.string.signature_update_nfc_tag_lost) }
+                                    _errorState.update { NFCError.TagLost(R.string.nfc_tag_lost) }
                                 is ApduResponseException ->
                                     _errorState.update {
-                                        NFCError.ApduResponse(R.string.signature_update_nfc_technical_error)
+                                        NFCError.ApduResponse(R.string.nfc_technical_error)
                                     }
                                 is PaceTunnelException ->
-                                    _errorState.update { NFCError.WrongCan(R.string.signature_update_nfc_wrong_can) }
+                                    _errorState.update { NFCError.WrongCan(R.string.nfc_wrong_can) }
                                 is NotSupportedException ->
                                     _errorState.update {
-                                        NFCError.CardNotSupported(R.string.signature_update_nfc_card_not_supported)
+                                        NFCError.CardNotSupported(R.string.nfc_card_not_supported)
                                     }
                                 else ->
                                     _errorState.update {
-                                        NFCError.TechnicalError(R.string.signature_update_nfc_technical_error)
+                                        NFCError.TechnicalError(R.string.nfc_technical_error)
                                     }
                             }
 
@@ -525,13 +525,13 @@ class NFCViewModel
             origin: String,
             challenge: String,
         ) {
-            val pinType = context.getString(R.string.signature_id_card_pin1)
+            val pinType = context.getString(R.string.id_card_pin1)
             activity.requestedOrientation = activity.resources.configuration.orientation
             resetValues()
             startNFCDetectionTimeout(activity, pin1Code)
 
             withContext(Main) {
-                _message.postValue(R.string.signature_update_nfc_hold)
+                _message.postValue(R.string.nfc_hold)
             }
 
             checkNFCStatus(
@@ -539,7 +539,7 @@ class NFCViewModel
                     if ((nfcReader != null) && (exc == null)) {
                         stopNFCDetectionTimeout()
                         try {
-                            _message.postValue(R.string.signature_update_nfc_detected)
+                            _message.postValue(R.string.nfc_detected)
 
                             val card = TokenWithPace.create(nfcReader)
                             card.tunnel(canNumber)
@@ -601,7 +601,7 @@ class NFCViewModel
             startNFCDetectionTimeout(activity)
 
             withContext(Main) {
-                _message.postValue(R.string.signature_update_nfc_hold)
+                _message.postValue(R.string.nfc_hold)
             }
 
             checkNFCStatus(
@@ -609,7 +609,7 @@ class NFCViewModel
                     if ((nfcReader != null) && (exc == null)) {
                         stopNFCDetectionTimeout()
                         try {
-                            _message.postValue(R.string.signature_update_nfc_detected)
+                            _message.postValue(R.string.nfc_detected)
 
                             val card = TokenWithPace.create(nfcReader)
                             card.tunnel(canNumber)
@@ -621,16 +621,16 @@ class NFCViewModel
                         } catch (ex: SmartCardReaderException) {
                             when (ex) {
                                 is CardConnectionLostException ->
-                                    _errorState.update { NFCError.TagLost(R.string.signature_update_nfc_tag_lost) }
+                                    _errorState.update { NFCError.TagLost(R.string.nfc_tag_lost) }
                                 is ApduResponseException ->
                                     _errorState.update {
-                                        NFCError.ApduResponse(R.string.signature_update_nfc_technical_error)
+                                        NFCError.ApduResponse(R.string.nfc_technical_error)
                                     }
                                 is PaceTunnelException ->
-                                    _errorState.update { NFCError.WrongCan(R.string.signature_update_nfc_wrong_can) }
+                                    _errorState.update { NFCError.WrongCan(R.string.nfc_wrong_can) }
                                 is NotSupportedException ->
                                     _errorState.update {
-                                        NFCError.CardNotSupported(R.string.signature_update_nfc_card_not_supported)
+                                        NFCError.CardNotSupported(R.string.nfc_card_not_supported)
                                     }
                                 else -> showTechnicalError(ex)
                             }
@@ -669,13 +669,13 @@ class NFCViewModel
             hash: String,
             requestSigningCert: String?,
         ) {
-            val pinType = context.getString(R.string.signature_id_card_pin2)
+            val pinType = context.getString(R.string.id_card_pin2)
             activity.requestedOrientation = activity.resources.configuration.orientation
             resetValues()
             startNFCDetectionTimeout(activity, pin2Code)
 
             withContext(Main) {
-                _message.postValue(R.string.signature_update_nfc_hold)
+                _message.postValue(R.string.nfc_hold)
             }
 
             checkNFCStatus(
@@ -683,7 +683,7 @@ class NFCViewModel
                     if ((nfcReader != null) && (exc == null)) {
                         stopNFCDetectionTimeout()
                         try {
-                            _message.postValue(R.string.signature_update_nfc_detected)
+                            _message.postValue(R.string.nfc_detected)
 
                             val card = TokenWithPace.create(nfcReader)
                             card.tunnel(canNumber)
@@ -805,14 +805,14 @@ class NFCViewModel
 
         private fun showRevokedCertificateError(e: Exception) {
             _errorState.update {
-                NFCError.CertificateRevoked(R.string.signature_update_signature_error_message_certificate_revoked)
+                NFCError.CertificateRevoked(R.string.certificate_revoked)
             }
             errorLog(logTag, "Unable to sign with NFC - Certificate status: revoked", e)
         }
 
         private fun showExpiredCertificateError(e: Exception) {
             _errorState.update {
-                NFCError.CertificateExpired(R.string.signature_update_signature_error_message_certificate_expired)
+                NFCError.CertificateExpired(R.string.certificate_expired)
             }
             errorLog(logTag, "Unable to sign with NFC - Signing certificate has expired", e)
         }
@@ -820,7 +820,7 @@ class NFCViewModel
         private fun showNotYetValidCertificateError(e: Exception) {
             _errorState.update {
                 NFCError.CertificateNotYetValid(
-                    R.string.signature_update_signature_error_message_certificate_not_yet_valid,
+                    R.string.certificate_not_yet_valid,
                 )
             }
             errorLog(logTag, "Unable to sign with NFC - Signing certificate is not yet valid", e)
@@ -828,7 +828,7 @@ class NFCViewModel
 
         private fun showUnknownCertificateError(e: Exception) {
             _errorState.update {
-                NFCError.CertificateUnknown(R.string.signature_update_signature_error_message_certificate_unknown)
+                NFCError.CertificateUnknown(R.string.certificate_unknown)
             }
             errorLog(logTag, "Unable to sign with NFC - Certificate status: unknown", e)
         }
@@ -843,7 +843,7 @@ class NFCViewModel
         }
 
         private fun showTechnicalError(e: Exception) {
-            _errorState.update { NFCError.TechnicalError(R.string.signature_update_nfc_technical_error) }
+            _errorState.update { NFCError.TechnicalError(R.string.nfc_technical_error) }
             errorLog(logTag, "Unable to perform with NFC: ${e.message}", e)
         }
 
@@ -860,7 +860,7 @@ class NFCViewModel
 
             when {
                 ex is CardConnectionLostException -> {
-                    _errorState.update { NFCError.TagLost(R.string.signature_update_nfc_tag_lost) }
+                    _errorState.update { NFCError.TagLost(R.string.nfc_tag_lost) }
                 }
 
                 isSigning && ex is CodeNotActivatedException -> {
@@ -871,24 +871,24 @@ class NFCViewModel
                     _shouldResetPIN.postValue(true)
                     _errorState.update {
                         when (ex.retries) {
-                            2 -> NFCError.WrongPin(pinType, 2, R.string.id_card_sign_pin_invalid)
-                            1 -> NFCError.WrongPin(pinType, 1, R.string.id_card_sign_pin_invalid_final)
-                            else -> NFCError.PinBlocked(pinType, R.string.id_card_sign_pin_locked)
+                            2 -> NFCError.WrongPin(pinType, 2, R.string.id_card_pin_invalid)
+                            1 -> NFCError.WrongPin(pinType, 1, R.string.id_card_pin_invalid_final)
+                            else -> NFCError.PinBlocked(pinType, R.string.id_card_pin_locked)
                         }
                     }
                 }
 
                 ex is ApduResponseException -> {
-                    _errorState.update { NFCError.ApduResponse(R.string.signature_update_nfc_technical_error) }
+                    _errorState.update { NFCError.ApduResponse(R.string.nfc_technical_error) }
                 }
 
                 ex is PaceTunnelException -> {
-                    _errorState.update { NFCError.WrongCan(R.string.signature_update_nfc_wrong_can) }
+                    _errorState.update { NFCError.WrongCan(R.string.nfc_wrong_can) }
                 }
 
                 ex is NotSupportedException -> {
                     _errorState.update {
-                        NFCError.CardNotSupported(R.string.signature_update_nfc_card_not_supported)
+                        NFCError.CardNotSupported(R.string.nfc_card_not_supported)
                     }
                 }
 
@@ -954,7 +954,7 @@ class NFCViewModel
             timeoutRunnable =
                 Runnable {
                     pinToClear?.clearSensitive()
-                    _errorState.update { NFCError.GeneralError(R.string.signature_update_nfc_detection_timeout) }
+                    _errorState.update { NFCError.GeneralError(R.string.nfc_detection_timeout) }
 
                     nfcSmartCardReaderManager.disableNfcReaderMode()
                     activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
