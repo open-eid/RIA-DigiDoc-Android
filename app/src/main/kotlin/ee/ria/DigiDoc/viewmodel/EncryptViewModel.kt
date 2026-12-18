@@ -25,6 +25,7 @@ import ee.ria.DigiDoc.domain.repository.siva.SivaRepository
 import ee.ria.DigiDoc.libdigidoclib.SignedContainer
 import ee.ria.DigiDoc.utilsLib.container.ContainerUtil
 import ee.ria.DigiDoc.utilsLib.container.ContainerUtil.createContainerAction
+import ee.ria.DigiDoc.utilsLib.extensions.mimeTypeFromExtension
 import ee.ria.DigiDoc.utilsLib.logging.LoggingUtil.Companion.errorLog
 import ee.ria.DigiDoc.utilsLib.mimetype.MimeTypeResolver
 import ee.ria.DigiDoc.viewmodel.shared.SharedContainerViewModel
@@ -134,7 +135,7 @@ class EncryptViewModel
                 context = context,
                 fileProviderAuthority = context.getString(R.string.file_provider_authority),
                 file = file,
-                mimeType = getMimetype(file) ?: "",
+                mimeType = file.mimeTypeFromExtension(),
                 action = Intent.ACTION_VIEW,
             )
 

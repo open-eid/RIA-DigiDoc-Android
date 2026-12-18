@@ -32,4 +32,36 @@ class ConfigurationProviderTest {
 
         assertNull(configuration.riaddUnsupported)
     }
+
+    @Test
+    fun configurationProvider_deserialize_readsAllowedExtensions() {
+        val configuration =
+            Gson().fromJson(
+                """{"ALLOWED-EXTENSIONS":["pdf","txt"]}""",
+                ConfigurationProvider::class.java,
+            )
+
+        assertEquals(listOf("pdf", "txt"), configuration.allowedExtensions)
+    }
+
+    @Test
+    fun configurationProvider_deserialize_allowedExtensionsIsNullWhenMissing() {
+        val configuration = Gson().fromJson("{}", ConfigurationProvider::class.java)
+
+        assertNull(configuration.allowedExtensions)
+    }
+
+    @Test
+    fun configurationProvider_deserialize_ignoresMalformedAllowedExtensions() {
+        listOf("\"pdf\"", "{}", "1", "[\"pdf\",1]", "[null]", "null").forEach {
+            val configuration =
+                Gson().fromJson(
+                    """{"ALLOWED-EXTENSIONS":$it,"SIVA-URL":"https://siva.example.com"}""",
+                    ConfigurationProvider::class.java,
+                )
+
+            assertNull(it, configuration.allowedExtensions)
+            assertEquals("https://siva.example.com", configuration.sivaUrl)
+        }
+    }
 }

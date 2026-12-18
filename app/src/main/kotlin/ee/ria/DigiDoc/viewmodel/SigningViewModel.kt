@@ -31,6 +31,7 @@ import ee.ria.DigiDoc.utilsLib.container.ContainerUtil.createContainerAction
 import ee.ria.DigiDoc.utilsLib.extensions.containsDdoc
 import ee.ria.DigiDoc.utilsLib.extensions.isCades
 import ee.ria.DigiDoc.utilsLib.extensions.mimeType
+import ee.ria.DigiDoc.utilsLib.extensions.mimeTypeFromExtension
 import ee.ria.DigiDoc.utilsLib.logging.LoggingUtil.Companion.debugLog
 import ee.ria.DigiDoc.utilsLib.logging.LoggingUtil.Companion.errorLog
 import ee.ria.DigiDoc.utilsLib.mimetype.MimeTypeResolver
@@ -245,7 +246,7 @@ class SigningViewModel
                 context = context,
                 fileProviderAuthority = context.getString(R.string.file_provider_authority),
                 file = file,
-                mimeType = getMimetype(file) ?: "",
+                mimeType = file.mimeTypeFromExtension(),
                 action = Intent.ACTION_VIEW,
             )
 

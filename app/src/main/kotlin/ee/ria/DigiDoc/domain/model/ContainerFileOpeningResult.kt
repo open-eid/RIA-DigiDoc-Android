@@ -17,6 +17,8 @@ sealed class ContainerFileOpeningResult {
         val file: File,
     ) : ContainerFileOpeningResult()
 
+    data object ExtensionNotAllowed : ContainerFileOpeningResult()
+
     data class Error(
         val throwable: Throwable,
     ) : ContainerFileOpeningResult()

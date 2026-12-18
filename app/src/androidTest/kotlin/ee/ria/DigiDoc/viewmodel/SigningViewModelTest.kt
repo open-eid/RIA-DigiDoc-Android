@@ -7,6 +7,7 @@ package ee.ria.DigiDoc.viewmodel
 
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.Observer
 import androidx.test.platform.app.InstrumentationRegistry
@@ -63,6 +64,8 @@ import org.mockito.kotlin.mock
 import java.io.File
 import java.nio.charset.Charset
 import java.nio.file.Files
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 @RunWith(MockitoJUnitRunner::class)
 class SigningViewModelTest {
@@ -131,7 +134,7 @@ class SigningViewModelTest {
             )
         viewModel.shouldResetSignedContainer.observeForever(shouldResetSignedContainerObserver)
         sharedContainerViewModel =
-            SharedContainerViewModel(mock(Context::class.java))
+            SharedContainerViewModel(mock(Context::class.java), configurationRepository)
     }
 
     @Test
@@ -562,8 +565,6 @@ class SigningViewModelTest {
     @Test
     fun signingViewModel_getViewIntent_success() =
         runTest {
-            `when`(mimeTypeCache.getMimeType(anyOrNull())).thenReturn(ASICE_MIMETYPE)
-
             val file =
                 getResourceFileAsFile(
                     context,
@@ -575,6 +576,20 @@ class SigningViewModelTest {
 
             assertNotNull(viewIntent)
         }
+
+    @Test
+    fun signingViewModel_getViewIntent_usesTypeOfExtensionInsteadOfZipContent() {
+        val file = File.createTempFile("invoice", ".pdf", context.cacheDir)
+        ZipOutputStream(file.outputStream()).use {
+            it.putNextEntry(ZipEntry("mimetype"))
+            it.write("text/html".toByteArray())
+        }
+
+        val chooser = viewModel.getViewIntent(context, file)
+        val viewIntent = chooser.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+
+        assertEquals("application/pdf", viewIntent?.type)
+    }
 
     @Test
     fun signingViewModel_isContainerWithTimestamps_returnFalse() =

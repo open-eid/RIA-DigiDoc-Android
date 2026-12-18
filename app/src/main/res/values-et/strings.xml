@@ -66,6 +66,7 @@
     <string name="signature_remove_button">Eemalda allkiri</string>
     <string name="recipient_remove_button">Eemalda adressaat</string>
     <string name="container_open_file_error">Failide laadimine ebaõnnestus</string>
+    <string name="container_open_file_extension_not_allowed">Sellise laiendiga faili ei ole võimalik avada RIA DigiDocis. Faili vaatamiseks laadi see alla.</string>
     <string name="container_load_error">Ümbriku laadimine ebaõnnestus</string>
     <string name="empty_file_message">Ümbrikule on lisatud tühi fail. Allkirjastamiseks eemalda ümbrikust tühi fail.</string>
     <string name="xades_file_message">Tegemist on XADES allkirja sisaldava ASICS ümbrikuga. Sellele ümbrikule ei saa allkirja lisada ega eemaldada.</string>

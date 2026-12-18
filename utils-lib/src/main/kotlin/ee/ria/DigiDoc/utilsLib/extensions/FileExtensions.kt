@@ -93,10 +93,7 @@ fun File.mimeType(context: Context): String {
     val extension = extension.lowercase()
 
     if (!exists()) {
-        return MimeTypeMap
-            .getSingleton()
-            .getMimeTypeFromExtension(extension)
-            ?.takeIf { it.isNotEmpty() } ?: DEFAULT_MIME_TYPE
+        return mimeTypeFromExtension()
     }
 
     val tempContainerFiles = File(context.filesDir, "tempContainerFiles")
@@ -113,11 +110,14 @@ fun File.mimeType(context: Context): String {
         }
     }
 
-    return MimeTypeMap
-        .getSingleton()
-        .getMimeTypeFromExtension(extension)
-        ?.takeIf { it.isNotEmpty() } ?: DEFAULT_MIME_TYPE
+    return mimeTypeFromExtension()
 }
+
+fun File.mimeTypeFromExtension(): String =
+    MimeTypeMap
+        .getSingleton()
+        .getMimeTypeFromExtension(extension.lowercase())
+        ?.takeIf { it.isNotEmpty() } ?: DEFAULT_MIME_TYPE
 
 fun File.isCryptoContainer(): Boolean {
     val extension: String = this.extension.lowercase(Locale.getDefault())

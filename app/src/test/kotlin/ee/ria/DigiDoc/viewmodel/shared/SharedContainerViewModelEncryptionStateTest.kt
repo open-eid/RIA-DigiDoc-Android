@@ -7,6 +7,7 @@ package ee.ria.DigiDoc.viewmodel.shared
 
 import android.content.Context
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import ee.ria.DigiDoc.configuration.repository.ConfigurationRepository
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -25,12 +26,15 @@ class SharedContainerViewModelEncryptionStateTest {
     @Mock
     private lateinit var context: Context
 
+    @Mock
+    private lateinit var configurationRepository: ConfigurationRepository
+
     private lateinit var viewModel: SharedContainerViewModel
 
     @Before
     fun setUp() {
         MockitoAnnotations.openMocks(this)
-        viewModel = SharedContainerViewModel(context)
+        viewModel = SharedContainerViewModel(context, configurationRepository)
     }
 
     @Test

@@ -5,11 +5,16 @@
 
 package ee.ria.DigiDoc.utilsLib.extensions
 
+import android.webkit.MimeTypeMap
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.mockStatic
+import org.mockito.Mockito.`when`
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -78,5 +83,23 @@ class FileExtensionsTest {
         val container = zipContaining()
 
         assertFalse(container.containsDdoc())
+    }
+
+    @Test
+    fun fileExtensions_mimeTypeFromExtension_ignoresMimetypeEntryOfZipFile() {
+        val file = temporaryFolder.newFile("invoice.PDF")
+        ZipOutputStream(file.outputStream()).use { zip ->
+            zip.putNextEntry(ZipEntry("mimetype"))
+            zip.write("text/html".toByteArray())
+            zip.closeEntry()
+        }
+        val mimeTypeMap = mock(MimeTypeMap::class.java)
+        `when`(mimeTypeMap.getMimeTypeFromExtension("pdf")).thenReturn("application/pdf")
+
+        mockStatic(MimeTypeMap::class.java).use { mimeTypeMapStatic ->
+            mimeTypeMapStatic.`when`<MimeTypeMap> { MimeTypeMap.getSingleton() }.thenReturn(mimeTypeMap)
+
+            assertEquals("application/pdf", file.mimeTypeFromExtension())
+        }
     }
 }

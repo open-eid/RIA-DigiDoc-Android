@@ -105,7 +105,7 @@ class SharedContainerViewModelTest {
     @Before
     fun setup() {
         MockitoAnnotations.openMocks(this)
-        viewModel = SharedContainerViewModel(context)
+        viewModel = SharedContainerViewModel(context, configurationRepository)
     }
 
     @Test
@@ -765,6 +765,7 @@ class SharedContainerViewModelTest {
     fun sharedContainerViewModel_openContainerDataFile_returnErrorResultWhenFileDoesntExistInContainer() {
         runTest {
             val mockDataFile = mock(DataFileInterface::class.java)
+            `when`(mockDataFile.fileName).thenReturn("missing.txt")
 
             val file =
                 getResourceFileAsFile(

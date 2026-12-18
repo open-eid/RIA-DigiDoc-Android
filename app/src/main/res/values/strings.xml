@@ -66,6 +66,7 @@
     <string name="signature_remove_button">Remove signature</string>
     <string name="recipient_remove_button">Remove recipient</string>
     <string name="container_open_file_error">Could not load selected files</string>
+    <string name="container_open_file_extension_not_allowed">A file with this extension cannot be opened in RIA DigiDoc. Download the file to view it.</string>
     <string name="container_load_error">Error opening container</string>
     <string name="empty_file_message">An empty file is attached to the envelope. Remove the empty file from the container to sign.</string>
     <string name="xades_file_message">This ASICS container contains XADES signature. You are not allowed to add or remove signatures to this container.</string>

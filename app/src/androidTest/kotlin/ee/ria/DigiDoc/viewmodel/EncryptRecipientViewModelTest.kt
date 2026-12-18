@@ -76,7 +76,7 @@ class EncryptRecipientViewModelTest {
         MockitoAnnotations.openMocks(this)
         Dispatchers.setMain(testDispatcher)
         context = InstrumentationRegistry.getInstrumentation().targetContext
-        sharedContainerViewModel = SharedContainerViewModel(context)
+        sharedContainerViewModel = SharedContainerViewModel(context, configurationRepository)
         viewModel =
             EncryptRecipientViewModel(
                 context,

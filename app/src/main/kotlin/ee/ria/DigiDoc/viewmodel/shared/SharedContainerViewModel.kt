@@ -15,6 +15,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import ee.ria.DigiDoc.common.Constant.PDF_MIMETYPE
 import ee.ria.DigiDoc.common.Constant.SEND_SIVA_CONTAINER_NOTIFICATION_MIMETYPES
 import ee.ria.DigiDoc.common.container.Container
+import ee.ria.DigiDoc.configuration.extensions.isFileOpeningAllowed
+import ee.ria.DigiDoc.configuration.repository.ConfigurationRepository
 import ee.ria.DigiDoc.cryptolib.Addressee
 import ee.ria.DigiDoc.cryptolib.CryptoContainer
 import ee.ria.DigiDoc.domain.model.ContainerFileOpeningResult
@@ -44,6 +46,7 @@ class SharedContainerViewModel
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
+        private val configurationRepository: ConfigurationRepository,
     ) : ViewModel() {
         private val _signedContainer = MutableStateFlow<SignedContainer?>(null)
         val signedContainer: StateFlow<SignedContainer?> = _signedContainer.asStateFlow()
@@ -212,6 +215,10 @@ class SharedContainerViewModel
                     return ContainerFileOpeningResult.Error(IllegalArgumentException("Clicked data file is null"))
                 }
 
+                if (!configurationRepository.isFileOpeningAllowed(clickedDataFile.fileName)) {
+                    return ContainerFileOpeningResult.ExtensionNotAllowed
+                }
+
                 val containerDataFile =
                     getContainerDataFile(
                         signedContainer,
@@ -246,6 +253,10 @@ class SharedContainerViewModel
             return try {
                 if (dataFile == null) {
                     return ContainerFileOpeningResult.Error(IllegalArgumentException("Clicked data file is null"))
+                }
+
+                if (!configurationRepository.isFileOpeningAllowed(dataFile.name)) {
+                    return ContainerFileOpeningResult.ExtensionNotAllowed
                 }
 
                 val containerDataFile =

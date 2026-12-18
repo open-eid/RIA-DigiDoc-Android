@@ -122,7 +122,7 @@ class RecentDocumentsViewModelTest {
             }
 
         sharedContainerViewModel =
-            SharedContainerViewModel(context)
+            SharedContainerViewModel(context, configurationRepository)
     }
 
     @Test

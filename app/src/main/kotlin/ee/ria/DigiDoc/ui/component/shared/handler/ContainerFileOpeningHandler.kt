@@ -44,6 +44,9 @@ fun containerFileOpeningHandler(
             }
             context.startActivity(intent, null)
         }
+        is ContainerFileOpeningResult.ExtensionNotAllowed -> {
+            showMessage(context, R.string.container_open_file_extension_not_allowed)
+        }
         is ContainerFileOpeningResult.Error -> {
             showMessage(context, R.string.container_open_file_error)
         }

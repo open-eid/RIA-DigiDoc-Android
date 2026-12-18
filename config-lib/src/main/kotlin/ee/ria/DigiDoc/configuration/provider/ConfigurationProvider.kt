@@ -7,6 +7,7 @@ package ee.ria.DigiDoc.configuration.provider
 
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
+import ee.ria.DigiDoc.configuration.deserializer.AllowedExtensionsDeserializer
 import ee.ria.DigiDoc.configuration.deserializer.Cdoc2ConfDeserializer
 import java.util.Date
 import java.util.UUID
@@ -35,6 +36,9 @@ data class ConfigurationProvider(
     var configurationLastUpdateCheckDate: Date?,
     var configurationUpdateDate: Date?,
     @SerializedName("RIADD-UNSUPPORTED") val riaddUnsupported: String? = null,
+    @SerializedName("ALLOWED-EXTENSIONS")
+    @JsonAdapter(AllowedExtensionsDeserializer::class)
+    val allowedExtensions: List<String>? = null,
 ) {
     data class MetaInf(
         @SerializedName("URL") val url: String,

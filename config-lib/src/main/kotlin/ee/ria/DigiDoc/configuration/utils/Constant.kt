@@ -32,4 +32,47 @@ object Constant {
     const val CONFIGURATION_VERSION_SERIAL_PROPERTY_NAME = "configuration.version-serial"
     const val CONFIGURATION_LAST_CHECKED_APP_VERSION_PROPERTY_NAME =
         "configuration.last-checked-app-version"
+
+    val DEFAULT_ALLOWED_EXTENSIONS =
+        listOf(
+            "ddoc",
+            "bdoc",
+            "edoc",
+            "adoc",
+            "asice",
+            "cdoc",
+            "asics",
+            "txt",
+            "doc",
+            "docx",
+            "odt",
+            "ods",
+            "tex",
+            "wks",
+            "wps",
+            "wpd",
+            "rtf",
+            "xlr",
+            "xls",
+            "xlsx",
+            "pdf",
+            "key",
+            "odp",
+            "pps",
+            "ppt",
+            "pptx",
+            "png",
+            "jpg",
+            "jpeg",
+            "bmp",
+            "ai",
+            "gif",
+            "ico",
+            "ps",
+            "psd",
+            "tif",
+            "tiff",
+            "csv",
+            "cdoc2",
+        )
 }
