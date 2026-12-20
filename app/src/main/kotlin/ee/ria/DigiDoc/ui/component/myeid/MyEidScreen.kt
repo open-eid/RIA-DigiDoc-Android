@@ -50,7 +50,6 @@ import ee.ria.DigiDoc.R
 import ee.ria.DigiDoc.domain.model.pin.PinChangeVariant
 import ee.ria.DigiDoc.idcard.CardType
 import ee.ria.DigiDoc.idcard.CodeType
-import ee.ria.DigiDoc.idcard.DateOfBirthUtil
 import ee.ria.DigiDoc.ui.component.menu.SettingsMenuBottomSheet
 import ee.ria.DigiDoc.ui.component.myeid.mydata.MyEidMyDataView
 import ee.ria.DigiDoc.ui.component.myeid.pinandcertificate.MyEidPinAndCertificateView
@@ -259,17 +258,16 @@ fun MyEidScreen(
                                 citizenship = personalData?.citizenship().orEmpty(),
                                 personalCode = personalData?.personalCode().orEmpty(),
                                 dateOfBirth =
-                                    if (!personalData?.personalCode().isNullOrEmpty()) {
-                                        formattedDateTime(
-                                            DateOfBirthUtil
-                                                .parseDateOfBirth(
-                                                    personalData.personalCode().orEmpty(),
-                                                ).toString(),
-                                            SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()),
-                                        ).date
-                                    } else {
-                                        ""
-                                    },
+                                    personalData
+                                        ?.personalCode()
+                                        ?.takeIf { it.isNotEmpty() }
+                                        ?.let { sharedMyEidViewModel.getDateOfBirth(it) }
+                                        ?.let {
+                                            formattedDateTime(
+                                                it.toString(),
+                                                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()),
+                                            ).date
+                                        }.orEmpty(),
                                 documentNumber = personalData?.documentNumber().orEmpty(),
                                 validTo =
                                     if (personalData?.expiryDate() != null) {

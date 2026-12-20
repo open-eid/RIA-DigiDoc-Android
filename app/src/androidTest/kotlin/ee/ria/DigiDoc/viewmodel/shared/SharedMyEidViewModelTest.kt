@@ -48,7 +48,6 @@ import org.mockito.MockitoAnnotations
 import org.mockito.kotlin.any
 import org.mockito.kotlin.atLeastOnce
 import java.text.SimpleDateFormat
-import java.time.DateTimeException
 import java.time.ZoneId
 import java.util.Locale
 
@@ -269,16 +268,16 @@ class SharedMyEidViewModelTest {
         assertFalse(viewModel.isNewPinPartOfBirthDate(byteArrayOf(49, 50, 51, 52), ""))
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun sharedMyEidViewModel_isNewPinPartOfBirthDate_throwsIllegalArgumentExceptionForInvalidPersonalCode() {
+    @Test
+    fun sharedMyEidViewModel_isNewPinPartOfBirthDate_returnFalseForInvalidCenturyInPersonalCode() {
         val invalidPersonalCode = "08702314793"
-        viewModel.isNewPinPartOfBirthDate(byteArrayOf(49, 57, 56, 55), invalidPersonalCode)
+        assertFalse(viewModel.isNewPinPartOfBirthDate(byteArrayOf(49, 57, 56, 55), invalidPersonalCode))
     }
 
-    @Test(expected = DateTimeException::class)
-    fun sharedMyEidViewModel_isNewPinPartOfBirthDate_throwsDateTimeExceptionForInvalidPersonalCode() {
+    @Test
+    fun sharedMyEidViewModel_isNewPinPartOfBirthDate_returnFalseForInvalidDateInPersonalCode() {
         val invalidPersonalCode = "38702314793"
-        viewModel.isNewPinPartOfBirthDate(byteArrayOf(49, 57, 56, 55), invalidPersonalCode)
+        assertFalse(viewModel.isNewPinPartOfBirthDate(byteArrayOf(49, 57, 56, 55), invalidPersonalCode))
     }
 
     @Test

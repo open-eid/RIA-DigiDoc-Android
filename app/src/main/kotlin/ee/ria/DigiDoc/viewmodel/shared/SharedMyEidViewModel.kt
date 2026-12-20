@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Arrays
@@ -129,22 +130,27 @@ class SharedMyEidViewModel
             return false
         }
 
+        fun getDateOfBirth(personalCode: String): LocalDate? =
+            try {
+                DateOfBirthUtil.parseDateOfBirth(personalCode)
+            } catch (_: RuntimeException) {
+                errorLog(logTag, "Unable to parse date of birth from personal code")
+                null
+            }
+
         fun isNewPinPartOfBirthDate(
             pin: ByteArray,
             personalCode: String,
         ): Boolean {
             if (personalCode.isEmpty()) return false
 
-            val dateOfBirth = DateOfBirthUtil.parseDateOfBirth(personalCode) ?: return false
+            val dateOfBirth = getDateOfBirth(personalCode) ?: return false
 
             val patterns =
                 listOf(
-                    DateTimeFormatter.ofPattern("yyyy"),
-                    DateTimeFormatter.ofPattern("MMdd"),
-                    DateTimeFormatter.ofPattern("ddMM"),
                     DateTimeFormatter.ofPattern("ddMMyyyy"),
-                    DateTimeFormatter.ofPattern("yyyyMM"),
                     DateTimeFormatter.ofPattern("yyyyMMdd"),
+                    DateTimeFormatter.ofPattern("ddMMyy"),
                 )
 
             for (formatter in patterns) {
